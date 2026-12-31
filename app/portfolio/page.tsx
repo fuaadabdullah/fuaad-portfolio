@@ -12,6 +12,7 @@ export const metadata = {
   description:
     "Selected engineering work in markets, automation, and AI. Shipped products, source code, and the decisions behind them.",
   openGraph: {
+    url: "/portfolio",
     title: "Portfolio — Fuaad Abdullah",
     description:
       "Selected projects including Ayah Assistant, RIZZK Calculator, and client work.",

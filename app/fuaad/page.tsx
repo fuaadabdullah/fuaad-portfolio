@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Fuaad Edition | Fuaad Abdullah",
   description: "A personal introduction to Fuaad Abdullah: software, quantitative thinking, projects, and the places that shaped his perspective.",
   alternates: { canonical: "/fuaad" },
+  openGraph: { url: "/fuaad" },
 };
 
 const work = [

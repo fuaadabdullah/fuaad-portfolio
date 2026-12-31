@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     description: project.tagline,
     alternates: { canonical: `/portfolio/${slug}` },
     openGraph: {
+      url: `/portfolio/${slug}`,
       title: `${project.title} — Fuaad Abdullah`,
       description: project.tagline,
       images: project.image ? [project.image.src] : ["/og-default.png"],

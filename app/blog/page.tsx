@@ -7,6 +7,7 @@ export const metadata = {
   title: "Blog - Fuaad Abdullah",
   description: "Insights on trading, development, and building useful tools.",
   openGraph: {
+    url: "/blog",
     title: "Blog - Fuaad Abdullah",
     description: "Insights on trading, development, and building useful tools.",
     images: ["/opengraph-image"]

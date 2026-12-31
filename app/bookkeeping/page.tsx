@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description:
     "QuickBooks Online setup, cleanup, and monthly bookkeeping support for small businesses, starting from $300. Free consultation.",
   alternates: { canonical: "/bookkeeping" },
+  openGraph: { url: "/bookkeeping" },
   robots: { index: true, follow: true },
 };
 

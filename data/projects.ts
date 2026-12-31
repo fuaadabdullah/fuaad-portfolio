@@ -150,11 +150,20 @@ The interface pairs chat with system status panels so you can see provider healt
         value: "Dockerized FastAPI service",
         sourceLabel: "PostgreSQL records · Redis runtime cache · Vercel UI",
       },
+      {
+        label: "Lighthouse accessibility · case-study page, mobile",
+        value: "100/100",
+        sourceLabel: "Lighthouse audit, Dec 31 2026 (local production build)",
+        proof: {
+          href: "/proofs/lighthouse-ayah-assistant-mobile-2026-12-31.json",
+          label: "audit JSON",
+        },
+      },
     ],
     proofMedia: [
       {
         type: "gif",
-        src: "/projects/demos/goblin-assistant-demo.webp",
+        src: "/projects/demos/ayah-assistant-demo.webp",
         width: 1280,
         height: 800,
         alt: "AyahOS control-panel demo — status board with status indicators, rotating 'Currently running' domain tag, chat preview, and a health badge toggling between Degraded and OK",
@@ -511,7 +520,7 @@ Built with Next.js and TypeScript with a server-side grading route, optional Hug
       "Hugging Face Docker Space",
     ],
     links: {
-      live: "https://huggingface.co/spaces/fuaadabdullah1/gradem8",
+      live: "https://huggingface.co/spaces/fuaadabdullah1/GradeM8",
       source: "https://github.com/fuaadabdullah/gradem8-hf-space-2",
     },
     results: [
