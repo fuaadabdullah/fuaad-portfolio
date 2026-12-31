@@ -31,6 +31,7 @@ export default function Footer() {
                 ["/portfolio", "Portfolio"],
                 ["/resume", "Résumé"],
                 ["/about", "About"],
+                ["/lore", "Lore"],
                 ["/cv", "CV"],
                 ["/blog", "Blog"],
                 ["/services", "Services"],
