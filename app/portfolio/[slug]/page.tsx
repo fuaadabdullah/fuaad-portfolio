@@ -119,10 +119,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.links?.live && (
             <a
               href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(project.links.live.startsWith("/")
+                ? {}
+                : { target: "_blank", rel: "noopener noreferrer" })}
               className="button button-primary"
-              aria-label={`Live Demo — ${project.title} (opens in a new tab)`}
+              aria-label={
+                project.links.live.startsWith("/")
+                  ? `Live Demo — ${project.title}`
+                  : `Live Demo — ${project.title} (opens in a new tab)`
+              }
             >
               <svg
                 className="w-4 h-4"

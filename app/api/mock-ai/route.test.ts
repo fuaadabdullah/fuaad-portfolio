@@ -32,7 +32,7 @@ describe("Mock AI API Route", () => {
 
       expect(response.status).toBe(200);
       expect(data.reply).toContain("day traders");
-      expect(data.reply).toContain("Python, Streamlit, Plotly, Docker, and Azure");
+      expect(data.reply).toContain("/tools/rizzk");
     });
 
     it("answers AyahOS stack questions with project-specific details", async () => {

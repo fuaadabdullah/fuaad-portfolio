@@ -136,7 +136,7 @@ describe("Project detail route", () => {
     expect(screen.queryByTestId("goblin-architecture-diagram")).not.toBeInTheDocument();
   });
 
-  it("embeds the RIZZK demo video and labels the live demo offline instead of linking to Azure", async () => {
+  it("embeds the RIZZK demo video and links the native live demo instead of Azure", async () => {
     const page = await ProjectPage({
       params: Promise.resolve({ slug: "rizzk-calculator" }),
     });
@@ -154,8 +154,8 @@ describe("Project detail route", () => {
     ).not.toBeNull();
     expect(screen.getByText(/Recorded walkthrough \(1:18\)/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Live demo offline — watch the video walkthrough/i })
-    ).toHaveAttribute("href", "#demo-video");
+      screen.getByRole("link", { name: /Live Demo — .*RIZZK Calculator/i })
+    ).toHaveAttribute("href", "/tools/rizzk");
     expect(container.innerHTML).not.toContain("azurewebsites.net");
   });
 
