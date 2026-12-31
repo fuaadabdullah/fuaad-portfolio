@@ -5,8 +5,8 @@
   <circle cx="160" cy="560" r="240" fill="#22C55E" fill-opacity="0.16"/>
   <rect x="24" y="24" width="1152" height="582" rx="28" fill="url(#panel)" stroke="rgba(255,255,255,0.08)"/>
 
-  <circle cx="72" cy="78" r="6" fill="#EF4444"/>
-  <text x="88" y="86" fill="rgba(255,255,255,0.74)" font-family="SF Pro Display, Inter, Arial, sans-serif" font-size="24" letter-spacing="1">heyimfuaad.is-a.dev</text>
+  <g transform="translate(54,58) scale(0.625)"><rect width="64" height="64" rx="14" fill="#c5f58b"/><g fill="none" stroke="#0b0d0c" stroke-linecap="square"><path d="M15 50 V15 H35" stroke-width="7"/><path d="M15 32 H29" stroke-width="7"/><path d="M28 50 L41.5 15 L54 50" stroke-width="7" stroke-linejoin="bevel"/><path d="M33.5 38 H48.5" stroke-width="6"/></g></g>
+  <text x="108" y="86" fill="rgba(255,255,255,0.74)" font-family="SF Pro Display, Inter, Arial, sans-serif" font-size="24" letter-spacing="1">heyimfuaad.is-a.dev</text>
 
   <rect x="913" y="54" width="223" height="48" rx="24" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.34)"/>
   <text x="939" y="84" fill="#FCA5A5" font-family="SF Pro Display, Inter, Arial, sans-serif" font-size="22">Finance x Software</text>

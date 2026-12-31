@@ -59,15 +59,15 @@ export default function Image() {
             letterSpacing: 1,
           }}
         >
-          <div
-            style={{
-              width: 12,
-              height: 12,
-              borderRadius: 999,
-              background: "#c5f58b",
-              boxShadow: "0 0 24px rgba(239,68,68,0.6)",
-            }}
-          />
+<svg width="34" height="34" viewBox="0 0 64 64">
+              <rect width="64" height="64" rx="14" fill="#c5f58b" />
+              <g fill="none" stroke="#0b0d0c" strokeLinecap="square">
+                <path d="M15 50 V15 H35" strokeWidth="7" />
+                <path d="M15 32 H29" strokeWidth="7" />
+                <path d="M28 50 L41.5 15 L54 50" strokeWidth="7" strokeLinejoin="bevel" />
+                <path d="M33.5 38 H48.5" strokeWidth="6" />
+              </g>
+            </svg>
           heyimfuaad.is-a.dev
         </div>
 

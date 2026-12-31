@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ExternalLink from "./ExternalLink";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
@@ -14,7 +15,12 @@ export default function Footer() {
       <div className="site-container pb-28 pt-12">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <Link href="/" className="font-display text-xl font-semibold">
+            <Link
+              href="/"
+              className="flex items-center gap-3 font-display text-xl font-semibold"
+              aria-label="Fuaad Abdullah — home"
+            >
+              <Logo className="h-9 w-9 shrink-0" />
               Fuaad Abdullah
               <span className="text-[var(--color-accent)]">.</span>
             </Link>
