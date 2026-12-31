@@ -31,6 +31,16 @@ export function calculateRiskReward(input: RiskRewardInput): RiskRewardResult {
   const { positionType, accountSize, riskMode, riskInput, entryPrice, stopLoss } =
     input;
 
+  for (const [label, value] of [
+    ["Account size", accountSize],
+    ["Risk", riskInput],
+    ["Entry price", entryPrice],
+    ["Stop loss price", stopLoss],
+  ] as const) {
+    if (!Number.isFinite(value)) {
+      throw new Error(`${label} must be a finite number.`);
+    }
+  }
   if (accountSize <= 0) {
     throw new Error("Account size must be greater than 0.");
   }
@@ -85,6 +95,11 @@ export function calculateRiskReward(input: RiskRewardInput): RiskRewardResult {
     stopLossAmount = positionSize * (stopLoss - entryPrice);
     profit11 = entryPrice - (stopLoss - entryPrice);
     profit21 = entryPrice - 2 * (stopLoss - entryPrice);
+    if (profit21 <= 0) {
+      throw new Error(
+        "Stop is too far for a short: the 2:1 target would be at or below $0. Tighten the stop or lower the entry."
+      );
+    }
   }
 
   if (positionSize > 1_000_000) {

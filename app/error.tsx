@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Error({
-  error: _error,
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  console.error("Page error:", error);
   return (
     <section
       role="alert"
@@ -21,13 +24,21 @@ export default function Error({
       <p className="mt-4 max-w-xl text-white/70">
         The site is still online, but this view hit an unexpected error. Try again, or use the navigation to keep browsing.
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-6 w-fit button button-primary"
-      >
-        Try again
-      </button>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={reset}
+          className="w-fit button button-primary"
+        >
+          Try again
+        </button>
+        <Link href="/" className="w-fit button button-secondary">
+          Go home
+        </Link>
+        <Link href="/contact" className="w-fit button button-secondary">
+          Contact
+        </Link>
+      </div>
     </section>
   );
 }

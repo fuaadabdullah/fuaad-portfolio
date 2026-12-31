@@ -15,9 +15,9 @@ export const blogContent: ContentEntry[] = [
   {
     slug: "portfolio-v1-release",
     title: "Portfolio v1.0 Release",
-    summary: "Launch of production-ready portfolio with Next.js 16 and WCAG 2.2 AA accessibility.",
+    summary: "Launch of production-ready portfolio with Next.js 16; accessibility audited Dec 31, 2026 (axe: 0 violations).",
     keyPoints: [
-      "WCAG 2.2 AA accessibility compliant",
+      "Accessibility audited Dec 31, 2026: axe 0 violations, Lighthouse a11y 100/100",
       "Next.js 16 with App Router",
       "Tailwind CSS styling",
       "MDX blog support",
@@ -33,7 +33,7 @@ export const blogContent: ContentEntry[] = [
       "Free tool used in my own daily trading workflow",
       "Distribution beats features",
       "Side projects teach full-stack skills",
-      "Built with Python, Streamlit, and Azure"
+      "Originally Python/Streamlit; live demo now native at heyimfuaad.is-a.dev/tools/rizzk"
     ]
   },
   {
@@ -73,7 +73,7 @@ export const projectContent: ContentEntry[] = [
       "Risk/reward ratio analysis",
       "Mobile-first responsive design",
       "Built with Python and Streamlit",
-      "Formerly hosted on Azure — demo offline, video walkthrough on the case-study page"
+      "Live demo at heyimfuaad.is-a.dev/tools/rizzk (native TypeScript port, parity-tested vs the Python original)"
     ]
   },
   {
@@ -87,7 +87,7 @@ export const projectContent: ContentEntry[] = [
       "Next.js frontend (React/TypeScript)",
       "Dockerized FastAPI backend",
       "Docker-based infrastructure",
-      "Canonical repository: github.com/fuaadabdullah/ayah-assistant"
+      "Canonical repository: github.com/ayahos-hq/ayah-assistant"
     ]
   },
   {
@@ -119,14 +119,14 @@ export const projectContent: ContentEntry[] = [
     ]
   },
   {
-    slug: "gradem8-hf-space-2",
-    title: "Gradem8 — HF Space 2",
-    summary: "Integration demo connecting a Next.js UI to a Hugging Face Space for model-hosting workflows.",
+    slug: "gradem8",
+    title: "GradeM8",
+    summary: "AI grading assistant with rubric-based feedback, running on Hugging Face Spaces. Accuracy not yet measured against human-scored essays; demo, not a FERPA service.",
     keyPoints: [
-      "Hugging Face Spaces integration demo",
+      "Live on Hugging Face Spaces (fuaadabdullah1/GradeM8)",
       "Next.js + TypeScript frontend",
       "Model-hosting and inference workflow exploration",
-      "Deployed on Vercel",
+      "Accuracy not measured yet (0 human-scored essays)",
       "Canonical repository: github.com/fuaadabdullah/gradem8-hf-space-2"
     ]
   },

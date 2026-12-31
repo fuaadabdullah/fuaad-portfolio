@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact - Fuaad Abdullah",
   description:
-    "Contact Fuaad Abdullah about customer projects, software roles, internships, and academic opportunities.",
+    "Contact Fuaad Abdullah about customer projects, part-time tax/bookkeeping roles, fintech internships, and academic opportunities.",
   openGraph: {
     title: "Contact - Fuaad Abdullah",
     description:
-      "Get in touch about software engineering roles, internships, or a project.",
+      "Get in touch about part-time tax/bookkeeping roles, fintech internships, or a project.",
     images: ["/opengraph-image"],
   },
 };

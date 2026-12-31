@@ -147,6 +147,11 @@ describe("validation (Dec 31 hardening rules)", () => {
       { positionType: "Short" as const },
       "Entry price must be lower than stop loss for short positions.",
     ],
+    [{ entryPrice: Number.POSITIVE_INFINITY }, "Entry price must be a finite number."],
+    [
+      { positionType: "Short" as const, entryPrice: 10, stopLoss: 30 },
+      "Stop is too far for a short: the 2:1 target would be at or below $0. Tighten the stop or lower the entry.",
+    ],
     [
       { stopLoss: 99.9999, riskInput: 100 },
       "Your stop is basically at entry. That's not a trade, that's a wish.",

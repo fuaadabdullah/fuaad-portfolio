@@ -15,20 +15,21 @@ Each starts with a free consultation and a written scope with a fixed quote.
 Background and contact:
 – Based in Atlanta, Georgia
 – Georgia State University undergraduate, BS in Economics in progress (60/120 credits, target May 2028), working toward actuarial science
-– Intuit Tax Exam Level 1, QuickBooks Certification Level 1, and Intuit Bookkeeping Certification (Nov 2026); PTIN holder; no paid tax seasons yet
+– Intuit Tax Exam Level 1, QuickBooks Certification Level 1, Intuit Bookkeeping Certification, Tax Preparation Training badge, and three ProAdvisor CPE certificates (Nov 2026); PTIN holder; no paid tax seasons yet
 – Available 20–30 hrs/week, remote or Atlanta-hybrid: part-time tax/bookkeeping roles, fintech/AI internships, and select contract work
 – Professional mailbox: ayahos.dev@gmail.com; contact form: https://heyimfuaad.is-a.dev/contact
 
 Blog topics cover:
 – Next.js performance
 – Portfolio development
-– Trade tools and coding insights.
+– Ayah Assistant release notes
+– Trade tools, student projects, and coding insights.
 `;
 
 export const faq: FaqEntry[] = [
   {
     trigger: ["shopmind tech stack", "shopmindai tech stack", "tech stack for shopmind", "what's your tech stack for shopmindai"],
-    answer: "ShopMindAI uses FastAPI with typed schemas and a modular backend service layer. The project handles VIN, OBD code, and symptom intake, returns ranked causes plus confirmatory tests, and includes health and metrics endpoints for production monitoring."
+    answer: "ShopMindAI (demo currently offline; screenshots and source on its case-study page) uses FastAPI with typed schemas and a modular backend service layer. The project handles VIN, OBD code, and symptom intake, returns ranked causes plus confirmatory tests, and includes health and metrics endpoints for production monitoring."
   },
   {
     trigger: ["ayah tech stack", "ayahos tech stack", "ayah assistant tech stack", "what's your tech stack for ayahos", "goblin tech stack", "goblinos tech stack", "goblin assistant tech stack", "what's your tech stack for goblinos"],
@@ -65,11 +66,11 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["elbey", "elbey projects", "mobile mechanic"],
-    answer: "Elbey Projects is a customer-facing marketing site for a mobile mechanic business. It ships a multi-page Next.js site with services, gallery, FAQ, blog, and booking-oriented conversion paths, and the currently listed live URL is the current public Vercel preview deployment."
+    answer: "Elbey Projects is a customer-facing marketing site for a mobile mechanic business. It ships a multi-page Next.js site with services, gallery, FAQ, blog, and booking-oriented conversion paths, and the live site runs at marcus-website.vercel.app."
   },
   {
     trigger: ["gradem8", "grade m8", "hugging face", "hf space"],
-    answer: "GradeM8 is a grading workflow demo tied to Hugging Face Spaces. It explores a Next.js and TypeScript frontend connected to model-hosting and inference workflows for document assessment use cases."
+    answer: "GradeM8 is an AI grading assistant with rubric-based feedback, live on Hugging Face Spaces. Its accuracy is not yet measured against human-scored essays, so it is a demo, not a FERPA service."
   },
   {
     trigger: ["services", "offer", "what do you do", "hire", "work with", "build me", "can you build", "ecommerce", "e-commerce"],
@@ -87,7 +88,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["background", "resume", "résumé", "experience", "who is fuaad", "who is he", "about fuaad", "about him", "his story", "fuaad's story", "your story"],
-    answer: "Fuaad is a Georgia State University undergraduate (BS in Economics in progress, working toward actuarial science) and freelance developer in Atlanta. He founded AyahOS in 2025 and builds full-stack web apps, automation tooling, and AI-backed products; he also holds Intuit Tax Exam Level 1 and QuickBooks Certification Level 1 (Nov 2026) and a PTIN."
+    answer: "Fuaad is a Georgia State University undergraduate (BS in Economics in progress, working toward actuarial science) and freelance developer in Atlanta. He founded AyahOS in 2025 and builds full-stack web apps, automation tooling, and AI-backed products; he also holds Intuit Tax Exam Level 1, QuickBooks Certification Level 1, Bookkeeping Certification, a Tax Preparation Training badge, and three ProAdvisor CPE certificates (Nov 2026), and a PTIN."
   },
   {
     trigger: ["trader", "day trad", "trade stocks", "does he trade", "stocks"],
@@ -102,7 +103,7 @@ export const faq: FaqEntry[] = [
     answer: "Fuaad was raised in Saudi Arabia and is based in Atlanta, Georgia."
   },
   {
-    trigger: ["availability", "open to work", "open to", "looking for roles", "internship", "full-time", "full time", "job", "hiring", "available for"],
+    trigger: ["availability", "open to work", "open to", "looking for roles", "internship", "full-time", "full time", "jobs", "job opening", "hiring", "available for"],
     answer: "He is available 20–30 hours a week, remote or Atlanta-hybrid, across two lanes: part-time tax and bookkeeping roles, and fintech/AI internships plus select contract work. The [contact form](/contact) is the way to reach him."
   },
   {
@@ -111,11 +112,11 @@ export const faq: FaqEntry[] = [
     answer: "This portfolio is live at heyimfuaad.is-a.dev on Vercel. Ayah Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator's live demo runs natively on this portfolio at /tools/rizzk (TypeScript port of the Python original); ShopMindAI's Azure demo is currently offline, so its case-study page carries screenshots/source instead of a live link. GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Links for each are on the [projects page](/portfolio)."
   },
   {
-    trigger: ["tech stack", "built with", "tech", "programming language", "code in"],
+    trigger: ["tech stack", "built with", "technologies", "programming language", "code in"],
     answer: "The stack depends on the project. Recent work across the portfolio uses Next.js, TypeScript, Tailwind CSS, FastAPI, Python, PostgreSQL, Redis, Docker, Azure, Vercel, and Hugging Face Spaces."
   },
   {
-    trigger: ["github", "linkedin", "source code", "open source", "repo", "demo", "socials"],
+    trigger: ["github", "linkedin", "source code", "open source", "repos", "repository", "demo", "socials"],
     answer: "Fuaad's code is on GitHub at github.com/fuaadabdullah, and he's on LinkedIn at linkedin.com/in/fuaadabdullah. Project pages link live demos and source code where available; start from the [projects page](/portfolio)."
   },
   {
@@ -127,7 +128,11 @@ export const faq: FaqEntry[] = [
     answer: "Outside of work, Fuaad grew up playing soccer, recently got into tennis, and will happily watch basketball for hours. He also games and builds little ecosystems in tanks. More on the [about page](/about)."
   },
   {
-    trigger: ["contact", "reach you", "reach him", "email", "book", "schedule", "interview", "meeting", "calendly"],
+    trigger: ["bookkeeping", "quickbooks", "cleanup", "catch-up", "monthly books"],
+    answer: "Fuaad offers QuickBooks setup and cleanup (starting from $300) plus monthly bookkeeping support — see the [bookkeeping page](/bookkeeping). He holds Intuit QuickBooks Certification Level 1 and Bookkeeping Certification (Nov 2026); he is not a CPA and has no paid tax seasons yet."
+  },
+  {
+    trigger: ["contact", "reach you", "reach him", "email", "book a call", "book a consultation", "booking", "schedule", "interview", "meeting", "calendly"],
     answer: "For customer, employer, or school inquiries, email ayahos.dev@gmail.com or use the [contact form](/contact). You can also schedule a call from the contact page."
   },
   {

@@ -67,7 +67,7 @@ export const resumeData = {
     highlights: [
       { label: "Finance edge", value: "Active trader building tools for real trading decisions" },
       { label: "Can ship", value: "Production apps delivered across Next.js, FastAPI, Python, Azure, and Vercel" },
-      { label: "What I want", value: "Fintech engineering roles, product-minded teams, and select contract work" },
+      { label: "What I want", value: "Part-time tax/bookkeeping, fintech internships, and select contract work" },
     ] as ResumeSignal[],
     sideCards: [
       {
@@ -153,7 +153,7 @@ export const resumeData = {
         metrics: [
           { value: "2", label: "app layers integrated" },
           { value: "4", label: "visible workflow surfaces" },
-          { value: "12", label: "core technologies shipped" },
+          { value: "8", label: "core technologies in the stack" },
         ],
         bullets: [
           "Built an AI system spanning frontend, backend, infra, and provider routing instead of a single demo surface.",
@@ -161,7 +161,7 @@ export const resumeData = {
         ],
         links: {
           live: "https://ayah-assistant.vercel.app",
-          source: "https://github.com/fuaadabdullah/ayah-assistant",
+          source: "https://github.com/ayahos-hq/ayah-assistant",
         },
       },
       {
@@ -203,7 +203,7 @@ export const resumeData = {
         tech: ["Next.js", "React", "TypeScript", "Tailwind", "MDX", "Vercel"],
         metrics: [
           { value: "100/100", label: "Lighthouse a11y · mobile audit Dec 2026" },
-          { value: "2.0s", label: "LCP homepage mobile · same audit" },
+          { value: "1.0s", label: "LCP homepage mobile · Dec 31, 2026 audit" },
           { value: "2 weeks", label: "build + launch timeline" },
         ],
         bullets: [
@@ -227,7 +227,7 @@ export const resumeData = {
           "Delivered a complete, SEO-ready client site in one week with mobile booking flows and clear service navigation.",
         ],
         links: {
-          live: "https://marcus-website-iof60vvkq-fuaadabdullahs-projects.vercel.app",
+          live: "https://marcus-website.vercel.app",
           source: "https://github.com/fuaadabdullah/marcus-website",
         },
       },
@@ -239,7 +239,7 @@ export const resumeData = {
       {
         eyebrow: "Languages & Frameworks",
         body:
-          "Python · TypeScript · JavaScript · Rust · SQL · React · Next.js · Streamlit · FastAPI",
+          "Python · TypeScript · JavaScript · SQL · React · Next.js · Streamlit · FastAPI",
       },
       {
         eyebrow: "Data & Automation",

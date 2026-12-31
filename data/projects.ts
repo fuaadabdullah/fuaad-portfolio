@@ -124,7 +124,7 @@ The interface pairs chat with system status panels so you can see provider healt
     ],
     links: {
       live: "https://ayah-assistant.vercel.app",
-      source: "https://github.com/fuaadabdullah/ayah-assistant",
+      source: "https://github.com/ayahos-hq/ayah-assistant",
     },
     demoVideo: {
       src: "/videos/ayah-assistant-demo.mp4",
@@ -447,7 +447,7 @@ Delivered a complete multi-page site (About, Services, Gallery, Contact/booking,
       "Vercel",
     ],
     links: {
-      live: "https://marcus-website-iof60vvkq-fuaadabdullahs-projects.vercel.app",
+      live: "https://marcus-website.vercel.app",
       source: "https://github.com/fuaadabdullah/marcus-website",
     },
     results: [
@@ -848,7 +848,7 @@ Educational model with illustrative parameters \u2014 not actuarial advice. Ther
     title: "Personal Portfolio & Services Site",
     tagline:
       "Production-ready portfolio built with accessibility, performance, and SEO in mind.",
-    description: `A modern, performant portfolio website showcasing projects, services, and professional experience. Built with Next.js 14+ using the App Router for optimal performance and SEO. The site features a fully integrated blog system, dynamic service listings, and a downloadable PDF resume.
+    description: `A modern, performant portfolio website showcasing projects, services, and professional experience. Built with Next.js 16 using the App Router for optimal performance and SEO. The site features a fully integrated blog system, dynamic service listings, and a downloadable PDF resume.
 
 Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2026, local production build) scored accessibility 100/100 with LCP 1.0s and CLS 0 — dated audit artifacts are published alongside the project results. Deployed on Vercel with automatic CI/CD integration for seamless updates.`,
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX", "Vercel"],
@@ -921,7 +921,7 @@ Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2
       "Setting up automated deployment pipeline with git-based workflow",
     ],
     learnings: [
-      "Next.js 14 App Router provides excellent DX with built-in SEO features",
+      "Next.js 16 App Router provides excellent DX with built-in SEO features",
       "Tailwind CSS scales well for rapid prototyping and production polish",
       "Accessibility testing early in development prevents costly refactors",
       "Vercel's preview deployments streamline the review and QA process",
@@ -931,7 +931,7 @@ Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2
     audienceAndStakes:
       "Potential clients, employers, and collaborators evaluating my technical skills and professionalism. A poorly performing or inaccessible site could mean lost opportunities in a field where portfolio quality directly impacts hiring decisions.",
     approach:
-      "Built with Next.js 14 App Router for optimal performance and SEO, integrated MDX for rich blog content, implemented comprehensive accessibility features, and deployed on Vercel with automated CI/CD. Used Tailwind CSS for maintainable styling and custom OG images for social sharing.",
+      "Built with Next.js 16 App Router for optimal performance and SEO, integrated MDX for rich blog content, implemented comprehensive accessibility features, and deployed on Vercel with automated CI/CD. Used Tailwind CSS for maintainable styling and custom OG images for social sharing.",
     tradeoffs:
       "Prioritized accessibility, performance, and SEO over flashy animations or complex interactions. Chose a content-focused design that loads instantly rather than feature-rich experiences that might compromise speed or usability.",
     impact:

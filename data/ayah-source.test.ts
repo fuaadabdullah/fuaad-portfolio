@@ -3,7 +3,7 @@ import projects from "@/data/projects";
 import { resumeData } from "@/data/resume";
 import { projectContent } from "@/data/site_content";
 
-const canonicalAyahSource = "https://github.com/fuaadabdullah/ayah-assistant";
+const canonicalAyahSource = "https://github.com/ayahos-hq/ayah-assistant";
 
 describe("AyahOS source of truth", () => {
   it("uses the canonical repository across portfolio and resume data", () => {
@@ -18,7 +18,7 @@ describe("AyahOS source of truth", () => {
     expect(project?.links?.source).toBe(canonicalAyahSource);
     expect(resumeProject?.links?.source).toBe(canonicalAyahSource);
     expect(assistantContent?.keyPoints).toContain(
-      "Canonical repository: github.com/fuaadabdullah/ayah-assistant"
+      "Canonical repository: github.com/ayahos-hq/ayah-assistant"
     );
   });
 });

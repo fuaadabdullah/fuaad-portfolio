@@ -22,6 +22,7 @@ export default function ContactForm() {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       message: String(formData.get("message") ?? ""),
+      company: String(formData.get("company") ?? ""),
     };
 
     try {
@@ -31,6 +32,7 @@ export default function ContactForm() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
       });
 
       if (!response.ok) {
@@ -39,7 +41,9 @@ export default function ContactForm() {
           | null;
 
         if (response.status === 429) {
-          throw new Error("Too many submissions. Please try again later.");
+          throw new Error(
+            "Too many submissions. Please try again later, or email ayahos.dev@gmail.com directly."
+          );
         }
 
         const fieldMessage = errorData?.details
@@ -56,10 +60,15 @@ export default function ContactForm() {
       formRef.current?.reset();
       setSubmitSuccess("Thanks, I'll be in touch!");
     } catch (error) {
+      const timedOut =
+        error instanceof Error &&
+        (error.name === "TimeoutError" || error.name === "AbortError");
       setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong while sending your message. Please try again in a moment."
+        timedOut
+          ? "Sending timed out. Please try again, or email ayahos.dev@gmail.com directly."
+          : error instanceof Error
+            ? `${error.message} You can also email ayahos.dev@gmail.com directly.`
+            : "Something went wrong while sending your message. Please try again, or email ayahos.dev@gmail.com directly."
       );
     } finally {
       setIsSubmitting(false);
@@ -70,7 +79,7 @@ export default function ContactForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="contact-panel max-w-xl space-y-5"
+      className="contact-panel relative max-w-xl space-y-5"
       aria-label="Contact form"
     >
       <div>
@@ -102,6 +111,7 @@ export default function ContactForm() {
           required
           aria-required="true"
           autoComplete="email"
+          maxLength={255}
           className="w-full rounded-lg border border-white/20 bg-white/10 p-3 text-white placeholder:text-white/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--color-accent)]"
           placeholder="you@example.com"
         />
@@ -120,6 +130,12 @@ export default function ContactForm() {
           className="w-full resize-none rounded-lg border border-white/20 bg-white/10 p-3 text-white placeholder:text-white/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[color:var(--color-accent)]"
           placeholder="What do you need help with?"
         />
+      </div>
+
+      {/* Honeypot: hidden from people, filled by bots; server drops those */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden">
+        <label htmlFor="company">Company</label>
+        <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="space-y-3" aria-live="polite">
