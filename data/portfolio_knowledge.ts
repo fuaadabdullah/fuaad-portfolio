@@ -140,6 +140,18 @@ export const faq: FaqEntry[] = [
     answer: "I'm the assistant for Fuaad's portfolio site. I can answer questions about his projects, background, services, and how to reach him."
   },
   {
+    trigger: ["certification", "certified", "credentials", "ptin", "tax exam", "quickbooks certification", "proadvisor"],
+    answer: "Fuaad holds Intuit Tax Exam Level 1, QuickBooks Certification Level 1, Intuit Bookkeeping Certification, a Tax Preparation Training badge, and three ProAdvisor CPE certificates (all Nov 2026), and he is a PTIN holder. He is not a CPA or enrolled agent and has no paid tax seasons yet. Details on the [résumé](/resume) and [bookkeeping page](/bookkeeping)."
+  },
+  {
+    trigger: ["language", "arabic", "english", "speak", "bilingual", "fluent"],
+    answer: "Fuaad is a native English speaker and is also proficient in Arabic."
+  },
+  {
+    trigger: ["actuarial", "exam p", "soa", "actuary"],
+    answer: "Fuaad is working toward actuarial science from his GSU BS in Economics (in progress, 60 of 120 credits, graduation target May 2028) and is studying for SOA Exam P — he has not passed any actuarial exams yet. His public study log is at github.com/fuaadabdullah/exam-p-study, and the [Actuarial Loss Simulator](/portfolio/actuarial-loss-simulator) shows the probability applied."
+  },
+  {
     trigger: ["thank"],
     answer: "You're welcome. The [projects page](/portfolio) and [contact page](/contact) are good next steps."
   }

@@ -31,7 +31,7 @@ This project represents a significant step forward in building AI applications w
 ### Modern Chat Interface
 - **Real-time Updates**: Live response streaming with typing indicators
 - **System Status**: Dashboard showing provider health and performance signals
-- **Rich Media Support**: Handles text, images, and structured data
+- **Structured Data**: chat paired with provider/routing status panels
 - **Mobile Responsive**: Works seamlessly across all devices
 
 ## 🏗️ Technical Architecture
@@ -39,15 +39,14 @@ This project represents a significant step forward in building AI applications w
 ### Backend (FastAPI + Python)
 - **Framework**: FastAPI with Pydantic for type safety
 - **Routing Logic**: Intelligent provider selection based on request characteristics
-- **Caching**: Redis-based caching for improved performance
-- **Monitoring**: Prometheus metrics and health checks
+- **Caching**: Redis for runtime cache and worker coordination
+- **Monitoring**: health and metrics endpoints with status panels
 - **Security**: Rate limiting and request validation
 
 ### Frontend (Next.js + React)
 - **Framework**: Next.js 16 with App Router
-- **State Management**: Zustand for global state
 - **UI Library**: Custom components with Tailwind CSS
-- **Real-time**: Server-Sent Events for live updates
+- **Real-time**: live response streaming with typing indicators
 - **Accessibility**: audited; see current case study for the latest checks
 
 ### Infrastructure
@@ -55,7 +54,7 @@ This project represents a significant step forward in building AI applications w
 - **Frontend**: Vercel for optimal performance
 - **Data**: Redis for caching and session management
 - **Monitoring**: Custom metrics and health endpoints
-- **CI/CD**: GitHub Actions with automated testing
+- **Delivery**: Vercel frontend deploys; backend shipped as a Docker image
 
 ## 📊 Performance & Reliability
 
@@ -91,20 +90,9 @@ npm run dev
 ```
 
 ### Configuration
-The assistant supports multiple providers out of the box:
+The assistant routes across multiple configured providers:
 
-```env
-# OpenAI
-OPENAI_API_KEY=your_openai_key
-OPENAI_BASE_URL=https://api.openai.com/v1
-
-# Anthropic
-ANTHROPIC_API_KEY=your_anthropic_key
-ANTHROPIC_BASE_URL=https://api.anthropic.com
-
-# Local models (via Ollama)
-OLLAMA_BASE_URL=http://localhost:11434
-```
+Provider keys are configured server-side via environment variables — see `.env.example` in the repository for the current variable names. Never commit real keys.
 
 ### Deployment
 - **Backend**: Deploy the Dockerized FastAPI service on any container host
@@ -117,7 +105,6 @@ OLLAMA_BASE_URL=http://localhost:11434
 - **Clean Design**: Minimalist interface focused on conversation
 - **Real-time Feedback**: Typing indicators and streaming responses
 - **Rich Content**: Support for code blocks, images, and structured data
-- **Keyboard Shortcuts**: Efficient navigation and interaction
 
 ### System Status Dashboard
 - **Provider Health**: Status visibility for configured providers
@@ -147,7 +134,7 @@ OLLAMA_BASE_URL=http://localhost:11434
 
 ## 🤝 Contributing
 
-This project is open source and welcomes contributions:
+The repository is public and welcomes issues and contributions:
 
 1. **Fork the repository**
 2. **Create a feature branch**
@@ -170,7 +157,7 @@ Areas where help is especially welcome:
 
 ### Production Experience
 - **Scalable architecture** design
-- **Multi-cloud deployment** strategies
+- **Containerized deployment** practice
 - **Real-time application** development
 - **User experience** optimization
 - **Monitoring and observability** implementation

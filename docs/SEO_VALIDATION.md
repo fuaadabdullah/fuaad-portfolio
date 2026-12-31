@@ -33,7 +33,7 @@ All titles and descriptions are natural, human-written, and keyword-rich:
 3. Click "Preview card"
 4. Verify the card displays correctly with:
    - Title: "Fuaad Abdullah — Portfolio"
-   - Description: "Finance student building disciplined tools..."
+   - Description: "Economics student building disciplined tools..."
    - Image: OG image renders
 
 **Note**: You may need to apply for Twitter/X developer access first. Alternative: Use the meta tag debugger below.
@@ -119,7 +119,7 @@ When someone shares `https://heyimfuaad.is-a.dev`:
 │  Building disciplined tools...     │
 ├────────────────────────────────────┤
 │ Fuaad Abdullah — Portfolio         │
-│ Finance student building           │
+│ Economics student building           │
 │ disciplined tools for traders...   │
 │                                    │
 │ heyimfuaad.is-a.dev                      │
@@ -132,10 +132,10 @@ When someone shares `https://heyimfuaad.is-a.dev`:
 │  [OG Image - 1200x630]             │
 ├────────────────────────────────────┤
 │ Fuaad Abdullah — Portfolio         │
-│ Finance student building           │
+│ Economics student building           │
 │ disciplined tools for traders...   │
 │                                    │
-│ HEYIMFUAAD.ME                      │
+│ HEYIMFUAAD.IS-A.DEV                      │
 └────────────────────────────────────┘
 ```
 
