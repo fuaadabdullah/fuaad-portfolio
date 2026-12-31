@@ -8,7 +8,9 @@ export const dynamic = "force-static";
 export const revalidate = 3600; // Revalidate every hour
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://heyimfuaad.is-a.dev";
+  // Canonical domain is fixed in code: a stale NEXT_PUBLIC_SITE_URL env var
+  // in Vercel previously leaked the dead heyimfuaad.me domain into the sitemap.
+  const base = "https://heyimfuaad.is-a.dev";
   const defaultBlogSlugs = [
     "ayah-assistant-release",
     "portfolio-v1-release",

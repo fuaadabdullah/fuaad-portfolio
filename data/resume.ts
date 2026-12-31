@@ -62,6 +62,7 @@ export const resumeData = {
     paragraphs: [
       "GSU undergraduate (BS in Economics in progress, 60/120 credits, target May 2028, working toward actuarial science) and freelance developer (20–30 hrs/week, Atlanta) building trading, automation, and AI tools from lived workflow experience. Founder/lead developer of AyahOS (2025–present, live beta).",
       "I ship products across the stack, from trader-facing calculators and reporting workflows to production AI backends and client sites, with an emphasis on speed, reliability, and measurable outcomes.",
+      "Intuit Tax Exam Level 1 and QuickBooks Certification Level 1 (Nov 2026); PTIN holder, no paid tax seasons yet.",
     ],
     highlights: [
       { label: "Finance edge", value: "Active trader building tools for real trading decisions" },
@@ -255,6 +256,11 @@ export const resumeData = {
         eyebrow: "AI & ML Ops",
         body:
           "Model hosting · Hugging Face Spaces · inference pipelines · LLM provider routing · observability",
+      },
+      {
+        eyebrow: "Certifications",
+        body:
+          "Intuit Tax Exam Level 1 · QuickBooks Certification Level 1 · Intuit Bookkeeping Certification · Tax Preparation Training badge · Three ProAdvisor CPE certificates (all Nov 2026) · PTIN holder",
       },
       {
         eyebrow: "Trading & Ops",
