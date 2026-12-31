@@ -416,7 +416,7 @@ Delivered a complete multi-page site (About, Services, Gallery, Contact/booking,
       "Vercel",
     ],
     links: {
-      live: "https://marcus-website.vercel.app",
+      live: "https://marcus-website-fuaadabdullahs-projects.vercel.app",
       source: "https://github.com/fuaadabdullah/marcus-website",
     },
     results: [

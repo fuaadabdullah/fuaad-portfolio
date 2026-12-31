@@ -66,7 +66,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["elbey", "elbey projects", "mobile mechanic"],
-    answer: "Elbey Projects is a customer-facing marketing site for a mobile mechanic business. It ships a multi-page Next.js site with services, gallery, FAQ, blog, and booking-oriented conversion paths, and the live site runs at marcus-website.vercel.app."
+    answer: "Elbey Projects is a customer-facing marketing site for a mobile mechanic business. It ships a multi-page Next.js site with services, gallery, FAQ, blog, and booking-oriented conversion paths, and the live site runs at marcus-website-fuaadabdullahs-projects.vercel.app."
   },
   {
     trigger: ["gradem8", "grade m8", "hugging face", "hf space"],

@@ -65,7 +65,7 @@ describe("Mock AI API Route", () => {
     it("covers the remaining portfolio projects", async () => {
       const elbey = await postPrompt("tell me about Elbey Projects");
       expect(elbey.data.reply).toContain("mobile mechanic business");
-      expect(elbey.data.reply).toContain("marcus-website.vercel.app");
+      expect(elbey.data.reply).toContain("marcus-website-fuaadabdullahs-projects.vercel.app");
 
       const portfolio = await postPrompt("tell me about your portfolio site");
       expect(portfolio.data.reply).toContain("projects, services, blog content, and professional background");

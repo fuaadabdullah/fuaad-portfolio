@@ -227,7 +227,7 @@ export const resumeData = {
           "Delivered a complete, SEO-ready client site in one week with mobile booking flows and clear service navigation.",
         ],
         links: {
-          live: "https://marcus-website.vercel.app",
+          live: "https://marcus-website-fuaadabdullahs-projects.vercel.app",
           source: "https://github.com/fuaadabdullah/marcus-website",
         },
       },
