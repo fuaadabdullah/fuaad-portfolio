@@ -100,10 +100,13 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
           {project.role && <span><span className="text-white/70">Role:</span> {project.role}</span>}
         </div>
       </header>
+      <nav className="case-toc" aria-label="Case study sections">
+        <a href="#overview">Overview</a><a href="#demo-walkthrough">Demo</a><a href="#problem">Problem</a><a href="#stack">Tech stack</a>
+      </nav>
       <div className="project-preview mb-12"><ProjectPreview project={project} priority sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)" /></div>
 
       {/* Overview */}
-      <section className="mb-14">
+      <section className="mb-14" id="overview">
         <SectionLabel>What it is</SectionLabel>
         <SectionHeading>Overview</SectionHeading>
         <div className="mt-4 space-y-4">
@@ -140,7 +143,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
       )}
 
       {/* Problem / approach */}
-      <section className="mb-14 space-y-8">
+      <section className="mb-14 space-y-8" id="problem">
         <div>
           <SectionLabel>Context</SectionLabel>
           <SectionHeading>Problem &amp; approach</SectionHeading>
@@ -208,7 +211,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
       )}
 
       {/* Tech stack */}
-      <section className="mb-14">
+      <section className="mb-14" id="stack">
         <SectionLabel>Stack</SectionLabel>
         <SectionHeading>Technologies</SectionHeading>
         <div className="mt-4 flex flex-wrap gap-2">
