@@ -13,8 +13,15 @@ export default function LazyChatBox() {
     if (ChatBoxComponent || isLoading) return;
 
     setIsLoading(true);
-    const module = await import("./ChatBox");
-    setChatBoxComponent(() => module.ChatBox);
+    try {
+      const module = await import("./ChatBox");
+      setChatBoxComponent(() => module.ChatBox);
+    } catch {
+      // Chunk failed to load (deploy skew / flaky network): reset so the
+      // button works again instead of staying dead until reload.
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   if (ChatBoxComponent) {

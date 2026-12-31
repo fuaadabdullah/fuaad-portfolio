@@ -272,7 +272,7 @@ export default function RizzkCalculator(): JSX.Element {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <button type="submit" className="button button-primary">
+          <button type="submit" className="button button-primary" disabled={result === null}>
             Save calculation
           </button>
           <button
@@ -319,6 +319,14 @@ export default function RizzkCalculator(): JSX.Element {
                 Position size rounded to whole shares (most brokers don&apos;t
                 accept fractional shares).
               </p>
+              {result.positionSizeRounded === 0 && (
+                <p role="alert" className="surface mt-3 border-l-4 border-l-amber-400 p-4 font-medium">
+                  That risk budget buys less than one whole share, so the
+                  rounded position is 0 shares and the dollar risk above is
+                  theoretical only. Increase the risk amount or widen the
+                  account to trade this setup.
+                </p>
+              )}
 
               <h2 className="section-title mt-10">Percentage moves</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">

@@ -66,7 +66,12 @@ function isAllowedOrigin(request: NextRequest): boolean {
       allowedHosts.push(hostHeader);
     }
     if (process.env.NEXT_PUBLIC_SITE_URL) {
-      allowedHosts.push(new URL(process.env.NEXT_PUBLIC_SITE_URL).host);
+      // A malformed env value must not 403 every chat request
+      try {
+        allowedHosts.push(new URL(process.env.NEXT_PUBLIC_SITE_URL).host);
+      } catch {
+        // ignore malformed NEXT_PUBLIC_SITE_URL
+      }
     }
     return allowedHosts.includes(originHost);
   } catch {

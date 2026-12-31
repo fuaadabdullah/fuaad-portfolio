@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/services`, changeFrequency: "monthly" },
     { url: `${base}/bookkeeping`, changeFrequency: "monthly" },
     { url: `${base}/tools/rizzk`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/fuaad`, changeFrequency: "monthly", priority: 0.5 },
     ...portfolioUrls,
     ...blogUrls,
   ];

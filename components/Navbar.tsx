@@ -36,10 +36,12 @@ function MobileMenu({
   id,
   pathname,
   onClose,
+  onNavigate,
 }: {
   id: string;
   pathname: string;
   onClose: () => void;
+  onNavigate: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -124,7 +126,7 @@ function MobileMenu({
             <Link
               key={link.href}
               href={link.href}
-              onClick={onClose}
+              onClick={onNavigate}
               aria-current={pathname.startsWith(link.href) ? "page" : undefined}
               className="flex items-center justify-between border-b border-[var(--color-border)] py-5 font-display text-2xl hover:text-[var(--color-accent)]"
             >
@@ -153,6 +155,9 @@ export default function Navbar() {
     setOpen(false);
     requestAnimationFrame(() => triggerRef.current?.focus());
   }, []);
+  // Link navigation: close without stealing focus back to the hamburger,
+  // so keyboard users land on the new page content.
+  const closeForNavigation = useCallback(() => setOpen(false), []);
   return (
     <>
       <header className="site-header sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-ink)]/95 backdrop-blur-md">
@@ -207,7 +212,7 @@ export default function Navbar() {
           </button>
         </nav>
       </header>
-      {open && <MobileMenu id={menuId} pathname={pathname} onClose={close} />}
+      {open && <MobileMenu id={menuId} pathname={pathname} onClose={close} onNavigate={closeForNavigation} />}
     </>
   );
 }

@@ -65,7 +65,7 @@ describe("Mock AI API Route", () => {
     it("covers the remaining portfolio projects", async () => {
       const elbey = await postPrompt("tell me about Elbey Projects");
       expect(elbey.data.reply).toContain("mobile mechanic business");
-      expect(elbey.data.reply).toContain("current public Vercel preview deployment");
+      expect(elbey.data.reply).toContain("marcus-website.vercel.app");
 
       const portfolio = await postPrompt("tell me about your portfolio site");
       expect(portfolio.data.reply).toContain("projects, services, blog content, and professional background");
@@ -73,7 +73,7 @@ describe("Mock AI API Route", () => {
 
       const gradem8 = await postPrompt("what is GradeM8?");
       expect(gradem8.data.reply).toContain("Hugging Face Spaces");
-      expect(gradem8.data.reply).toContain("document assessment");
+      expect(gradem8.data.reply).toContain("accuracy is not yet measured");
     });
 
     it("answers common visitor questions about services, background, location, and availability", async () => {

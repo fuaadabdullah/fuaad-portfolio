@@ -34,6 +34,12 @@ function getClientIp(request: NextRequest): string {
  */
 async function isRateLimited(ip: string): Promise<boolean> {
   const now = Date.now();
+  // Evict expired entries so the map cannot grow unbounded
+  if (rateLimitMap.size > 1000) {
+    for (const [key, value] of rateLimitMap) {
+      if (now >= value.resetTime) rateLimitMap.delete(key);
+    }
+  }
   const limit = rateLimitMap.get(ip);
   
   // If no record or TTL expired, allow and create new limit
@@ -58,15 +64,19 @@ async function isRateLimited(ip: string): Promise<boolean> {
  */
 export async function POST(request: NextRequest) {
   try {
-    // Get client IP for rate limiting
-    const clientIp = getClientIp(request);
-
-    // Check rate limit (now async)
-    if (await isRateLimited(clientIp)) {
-      return NextResponse.json(
-        { error: 'Too many submissions. Please try again later.' },
-        { status: 429 }
-      );
+    // Origin check: browsers send Origin on POST; reject cross-site form posts.
+    // Missing Origin (non-browser clients) is allowed — honeypot + rate limit still apply.
+    const origin = request.headers.get('origin');
+    if (origin !== null && origin !== '') {
+      try {
+        const originHost = new URL(origin).host;
+        const hostHeader = request.headers.get('host');
+        if (hostHeader !== null && hostHeader !== '' && originHost !== hostHeader) {
+          return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+        }
+      } catch {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      }
     }
 
     // Parse JSON body; malformed JSON is a client error, not a server failure
@@ -81,6 +91,24 @@ export async function POST(request: NextRequest) {
     // This prevents invalid data from reaching the database
     const validatedData = ContactFormSchema.parse(body);
 
+    // Honeypot filled = bot. Pretend success, store nothing.
+    if (validatedData.company) {
+      return NextResponse.json(
+        { message: 'Your message has been received. Thank you for reaching out!' },
+        { status: 201 }
+      );
+    }
+
+    // Rate-limit only valid submissions, so malformed attempts from a shared
+    // NAT cannot burn a whole office/campus IP's quota.
+    const clientIp = getClientIp(request);
+    if (await isRateLimited(clientIp)) {
+      return NextResponse.json(
+        { error: 'Too many submissions. Please try again later, or email ayahos.dev@gmail.com directly.' },
+        { status: 429 }
+      );
+    }
+
     // Sanitize text fields to prevent XSS (defense-in-depth)
     const sanitizedData = {
       name: sanitizeText(validatedData.name),
@@ -88,12 +116,45 @@ export async function POST(request: NextRequest) {
       message: sanitizeText(validatedData.message),
     };
 
+    if (!sanitizedData.name || !sanitizedData.message) {
+      return NextResponse.json(
+        { error: 'Validation failed', details: { message: 'Message is required' } },
+        { status: 400 }
+      );
+    }
+
     // Insert into database via Prisma
     // Prisma automatically uses parameterized queries, preventing SQL injection
     // Even if malicious SQL is in the data, it's treated as literal string content
     const submission = await prisma.contactSubmission.create({
       data: sanitizedData,
     });
+
+    // Optional email notification via Resend when configured. Without
+    // RESEND_API_KEY the submission is stored only — set the key in Vercel
+    // (and optionally CONTACT_NOTIFY_EMAIL / CONTACT_FROM_EMAIL) to get alerts.
+    if (process.env.RESEND_API_KEY !== undefined && process.env.RESEND_API_KEY !== '') {
+      try {
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: process.env.CONTACT_FROM_EMAIL ?? 'Portfolio <onboarding@resend.dev>',
+            to: [process.env.CONTACT_NOTIFY_EMAIL ?? 'ayahos.dev@gmail.com'],
+            reply_to: sanitizedData.email,
+            subject: `Portfolio contact from ${sanitizedData.name}`,
+            text: `${sanitizedData.message}\n\n— ${sanitizedData.name} <${sanitizedData.email}>`,
+          }),
+        });
+      } catch (notifyError) {
+        console.error('Contact notification failed:', notifyError);
+      }
+    } else {
+      console.warn('Contact submission stored without email notification (RESEND_API_KEY unset), id:', submission.id);
+    }
 
     return NextResponse.json(
       {

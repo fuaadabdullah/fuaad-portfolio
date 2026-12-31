@@ -1,9 +1,8 @@
 import type { FaqItem } from "@/components/FaqList";
 
 /**
- * Content for the unlisted /bookkeeping page — shared by direct link
- * with prospective bookkeeping clients, deliberately kept out of the
- * nav and sitemap and marked noindex.
+ * Content for the /bookkeeping page — launched publicly Dec 31, 2026;
+ * linked from nav, footer, and services, listed in the sitemap, indexable.
  */
 export const bookkeepingServices = [
   {

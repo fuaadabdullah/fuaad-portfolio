@@ -16,6 +16,7 @@ describe("getCuratedReply", () => {
     ["Is he from Saudi Arabia?", "raised in Saudi Arabia"],
     ["Where is he based?", "Atlanta, Georgia"],
     ["Can I book a call?", "schedule a call"],
+    ["Do you do bookkeeping?", "QuickBooks setup and cleanup"],
     ["Have you worked with clients before?", "Elbey Projects"],
     ["Does he trade stocks?", "independent day trader"],
     ["What should a recruiter look at first on this site?", "Ayah Assistant case study"],
@@ -60,6 +61,7 @@ describe("getCuratedReply", () => {
 
   it("does not treat everyday words as technology names", () => {
     expect(getCuratedReply("How would he react to feedback?")).toBeNull();
+    expect(getCuratedReply("Send me a report on his work")).toBeNull();
   });
 
   it.each([

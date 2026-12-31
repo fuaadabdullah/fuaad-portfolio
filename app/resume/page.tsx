@@ -20,7 +20,7 @@ export const metadata = {
   openGraph: {
     title: "Resume – Fuaad Abdullah",
     description:
-      "Finance x dev profile with shipped trading tools, production apps, quantified outcomes, and current availability for fintech SWE roles and internships.",
+      "Finance x dev profile with shipped trading tools, production apps, quantified outcomes, and current availability for part-time tax/bookkeeping roles and fintech internships.",
     images: ["/opengraph-image"],
   },
 };

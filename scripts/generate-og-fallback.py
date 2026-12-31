@@ -12,9 +12,12 @@ OUTPUT = ROOT / "public" / "og-default.png"
 
 
 def load_font(name: str, size: int) -> ImageFont.FreeTypeFont:
+    linux = {"Arial.ttf": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+             "Arial Bold.ttf": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"}
     candidates = [
         f"/System/Library/Fonts/Supplemental/{name}",
         f"/Library/Fonts/{name}",
+        linux.get(name, ""),
     ]
     for candidate in candidates:
         path = Path(candidate)
@@ -41,14 +44,14 @@ draw.text((88, 58), "heyimfuaad.is-a.dev", font=font_label, fill=(255, 255, 255,
 
 badge_box = (904, 54, 1138, 96)
 draw.rounded_rectangle(badge_box, radius=24, fill=(239, 68, 68, 26), outline=(239, 68, 68, 86), width=1)
-draw.text((929, 66), "Finance x Software", font=font_small, fill=(252, 165, 165, 255))
+draw.text((929, 66), "Economics x Software", font=font_small, fill=(252, 165, 165, 255))
 
-draw.text((64, 152), "BUILDER • TRADER • FINANCE MAJOR", font=font_small, fill=(255, 255, 255, 150))
+draw.text((64, 152), "BUILDER • TRADER • ECONOMICS > ACTUARIAL", font=font_small, fill=(255, 255, 255, 150))
 draw.text((64, 206), "Fuaad Abdullah", font=font_h1, fill="white")
 draw.text((64, 278), "Disciplined tools for traders", font=font_h2, fill=(229, 231, 235, 255))
 draw.text((64, 338), "and operators.", font=font_h2, fill=(229, 231, 235, 255))
 
-draw.text((64, 418), "Full-stack builds with a finance edge: trading tools, client sites,", font=font_body, fill=(255, 255, 255, 196))
+draw.text((64, 418), "Full-stack builds with a quantitative edge: trading tools, client sites,", font=font_body, fill=(255, 255, 255, 196))
 draw.text((64, 452), "and numbers-first products that feel sharp, trustworthy, and production-ready.", font=font_body, fill=(255, 255, 255, 196))
 
 chips = ["Next.js", "Python", "Trading Systems", "Client Builds"]

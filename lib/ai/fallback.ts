@@ -6,7 +6,7 @@ export const MOCK_RESPONSES = {
   "services": "Fuaad offers three scoped packages: a small-business website (from $750), an automation or dashboard build (from $500), and QuickBooks setup or cleanup (from $300), each starting with a free consultation. See his [service offerings](/services) or [get in touch to discuss your project](/contact).",
   "tech": "This site runs on Next.js 16 with TypeScript, Tailwind CSS, and MDX. Clean architecture with custom AI integration. Explore the [technical details](/about) or see the [live projects](/portfolio).",
   "portfolio": "This portfolio showcases Fuaad's projects including trading tools, web applications, and development frameworks. Browse the [full portfolio](/portfolio) or [download his resume](/resume).",
-  "fuaad": "Fuaad combines finance expertise with full-stack development, focusing on practical web applications and developer tools. View his [professional background](/about) or [contact him directly](/contact).",
+  "fuaad": "Fuaad combines economics and quantitative training with full-stack development, focusing on practical web applications and developer tools. View his [professional background](/about) or [contact him directly](/contact).",
   "hello": "I can walk you through Fuaad's projects, tech stack, or how to get in touch. Check out his [featured projects](/portfolio) or [learn more about his background](/about)."
 } as const;
 

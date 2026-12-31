@@ -12,13 +12,13 @@ GSU undergraduate (BS in Economics in progress, 60 of 120 credits, graduation ta
 
 I ship products across the stack, from trader-facing calculators and reporting workflows to production AI backends and client sites, with an emphasis on speed, reliability, and measurable outcomes.
 
-**Open to:** fintech software engineering roles, internships, and selective contract work.
+**Open to:** part-time tax/bookkeeping roles, fintech internships, and selective contract work (20–30 hrs/week, remote or Atlanta-hybrid).
 
 ---
 
 ## Skills
 
-**Languages & Frameworks:** Python · TypeScript · JavaScript · Rust · SQL · React · Next.js · Streamlit · FastAPI
+**Languages & Frameworks:** Python · TypeScript · JavaScript · SQL · React · Next.js · Streamlit · FastAPI
 
 **Data & Automation:** pandas · numpy · ETL pipelines · spreadsheet automation · reporting workflows · dashboard delivery
 
