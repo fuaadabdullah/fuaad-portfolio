@@ -4,20 +4,21 @@ import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import { servicesJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { services } from "@/data/services";
+import { services, servicesFaq, servicesProcess } from "@/data/services";
 import projects from "@/data/projects";
 import ContactForm from "@/components/ContactForm";
+import FaqList from "@/components/FaqList";
 import { bookingCta, bookingLink, testimonials } from "@/data/contact";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
-  title: "Let's Work - Fuaad Abdullah",
+  title: "Services - Fuaad Abdullah",
   description:
-    "Custom web development for students, creatives, and small teams: UX/UI polish ($450), launch-ready sites ($950), and full-stack MVPs ($2,400+). Clear scope. Clear price. Clear handoff.",
+    "Three scoped packages for small businesses: a website (from $750), an automation or dashboard build (from $500), and QuickBooks setup or cleanup (from $300). Free consultation, written scope, fixed quote.",
   openGraph: {
-    title: "Let's Work - Fuaad Abdullah",
+    title: "Services - Fuaad Abdullah",
     description:
-      "Custom web development: UX polish, launch-ready sites, and full-stack MVPs. Built with Next.js, deployed properly, handed off clearly.",
+      "Small-business websites from $750, automation/dashboard builds from $500, QuickBooks setup/cleanup from $300. Free consultation first.",
     images: ["/opengraph-image"],
   },
 };
@@ -34,26 +35,27 @@ export default function ServicesPage() {
   return (
     <section className="page-shell">
       <JsonLd data={servicesJsonLd(services)} />
-      <PageHeader label="Selective contract work" title="Let's Work">
+      <PageHeader label="Selective contract work" title="Services">
         <p>
-          Useful websites and software for students, creatives, and small teams.
-          Clear scope. Clear price. Clear handoff.
+          Three scoped packages for small businesses and small teams. Prices
+          are starting-from figures — your actual price is a fixed quote
+          against a written scope, agreed before work starts.
         </p>
       </PageHeader>
 
       <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/contact" className="button button-primary">
+          Free consultation
+        </Link>
         <a
           href={bookingLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="button button-primary"
+          className="button button-secondary"
           aria-label={`${bookingCta.shortLabel} (opens in a new tab)`}
         >
           {bookingCta.shortLabel}
         </a>
-        <Link href="/contact" className="button button-secondary">
-          Get a quote
-        </Link>
       </div>
 
       <section
@@ -109,7 +111,7 @@ export default function ServicesPage() {
             Client feedback
           </p>
           <blockquote className="mt-3 text-xl font-medium text-white">
-            "{testimonial.quote}"
+            &ldquo;{testimonial.quote}&rdquo;
           </blockquote>
           <p className="mt-3 text-sm text-white/65">
             {testimonial.client} · {testimonial.context}
@@ -127,15 +129,27 @@ export default function ServicesPage() {
               <h2 className="text-2xl md:text-3xl font-semibold">
                 {service.title}
               </h2>
+              <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-white/65">
+                {service.bestFor}
+              </p>
               {service.turnaround ? (
                 <p className="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80">
                   {service.turnaround}
                 </p>
               ) : null}
             </div>
-            <span className="text-[color:var(--color-accent)] text-xl font-semibold mt-2 md:mt-0">
-              {service.price}
-            </span>
+            <p className="mt-2 md:mt-0">
+              <span className="block text-xs uppercase tracking-[0.15em] text-white/55">
+                Starting from
+              </span>
+              <span className="text-[color:var(--color-accent)] text-3xl font-semibold">
+                {service.price}
+              </span>
+            </p>
+            <Link href="/contact" className="button button-secondary">
+              Free consultation
+              <span className="sr-only"> about {service.title}</span>
+            </Link>
           </div>
 
           <div className="space-y-6">
@@ -215,15 +229,6 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {testimonial ? (
-                  <blockquote className="mt-5 rounded-xl border border-white/10 bg-black/20 p-4 text-white/85">
-                    "{testimonial.quote}"
-                    <span className="mt-2 block text-sm text-white/55">
-                      {testimonial.client}
-                    </span>
-                  </blockquote>
-                ) : null}
-
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
                   {service.caseStudy.images.map((image) => (
                     <figure
@@ -247,6 +252,40 @@ export default function ServicesPage() {
         </article>
       ))}
 
+      <section
+        className="mt-16 border-t border-[var(--color-border)] pt-10"
+        aria-labelledby="process-heading"
+      >
+        <h2 id="process-heading" className="section-title">
+          How working together goes
+        </h2>
+        <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {servicesProcess.map((step, index) => (
+            <li key={step.title} className="surface p-5">
+              <p className="text-sm text-[var(--color-accent)]">
+                Step {index + 1}
+              </p>
+              <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
+                {step.detail}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section
+        className="mt-16 border-t border-[var(--color-border)] pt-10"
+        aria-labelledby="services-faq-heading"
+      >
+        <h2 id="services-faq-heading" className="section-title">
+          Questions, answered straight
+        </h2>
+        <div className="mt-8">
+          <FaqList items={servicesFaq} />
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section
         className="mt-16 border-t border-white/10 pt-16"
@@ -256,25 +295,26 @@ export default function ServicesPage() {
           id="contact-heading"
           className="text-2xl md:text-4xl font-semibold tracking-tight"
         >
-          Get in Touch
+          Start with a free consultation
         </h2>
         <p className="text-white/80 mt-2 mb-6">
-          Interested in working together? Book the call if you&apos;re ready to
-          start, or send a quick question if you want to talk scope first.
+          Tell me what you&apos;re trying to get done. I&apos;ll reply with
+          whether I&apos;m the right fit and what a scoped quote would look
+          like — no charge for the conversation.
         </p>
         <div className="mb-6 flex flex-wrap gap-3">
+          <Link href="/contact" className="button button-primary">
+            Open contact page
+          </Link>
           <a
             href={bookingLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="button button-primary"
+            className="button button-secondary"
             aria-label={`${bookingCta.shortLabel} (opens in a new tab)`}
           >
             {bookingCta.shortLabel}
           </a>
-          <Link href="/contact" className="button button-secondary">
-            Open contact page
-          </Link>
         </div>
         <ContactForm />
       </section>

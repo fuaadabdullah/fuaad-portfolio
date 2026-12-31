@@ -6,16 +6,17 @@ This is the portfolio of Fuaad Abdullah — a Georgia State University undergrad
 Built with Next.js 16, App Router, TypeScript, Tailwind CSS, and MDX blogs.
 Projects include RIZZK Calculator, Ayah Assistant, personal portfolio site, Elbey Projects customer website, GradeM8 Hugging Face Space demo, and ShopMindAI.
 
-He offers services:
-– Web app builds
-– MVP tooling
-– Custom dashboards
+He offers three scoped service packages:
+– Small-business website (starting from $750)
+– Automation / dashboard build (starting from $500)
+– QuickBooks setup / cleanup (starting from $300)
+Each starts with a free consultation and a written scope with a fixed quote.
 
 Background and contact:
 – Based in Atlanta, Georgia
 – Georgia State University undergraduate, BS in Economics in progress (60/120 credits, target May 2028), working toward actuarial science
 – Intuit Tax Exam Level 1, QuickBooks Certification Level 1, and Intuit Bookkeeping Certification (Nov 2026); PTIN holder; no paid tax seasons yet
-– Open to software engineering roles, internships, contract work, and client projects
+– Available 20–30 hrs/week, remote or Atlanta-hybrid: part-time tax/bookkeeping roles, fintech/AI internships, and select contract work
 – Professional mailbox: ayahos.dev@gmail.com; contact form: https://heyimfuaad.is-a.dev/contact
 
 Blog topics cover:
@@ -72,13 +73,13 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["services", "offer", "what do you do", "hire", "work with", "build me", "can you build", "ecommerce", "e-commerce"],
-    answer: "Fuaad offers web app builds, MVP tooling, custom dashboards, and focused productized services like UX polish, launch-ready websites, mini tools, and MVP bootstrap engagements."
+    answer: "Fuaad offers three scoped packages: a small-business website (starting from $750), an automation or dashboard build (starting from $500), and QuickBooks setup or cleanup (starting from $300). Each starts with a free consultation through the [contact form](/contact), then a written scope with a fixed quote."
   },
   // TinyLlama invented answers for everything below when it wasn't curated (a made-up college,
   // "no blog posts", generic prices, "search for fuaa dabullah"), so these facts stay reviewed.
   {
     trigger: ["pricing", "price", "cost", "rates", "how much", "budget", "quote", "turnaround", "how long does"],
-    answer: "Published starting prices: UX/UI Polish Sprint $450 (1 week), Website Launch Package $950, Mini Tools from $199, and MVP Bootstrap from $2,400 (about 4 weeks to production). Scope and final price are confirmed before work starts; details are on the [services page](/services)."
+    answer: "Published starting-from prices: Small-Business Website from $750, Automation / Dashboard Build from $500, and QuickBooks Setup / Cleanup from $300. The free consultation comes first; scope and final fixed price are agreed in writing before work starts. Details are on the [services page](/services)."
   },
   {
     trigger: ["clients", "client work", "client project", "worked with clients", "testimonial", "freelance"],
@@ -102,7 +103,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["availability", "open to work", "open to", "looking for roles", "internship", "full-time", "full time", "job", "hiring", "available for"],
-    answer: "He is open to software engineering roles, internships, contract work, and client projects."
+    answer: "He is available 20–30 hours a week, remote or Atlanta-hybrid, across two lanes: part-time tax and bookkeeping roles, and fintech/AI internships plus select contract work. The [contact form](/contact) is the way to reach him."
   },
   {
     // TinyLlama invented "the site is not yet deployed" for these, so they get reviewed facts

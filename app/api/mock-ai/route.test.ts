@@ -78,8 +78,8 @@ describe("Mock AI API Route", () => {
 
     it("answers common visitor questions about services, background, location, and availability", async () => {
       const services = await postPrompt("what services do you offer?");
-      expect(services.data.reply).toContain("web app builds");
-      expect(services.data.reply).toContain("MVP bootstrap");
+      expect(services.data.reply).toContain("small-business website");
+      expect(services.data.reply).toContain("QuickBooks setup or cleanup");
 
       const background = await postPrompt("tell me about your background");
       expect(background.data.reply).toContain("Georgia State University undergraduate");
@@ -88,7 +88,7 @@ describe("Mock AI API Route", () => {
       expect(location.data.reply).toContain("Atlanta, Georgia");
 
       const availability = await postPrompt("are you open to work?");
-      expect(availability.data.reply).toContain("open to software engineering roles");
+      expect(availability.data.reply).toContain("part-time tax and bookkeeping roles");
     });
 
     it("answers questions that open with a greeting instead of only greeting back", async () => {
