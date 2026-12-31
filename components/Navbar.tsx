@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import SocialIcon from "./SocialIcon";
+import Logo from "./Logo";
 
 const links = [
   { href: "/profile", label: "Profile" },
@@ -168,14 +169,9 @@ export default function Navbar() {
           <Link
             href="/"
             className="flex items-center gap-3 font-display text-base font-semibold tracking-tight"
-            aria-label="Hey I'm Fuaad — home"
+            aria-label="Hey I&apos;m Fuaad — Fuaad Abdullah, home"
           >
-            <span
-              className="brand-mark flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden"
-              aria-hidden="true"
-            >
-              <span className="block h-full w-full" style={{ backgroundImage: "url(/fa-professional-monogram.jpg)", backgroundPosition: "center", backgroundSize: "220%" }} />
-            </span>
+            <Logo className="h-10 w-10 shrink-0" />
             Hey I&apos;m Fuaad
           </Link>
           <div className="hidden items-center gap-8 md:flex">

@@ -249,11 +249,6 @@
     border-top: 1px solid var(--color-border);
     padding-top: 20px;
   }
-  .brand-mark {
-    color: var(--color-ink);
-    background: var(--color-accent);
-    border-radius: 12px 12px 12px 3px;
-  }
   .hero-copy {
     min-width: 0;
   }
