@@ -7,7 +7,7 @@
   --color-accent: #c5f58b;
   --color-accent-soft: #222e1b;
   --color-muted: #b0b8ad;
-  --color-border: #30372e;
+  --color-border: #3a4438;
   color-scheme: dark;
 }
 @theme inline {
@@ -109,7 +109,7 @@
     line-height: 1.2;
   }
   .section-space {
-    margin-top: 104px;
+    margin-top: clamp(64px, 9vw, 104px);
   }
   .intro-text {
     max-width: 65ch;
@@ -545,3 +545,12 @@
   .reveal-ready { opacity: 1 !important; transform: none !important; }
   .hero-signal { display: none; }
 }
+
+/* Design audit polish */
+.section-title-sm { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; line-height: 1.25; }
+.surface { transition: border-color .2s ease; }
+a.surface:hover, .surface-hover:hover { border-color: #6c815c; }
+.case-toc { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0; }
+.case-toc a { border:1px solid var(--color-border); border-radius:999px; padding:8px 14px; font-size:.875rem; color:var(--color-muted); }
+.case-toc a:hover { color:var(--color-accent); border-color:#6c815c; }
+@media (max-width:640px){ .page-shell{padding-top:56px;padding-bottom:64px} }

@@ -162,46 +162,22 @@ The interface pairs chat with system status panels so you can see provider healt
       },
       {
         type: "image",
-        src: "/projects/goblin-assistant-main-interface.png",
+        src: "/videos/ayah-assistant-poster.jpg",
         width: 1280,
         height: 850,
         alt: "Ayah Assistant main interface",
         status: "ready",
       },
-      {
-        type: "image",
-        src: "/projects/goblin-live-control-panel.png",
-        width: 1280,
-        height: 800,
-        alt: "AyahOS control panel with component status",
-        status: "ready",
-      },
-      {
-        type: "image",
-        src: "/projects/goblinos-chat-workflow.webp",
-        width: 1280,
-        height: 808,
-        alt: "Ayah Assistant chat workflow",
-        status: "ready",
-      },
-      {
-        type: "image",
-        src: "/projects/goblin-live-agent.png",
-        width: 1280,
-        height: 800,
-        alt: "AyahOS agent workflow execution page",
-        status: "ready",
-      },
     ],
     image: {
-      src: "/projects/goblin-assistant-main-interface.png",
+      src: "/videos/ayah-assistant-poster.jpg",
       width: 1280,
       height: 850,
       alt: "Ayah Assistant home screen with navigation and quick actions",
     },
     gallery: [
       {
-        src: "/projects/goblin-assistant-main-interface.png",
+        src: "/videos/ayah-assistant-poster.jpg",
         width: 1280,
         height: 850,
         alt: "Ayah Assistant chat and status panels in the main product view",
@@ -253,31 +229,15 @@ The interface pairs chat with system status panels so you can see provider healt
       "Every chat turn follows the same path: a typed contract from the UI, an internal-key-authenticated hop to the gateway, strategy and health evaluation, the provider call, and a normalized response that carries telemetry back to the status panels. The committed code implements the scoring and provider-selection mechanics; the 429-triggered failover branch is design behavior, noted as such in the diagram.",
     observability: {
       intro:
-        "Routing logic you can't see is routing logic you can't trust. The app includes a control panel for component health, routing status, and audit logs with a freshness timestamp. These captures show the implemented product surface, not mockups.",
+        "Routing logic you can't see is routing logic you can't trust. The app includes a control panel for component health, routing status, and audit logs with a freshness timestamp. This capture shows the implemented product surface, not a mockup.",
       shots: [
         {
-          src: "/projects/goblin-live-control-panel.png",
+          src: "/videos/ayah-assistant-poster.jpg",
           width: 1280,
           height: 800,
           alt: "Ayah Assistant control panel showing status for models, routing, and sandbox components",
           caption:
-            "Control panel — component health reported in-product: Models ok, Routing ok, Sandbox degraded, with a refresh action and audit-log surface. This capture demonstrates the status surface without asserting a production incident.",
-        },
-        {
-          src: "/projects/goblin-live-chat.png",
-          width: 1280,
-          height: 800,
-          alt: "Ayah Assistant chat workspace with guest mode, saved threads, and tool panels",
-          caption:
-            "Chat workspace — the primary surface. Threads, tool routing across chat/search/sandbox/admin panels, and guest-mode access so the demo works without an account.",
-        },
-        {
-          src: "/projects/goblin-live-agent.png",
-          width: 1280,
-          height: 800,
-          alt: "Ayah Assistant agent workflow execution page showing task intake, worker status, logs, and PR review flow",
-          caption:
-            "Agent workflow execution — task intake normalizes UI requests and GitHub issues into one task record; a background worker runs Aider, tests, and the PR flow while status, logs, and artifacts are tracked per task. Observability extends past chat into orchestration.",
+            "Current Ayah Assistant control panel — provider, routing, and sandbox status with the live chat demo and platform capability panels.",
         },
       ],
     },
@@ -319,9 +279,9 @@ The interface pairs chat with system status panels so you can see provider healt
     challengesSummary:
       "A sizing tool is only useful if it's faster than the mental math it replaces, under time pressure, on a phone. That meant fighting Streamlit's reactive model for real-time calculation without lag, and validating inputs hard enough that a typo can't produce a confident, wrong position size.",
     featured: true,
-    title: "(⌐■_■) RIZZK Calculator 🚀",
+    title: "RIZZK Calculator",
     tagline: "Position sizing and risk/reward math with a responsive UI.",
-    description: `(⌐■_■) RIZZK Calculator 🚀 is a production-grade risk management tool designed for day traders who need to make quick, accurate position sizing decisions. Built with Python and Streamlit, it provides real-time calculations for stop-loss, take-profit, and position size based on account risk parameters.
+    description: `RIZZK Calculator is a production-grade risk management tool designed for day traders who need to make quick, accurate position sizing decisions. Built with Python and Streamlit, it provides real-time calculations for stop-loss, take-profit, and position size based on account risk parameters.
 
 The tool removes the manual calculation step from pre-trade sizing decisions. It features an intuitive interface with interactive charts powered by Plotly, making complex risk/reward scenarios easy to visualize and understand.`,
     tech: ["Python", "Streamlit", "Plotly", "Docker", "Azure"],

@@ -112,12 +112,6 @@ describe("Project detail route", () => {
     expect(
       screen.getByAltText(/control panel showing status/i)
     ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(/chat workspace with guest mode/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(/agent workflow execution page showing task intake/i)
-    ).toBeInTheDocument();
   });
 
   it("does not render flagship systems sections for other projects", async () => {

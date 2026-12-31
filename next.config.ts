@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // CSP headers for LinkedIn badge integration
+  // CSP headers for Credly badge embed
   async headers() {
     return [
       {
@@ -51,8 +51,8 @@ const nextConfig: NextConfig = {
               "base-uri 'self'",
               "form-action 'self'",
               "frame-ancestors 'none'",
-              `script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === "production" ? "" : "'unsafe-eval'"} https://platform.linkedin.com https://www.linkedin.com https://va.vercel-scripts.com https://badges.linkedin.com`,
-              "frame-src https://www.linkedin.com",
+              `script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === "production" ? "" : "'unsafe-eval'"} https://platform.linkedin.com https://www.linkedin.com https://va.vercel-scripts.com https://badges.linkedin.com https://cdn.credly.com`,
+              "frame-src https://www.linkedin.com https://www.credly.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self' data:",

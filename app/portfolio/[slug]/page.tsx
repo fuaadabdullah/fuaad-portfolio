@@ -173,10 +173,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
         </div>
       </header>
+      <nav className="case-toc" aria-label="Case study sections">
+        <a href="#problem">Problem</a><a href="#overview">Overview</a><a href="#demo-walkthrough">Demo</a><a href="#stack">Tech stack</a>
+      </nav>
       <div className="project-preview mb-12"><ProjectPreview project={project} priority sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)" /></div>
 
       {(project.problem || project.audienceAndStakes || project.approach || project.tradeoffs || project.impact || (project.learnings && project.learnings.length > 0)) && (
-        <section className="mb-12">
+        <section className="mb-12" id="problem">
           <h2 className="text-2xl font-semibold mb-6 text-[var(--color-accent)]">Problem framing & decision process</h2>
           <div className="space-y-8">
             {project.problem && (
@@ -234,7 +237,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      <section className="mb-12">
+      <section className="mb-12" id="overview">
         <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Overview</h2>
         <div className="prose prose-invert max-w-none">
           {project.description.split('\n\n').map((paragraph, idx) => (
@@ -260,7 +263,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      <section className="mb-12">
+      <section className="mb-12" id="stack">
         <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Tech stack</h2>
         <div className="flex flex-wrap gap-2" aria-label="Technologies used">
           {project.tech.map((t) => (

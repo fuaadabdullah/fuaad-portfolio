@@ -20,7 +20,7 @@ export const metadata = {
   openGraph: {
     title: "Resume – Fuaad Abdullah",
     description:
-      "Finance x dev profile with shipped trading tools, production apps, quantified outcomes, and current availability for part-time tax/bookkeeping roles and fintech internships.",
+      "Economics × software profile with shipped trading tools, production apps, quantified outcomes, and current availability for part-time tax/bookkeeping roles and fintech internships.",
     images: ["/opengraph-image"],
   },
 };
@@ -227,7 +227,7 @@ function ResumeHero({
             {header.availability}
           </span>
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-zinc-100">
-            Finance x software
+            Economics × software
           </span>
         </div>
         <div className="space-y-2">

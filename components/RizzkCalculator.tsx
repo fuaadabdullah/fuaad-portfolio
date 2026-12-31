@@ -303,7 +303,7 @@ export default function RizzkCalculator(): JSX.Element {
           moves !== null &&
           rr !== null && (
             <>
-              <h2 className="section-title">Key metrics</h2>
+              <h2 className="section-title-sm">Key metrics</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 <Metric
                   label="Position Size"
@@ -328,7 +328,7 @@ export default function RizzkCalculator(): JSX.Element {
                 </p>
               )}
 
-              <h2 className="section-title mt-10">Percentage moves</h2>
+              <h2 className="section-title-sm mt-10">Percentage moves</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <Metric
                   label="% Move to Stop"
@@ -340,7 +340,7 @@ export default function RizzkCalculator(): JSX.Element {
                 />
               </div>
 
-              <h2 className="section-title mt-10">Risk / reward scenarios</h2>
+              <h2 className="section-title-sm mt-10">Risk / reward scenarios</h2>
               <ul className="mt-6 space-y-3">
                 {bars.map((bar) => (
                   <li key={bar.label}>
@@ -367,7 +367,7 @@ export default function RizzkCalculator(): JSX.Element {
           )
         )}
 
-        <h2 className="section-title mt-10">Calculation history</h2>
+        <h2 className="section-title-sm mt-10">Calculation history</h2>
         {history.length === 0 ? (
           <p className="mt-4 text-[var(--color-muted)]">
             No saved calculations yet. Run one and save it here.
