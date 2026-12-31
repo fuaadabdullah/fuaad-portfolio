@@ -40,6 +40,17 @@ export default function CertificationsBlock({
           <p className="mt-2 leading-relaxed text-[var(--color-muted)]">
             {actuarialStudy.detail}
           </p>
+          <p className="mt-2">
+            <a
+              href={actuarialStudy.studyLogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+              aria-label={`${actuarialStudy.studyLogLabel} (opens in a new tab)`}
+            >
+              {actuarialStudy.studyLogLabel}
+            </a>
+          </p>
         </div>
       ) : null}
     </div>

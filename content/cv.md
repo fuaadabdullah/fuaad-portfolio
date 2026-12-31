@@ -59,7 +59,7 @@ Founder and lead developer (2025–present); live beta at ayah-assistant.vercel.
 
 AI grading assistant with rubric-based feedback and production-minded test coverage.
 
-*Python · Gradio · Hugging Face · pytest*
+*Next.js · TypeScript · Hugging Face · Vercel*
 
 - **Problem / research question:** How can repetitive grading work be reduced without making the output too opaque or brittle to trust?
 - **Approach:** Combined document parsing, structured prompts, and strong test coverage so grading support could be evaluated as a workflow, not just a demo.
