@@ -45,8 +45,12 @@ describe("Project detail route", () => {
     render(page);
 
     expect(
-      screen.getByRole("heading", { name: /Results at a glance/i })
+      screen.getByRole("heading", { name: /^Results$/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /^Challenges$/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/self-reported estimates/i).length).toBeGreaterThan(0);
     expect(
       screen.getByRole("heading", { name: /Demo walkthrough/i })
     ).toBeInTheDocument();
@@ -86,6 +90,13 @@ describe("Project detail route", () => {
     expect(
       screen.getByRole("heading", { name: /What changes at 10× scale/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /^Results$/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /^Challenges$/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/don't publish user counts/i)).toBeInTheDocument();
 
     // Diagrams render with accessible names
     expect(screen.getByTestId("goblin-architecture-diagram")).toBeInTheDocument();

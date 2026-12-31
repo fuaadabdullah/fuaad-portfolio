@@ -2,7 +2,7 @@ import Link from "next/link";
 import ProjectPreview from "@/components/ProjectPreview";
 import Badge from "@/components/Badge";
 import ProjectProofMedia from "@/components/ProjectProofMedia";
-import ProjectResultChips from "@/components/ProjectResultChips";
+import ResultsAndChallenges from "@/components/case-study/ResultsAndChallenges";
 import GoblinArchitectureDiagram from "@/components/case-study/GoblinArchitectureDiagram";
 import GoblinRoutingSequence from "@/components/case-study/GoblinRoutingSequence";
 import ProductionObservability from "@/components/case-study/ProductionObservability";
@@ -94,8 +94,6 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
           )}
         </div>
 
-        <ProjectResultChips results={project.results} />
-
         <div className="flex flex-wrap gap-5 mt-6 text-sm text-white/50">
           {project.timeline && <span><span className="text-white/70">Timeline:</span> {project.timeline}</span>}
           {project.role && <span><span className="text-white/70">Role:</span> {project.role}</span>}
@@ -113,6 +111,8 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
           ))}
         </div>
       </section>
+
+      <ResultsAndChallenges project={project} />
 
       {/* Architecture diagram */}
       {/* Primary demo media (hero proof) */}
@@ -159,12 +159,6 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
           <div>
             <h3 className="text-base font-medium text-white/90 mb-2">Approach</h3>
             <p className="leading-relaxed text-white/70">{project.approach}</p>
-          </div>
-        )}
-        {project.impact && (
-          <div>
-            <h3 className="text-base font-medium text-white/90 mb-2">Outcome</h3>
-            <p className="leading-relaxed text-white/70">{project.impact}</p>
           </div>
         )}
       </section>
