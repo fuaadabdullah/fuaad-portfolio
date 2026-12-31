@@ -63,7 +63,7 @@ AI grading assistant with rubric-based feedback and production-minded test cover
 
 - **Problem / research question:** How can repetitive grading work be reduced without making the output too opaque or brittle to trust?
 - **Approach:** Combined document parsing, structured prompts, and strong test coverage so grading support could be evaluated as a workflow, not just a demo.
-- **Outcome:** Reduced routine grading time by 60-70%, based on informal teacher feedback, while maintaining reliability with 285+ tests.
+- **Outcome:** Reduced routine grading time by 60-70%, based on informal teacher feedback, with 13 test files covering the document-parsing and grading flows.
 
 ### Portfolio
 

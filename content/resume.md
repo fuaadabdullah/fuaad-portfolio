@@ -96,7 +96,7 @@ AI grading assistant with rubric-based feedback and production-minded test cover
 *Python · Gradio · Hugging Face · pytest*
 
 - Reduced routine grading time by 60-70% (informal teacher feedback) while supporting 4 document formats.
-- Backed the app with 285+ tests to keep document parsing and grading flows reliable.
+- Backed the app with 13 test files covering the document-parsing and grading flows.
 
 ### Portfolio
 

@@ -73,8 +73,7 @@ export const projectContent: ContentEntry[] = [
       "Risk/reward ratio analysis",
       "Mobile-first responsive design",
       "Built with Python and Streamlit",
-      "500+ active users",
-      "Hosted on Azure"
+      "Formerly hosted on Azure — demo offline, video walkthrough on the case-study page"
     ]
   },
   {
@@ -141,8 +140,21 @@ export const projectContent: ContentEntry[] = [
       "Structured intake for VIN, OBD codes, and free-text symptoms",
       "Ranked likely causes plus confirmatory tests",
       "Operational health and metrics endpoints (`/health`, `/metrics`)",
-      "Azure App Service deployment",
+      "Azure App Service deployment (demo currently offline)",
       "Canonical repository: github.com/fuaadabdullah/shopmind-ai"
+    ]
+  },
+  {
+    slug: "actuarial-loss-simulator",
+    title: "Actuarial Loss Simulator",
+    summary:
+      "Frequency–severity Monte Carlo model of aggregate insurance loss in zero-dependency Python: pure premium, VaR/TVaR, and pricing principles, with analytic moments printed beside simulated results. Built while studying for SOA Exam P (no exams passed yet); educational model, not actuarial advice.",
+    keyPoints: [
+      "Poisson/Negative Binomial frequency; Lognormal/Pareto/Gamma severity",
+      "Per-claim deductibles and limits; VaR/TVaR at 95% and 99%",
+      "Seeded, reproducible runs (seed 42, 100k sims: pure premium $18,406 vs analytic $18,373)",
+      "21/21 unit tests; Python 3 standard library only",
+      "Canonical repository: github.com/fuaadabdullah/actuarial-loss-simulator"
     ]
   }
 ];

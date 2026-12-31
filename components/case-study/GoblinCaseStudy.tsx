@@ -3,6 +3,7 @@ import ProjectPreview from "@/components/ProjectPreview";
 import Badge from "@/components/Badge";
 import ProjectProofMedia from "@/components/ProjectProofMedia";
 import ResultsAndChallenges from "@/components/case-study/ResultsAndChallenges";
+import DemoVideo from "@/components/DemoVideo";
 import GoblinArchitectureDiagram from "@/components/case-study/GoblinArchitectureDiagram";
 import GoblinRoutingSequence from "@/components/case-study/GoblinRoutingSequence";
 import ProductionObservability from "@/components/case-study/ProductionObservability";
@@ -116,11 +117,12 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
 
       {/* Architecture diagram */}
       {/* Primary demo media (hero proof) */}
-      {project.proofMedia && project.proofMedia.length > 0 && (
-        <section className="mb-14">
+      {((project.proofMedia && project.proofMedia.length > 0) || project.demoVideo !== undefined) && (
+        <section className="mb-14" id="demo-walkthrough">
           <SectionLabel>See it running</SectionLabel>
           <SectionHeading>Demo walkthrough</SectionHeading>
           <div className="mt-4">
+            {project.demoVideo !== undefined && <DemoVideo demoVideo={project.demoVideo} />}
             <ProjectProofMedia media={project.proofMedia} mode="detail" />
           </div>
         </section>

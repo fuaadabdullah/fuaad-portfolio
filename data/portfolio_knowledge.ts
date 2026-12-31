@@ -4,7 +4,7 @@ import { blogContent } from "@/data/site_content";
 export const siteFacts = `
 This is the portfolio of Fuaad Abdullah — a Georgia State University undergraduate (BS in Economics in progress, 60 of 120 credits, graduation target May 2028, working toward actuarial science), freelance developer (20–30 hrs/week) in Atlanta, and founder/lead developer of AyahOS (2025–present, live beta).
 Built with Next.js 16, App Router, TypeScript, Tailwind CSS, and MDX blogs.
-Projects include RIZZK Calculator, Ayah Assistant, personal portfolio site, Elbey Projects customer website, GradeM8 Hugging Face Space demo, and ShopMindAI.
+Projects include RIZZK Calculator, Ayah Assistant, personal portfolio site, Elbey Projects customer website, GradeM8 Hugging Face Space demo, ShopMindAI, and the Actuarial Loss Simulator.
 
 He offers three scoped service packages:
 – Small-business website (starting from $750)
@@ -48,7 +48,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["shopmind", "shopmindai", "automotive ai", "diagnostic assistant"],
-    answer: "ShopMindAI is an automotive diagnostic assistant that turns VIN, OBD code, and symptom input into ranked likely causes and confirmatory tests. It is built with FastAPI, exposes health and metrics endpoints for observability, and is deployed on Azure."
+    answer: "ShopMindAI is an automotive diagnostic assistant that turns VIN, OBD code, and symptom input into ranked likely causes and confirmatory tests. It is built with FastAPI, exposes health and metrics endpoints for observability, and was deployed on Azure (that demo is currently offline; screenshots and source are on its case-study page)."
   },
   {
     // Listed before "this site" so recruiter questions that mention the site land here on a tie
@@ -57,7 +57,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["view projects", "projects", "what has fuaad built", "what have you built", "case study", "case studies"],
-    answer: "Fuaad's projects include RIZZK Calculator (risk management for day traders), Ayah Assistant (a multi-provider, privacy-first AI assistant), ShopMindAI (automotive diagnostics), Elbey Projects (a marketing site for a mobile mechanic business), GradeM8 (a grading workflow demo on Hugging Face Spaces), and this portfolio site. Browse them on the [projects page](/portfolio)."
+    answer: "Fuaad's projects include RIZZK Calculator (risk management for day traders), Ayah Assistant (a multi-provider, privacy-first AI assistant), ShopMindAI (automotive diagnostics), Elbey Projects (a marketing site for a mobile mechanic business), GradeM8 (a grading workflow demo on Hugging Face Spaces), the Actuarial Loss Simulator (a frequency–severity Monte Carlo pricing model built while studying for SOA Exam P), and this portfolio site. Browse them on the [projects page](/portfolio)."
   },
   {
     trigger: ["portfolio site", "personal portfolio", "this site", "your portfolio"],
@@ -108,7 +108,7 @@ export const faq: FaqEntry[] = [
   {
     // TinyLlama invented "the site is not yet deployed" for these, so they get reviewed facts
     trigger: ["deploy", "hosted", "hosting", "where is it live", "cloud"],
-    answer: "This portfolio is live at heyimfuaad.is-a.dev on Vercel. Ayah Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator and ShopMindAI run on Azure App Service, GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Live links for each are on the [projects page](/portfolio)."
+    answer: "This portfolio is live at heyimfuaad.is-a.dev on Vercel. Ayah Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator and ShopMindAI were deployed on Azure App Service — both demos are currently offline, so their case-study pages carry a video walkthrough (RIZZK) and screenshots/source (ShopMindAI) instead of live links. GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Links for each are on the [projects page](/portfolio)."
   },
   {
     trigger: ["tech stack", "built with", "tech", "programming language", "code in"],

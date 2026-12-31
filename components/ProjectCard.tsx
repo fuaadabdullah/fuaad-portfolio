@@ -58,6 +58,15 @@ export default function ProjectCard({
                 Live demo
               </a>
             )}
+            {project.demoOfflineNote !== undefined && (
+              <Link
+                className="text-link"
+                href={`/portfolio/${project.slug}${project.demoVideo !== undefined ? "#demo-video" : "#demo-walkthrough"}`}
+                aria-label={`${project.demoVideo !== undefined ? "Video walkthrough" : "Demo screenshots"} — ${project.title} (live demo offline)`}
+              >
+                {project.demoVideo !== undefined ? "Video walkthrough" : "Demo screenshots"}
+              </Link>
+            )}
             {project.links?.source && (
               <a
                 className="text-link"
