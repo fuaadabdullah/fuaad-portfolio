@@ -188,7 +188,7 @@ describe('ChatMessage Component', () => {
     render(<ChatMessage message={message} />);
 
     expect(screen.getByTestId('message-text')).toHaveTextContent(
-      'He built GoblinOS Assistant, the RIZZK calculator, ShopMindAI, GradeM8, and TinyLlama runs the chat.',
+      'He built Ayah Assistant, the RIZZK calculator, ShopMindAI, GradeM8, and TinyLlama runs the chat.',
     );
   });
 

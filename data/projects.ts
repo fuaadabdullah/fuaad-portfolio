@@ -36,7 +36,7 @@ export interface Project {
   approach?: string;
   tradeoffs?: string;
   impact?: string;
-  // Flagship case study extensions (currently GoblinOS)
+  // Flagship case study extensions (currently Ayah Assistant)
   architectureDiagram?: string;
   routingSequence?: string;
   observability?: ObservabilitySection;
@@ -81,12 +81,12 @@ export interface AtScaleSection {
 
 const projects: Project[] = [
   {
-    slug: "goblin-assistant",
+    slug: "ayah-assistant",
     featured: true,
-    title: "GoblinOS Assistant",
+    title: "Ayah Assistant",
     tagline:
       "A multi-provider, privacy-first AI assistant with observable routing.",
-    description: `GoblinOS Assistant is a multi-provider, privacy-first AI assistant with intelligent model routing.
+    description: `Ayah Assistant is the live beta of AyahOS — a multi-provider, privacy-first AI assistant with intelligent model routing, built and led by Fuaad since 2025.
 
 The interface pairs chat with system status panels so you can see provider health, latency, and routing behavior at a glance. The Vercel-hosted frontend is paired with a Dockerized FastAPI (Python) backend with a SQL data layer. Docker keeps the backend runtime reproducible.`,
     tech: [
@@ -101,8 +101,8 @@ The interface pairs chat with system status panels so you can see provider healt
       "Vercel",
     ],
     links: {
-      live: "https://goblin-assistant.vercel.app",
-      source: "https://github.com/fuaadabdullah/goblin-assistant",
+      live: "https://ayah-assistant.vercel.app",
+      source: "https://github.com/fuaadabdullah/ayah-assistant",
     },
     results: [
       {
@@ -127,7 +127,7 @@ The interface pairs chat with system status panels so you can see provider healt
         src: "/projects/demos/goblin-assistant-demo.gif",
         width: 1280,
         height: 800,
-        alt: "GoblinOS control-panel demo — status board with status indicators, rotating 'Currently running' domain tag, chat preview, and a health badge toggling between Degraded and OK",
+        alt: "AyahOS control-panel demo — status board with status indicators, rotating 'Currently running' domain tag, chat preview, and a health badge toggling between Degraded and OK",
         status: "ready",
       },
       {
@@ -135,7 +135,7 @@ The interface pairs chat with system status panels so you can see provider healt
         src: "/projects/goblin-assistant-main-interface.png",
         width: 1280,
         height: 850,
-        alt: "Goblin Assistant main interface",
+        alt: "Ayah Assistant main interface",
         status: "ready",
       },
       {
@@ -143,7 +143,7 @@ The interface pairs chat with system status panels so you can see provider healt
         src: "/projects/goblin-live-control-panel.png",
         width: 1280,
         height: 800,
-        alt: "GoblinOS control panel with component status",
+        alt: "AyahOS control panel with component status",
         status: "ready",
       },
       {
@@ -151,7 +151,7 @@ The interface pairs chat with system status panels so you can see provider healt
         src: "/projects/goblinos-chat-workflow.webp",
         width: 1280,
         height: 808,
-        alt: "GoblinOS Assistant chat workflow",
+        alt: "Ayah Assistant chat workflow",
         status: "ready",
       },
       {
@@ -159,7 +159,7 @@ The interface pairs chat with system status panels so you can see provider healt
         src: "/projects/goblin-live-agent.png",
         width: 1280,
         height: 800,
-        alt: "GoblinOS agent workflow execution page",
+        alt: "AyahOS agent workflow execution page",
         status: "ready",
       },
     ],
@@ -167,14 +167,14 @@ The interface pairs chat with system status panels so you can see provider healt
       src: "/projects/goblin-assistant-main-interface.png",
       width: 1280,
       height: 850,
-      alt: "Goblin Assistant home screen with navigation and quick actions",
+      alt: "Ayah Assistant home screen with navigation and quick actions",
     },
     gallery: [
       {
         src: "/projects/goblin-assistant-main-interface.png",
         width: 1280,
         height: 850,
-        alt: "Goblin Assistant chat and status panels in the main product view",
+        alt: "Ayah Assistant chat and status panels in the main product view",
       },
     ],
     timeline: "Ongoing",
@@ -229,7 +229,7 @@ The interface pairs chat with system status panels so you can see provider healt
           src: "/projects/goblin-live-control-panel.png",
           width: 1280,
           height: 800,
-          alt: "GoblinOS Assistant control panel showing status for models, routing, and sandbox components",
+          alt: "Ayah Assistant control panel showing status for models, routing, and sandbox components",
           caption:
             "Control panel — component health reported in-product: Models ok, Routing ok, Sandbox degraded, with a refresh action and audit-log surface. This capture demonstrates the status surface without asserting a production incident.",
         },
@@ -237,7 +237,7 @@ The interface pairs chat with system status panels so you can see provider healt
           src: "/projects/goblin-live-chat.png",
           width: 1280,
           height: 800,
-          alt: "GoblinOS Assistant chat workspace with guest mode, saved threads, and tool panels",
+          alt: "Ayah Assistant chat workspace with guest mode, saved threads, and tool panels",
           caption:
             "Chat workspace — the primary surface. Threads, tool routing across chat/search/sandbox/admin panels, and guest-mode access so the demo works without an account.",
         },
@@ -245,7 +245,7 @@ The interface pairs chat with system status panels so you can see provider healt
           src: "/projects/goblin-live-agent.png",
           width: 1280,
           height: 800,
-          alt: "GoblinOS Assistant agent workflow execution page showing task intake, worker status, logs, and PR review flow",
+          alt: "Ayah Assistant agent workflow execution page showing task intake, worker status, logs, and PR review flow",
           caption:
             "Agent workflow execution — task intake normalizes UI requests and GitHub issues into one task record; a background worker runs Aider, tests, and the PR flow while status, logs, and artifacts are tracked per task. Observability extends past chat into orchestration.",
         },
@@ -706,7 +706,7 @@ The platform combines VIN and OBD-code intake, retrieval context, and LLM-suppor
 Designed with a mobile-first approach; latest public Lighthouse mobile audit (Aug 2026) scored performance 89/100 and SEO/best-practices 100/100 — dated audit artifacts are published alongside the project results. Deployed on Vercel with automatic CI/CD integration for seamless updates.`,
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX", "Vercel"],
     links: {
-      live: "https://heyimfuaad.me",
+      live: "https://heyimfuaad.is-a.dev",
       source: "https://github.com/fuaadabdullah/fuaad-portfolio",
     },
     results: [

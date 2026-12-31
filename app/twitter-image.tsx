@@ -55,7 +55,7 @@ export default function Image() {
               color: "rgba(255,255,255,0.6)",
             }}
           >
-            heyimfuaad.me
+            heyimfuaad.is-a.dev
           </div>
 
           <div

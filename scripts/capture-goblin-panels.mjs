@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Capture GoblinOS panel screenshots for the portfolio proof layer.
+ * Capture AyahOS panel screenshots for the portfolio proof layer.
  * Tries multiple plausible routes; saves whatever renders successfully.
  */
 
@@ -8,7 +8,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 
-const BASE = "https://goblin-assistant.vercel.app";
+const BASE = "https://ayah-assistant.vercel.app";
 const OUT = path.resolve(process.cwd(), "public/projects");
 
 const PANELS = [

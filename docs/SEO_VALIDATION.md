@@ -29,7 +29,7 @@ All titles and descriptions are natural, human-written, and keyword-rich:
 **How to validate your Twitter card:**
 
 1. Go to: https://cards-dev.twitter.com/validator
-2. Enter your URL: `https://heyimfuaad.me`
+2. Enter your URL: `https://heyimfuaad.is-a.dev`
 3. Click "Preview card"
 4. Verify the card displays correctly with:
    - Title: "Fuaad Abdullah — Portfolio"
@@ -43,7 +43,7 @@ All titles and descriptions are natural, human-written, and keyword-rich:
 Even if you're not using Facebook, this is a great OG tag validator:
 
 1. Go to: https://developers.facebook.com/tools/debug/
-2. Enter URL: `https://heyimfuaad.me`
+2. Enter URL: `https://heyimfuaad.is-a.dev`
 3. Click "Debug"
 4. Check for errors in OG tags
 5. Click "Scrape Again" to refresh cache
@@ -51,7 +51,7 @@ Even if you're not using Facebook, this is a great OG tag validator:
 ### 3. LinkedIn Post Inspector
 
 1. Go to: https://www.linkedin.com/post-inspector/
-2. Enter URL: `https://heyimfuaad.me`
+2. Enter URL: `https://heyimfuaad.is-a.dev`
 3. Verify preview renders correctly
 
 ### 4. Manual Testing
@@ -67,7 +67,7 @@ Even if you're not using Facebook, this is a great OG tag validator:
 
 After you've added verification file:
 
-1. Submit your sitemap: `https://heyimfuaad.me/sitemap.xml`
+1. Submit your sitemap: `https://heyimfuaad.is-a.dev/sitemap.xml`
 2. Check "Coverage" report for indexed pages
 3. Monitor "Enhancements" for structured data
 
@@ -109,7 +109,7 @@ After you've added verification file:
 
 ## 🎯 Expected Results
 
-When someone shares `https://heyimfuaad.me`:
+When someone shares `https://heyimfuaad.is-a.dev`:
 
 **Twitter/X Card:**
 ```
@@ -122,7 +122,7 @@ When someone shares `https://heyimfuaad.me`:
 │ Finance student building           │
 │ disciplined tools for traders...   │
 │                                    │
-│ heyimfuaad.me                      │
+│ heyimfuaad.is-a.dev                      │
 └────────────────────────────────────┘
 ```
 

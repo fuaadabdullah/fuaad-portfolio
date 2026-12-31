@@ -24,7 +24,8 @@ function getSafeHref(url: string): string | null {
 // the word "risk" in "RIZZK is a risk tool" survives.
 const PROPER_NOUNS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bfuaad\b/gi, "Fuaad"],
-  [/\bgobl[a-z]{0,3}n\s*os\b/gi, "GoblinOS"],
+  [/\bgobl[a-z]{0,3}n\s*os\s+assistant\b/gi, "Ayah Assistant"],
+  [/\bgobl[a-z]{0,3}n\s*os\b/gi, "AyahOS"],
   [/\briz+k\b/gi, "RIZZK"],
   [/\bshop\s*mind\s*ai\b/gi, "ShopMindAI"],
   [/\bgrade\s*m\s*-?\s*8\b/gi, "GradeM8"],

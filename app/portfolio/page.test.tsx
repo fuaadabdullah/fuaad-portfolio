@@ -40,7 +40,7 @@ describe("Portfolio route", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Flagship Build/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "GoblinOS Assistant" })
+      screen.getByRole("heading", { name: "Ayah Assistant" })
     ).toBeInTheDocument();
   });
 });

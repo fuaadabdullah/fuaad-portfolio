@@ -7,7 +7,7 @@ export const abstainReply =
   "I don't have enough information about that yet. You can explore Fuaad's [projects](/portfolio), [résumé](/resume), or [contact him directly](/contact).";
 
 const greetingReply =
-  "I can walk you through Fuaad's projects, tech stack, services, or background. Start with a project like GoblinOS, RIZZK, ShopMindAI, Elbey Projects, GradeM8, or the portfolio site.";
+  "I can walk you through Fuaad's projects, tech stack, services, or background. Start with a project like AyahOS, RIZZK, ShopMindAI, Elbey Projects, GradeM8, or the portfolio site.";
 
 function normalizePrompt(prompt: string) {
   return prompt.toLowerCase().trim();

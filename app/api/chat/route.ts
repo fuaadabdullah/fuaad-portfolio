@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
 
   // Topics the site documents answer from reviewed copy, in every environment.
   // TinyLlama composes from the raw fact list and conflates projects: asked about
-  // GoblinOS in production it returned Elbey Projects' mobile-mechanic pitch. The
+  // AyahOS in production it returned Elbey Projects' mobile-mechanic pitch. The
   // model never sees a question the site already answers.
   const curated = getCuratedReply(question);
   if (curated) {

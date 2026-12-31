@@ -53,9 +53,9 @@ describe("Project detail route", () => {
     expect(screen.getByRole("heading", { name: /Tech stack/i })).toBeInTheDocument();
   });
 
-  it("renders architecture highlights for GoblinOS", async () => {
+  it("renders architecture highlights for AyahOS", async () => {
     const page = await ProjectPage({
-      params: Promise.resolve({ slug: "goblin-assistant" }),
+      params: Promise.resolve({ slug: "ayah-assistant" }),
     });
 
     render(page);
@@ -67,9 +67,9 @@ describe("Project detail route", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the flagship systems sections for GoblinOS", async () => {
+  it("renders the flagship systems sections for AyahOS", async () => {
     const page = await ProjectPage({
-      params: Promise.resolve({ slug: "goblin-assistant" }),
+      params: Promise.resolve({ slug: "ayah-assistant" }),
     });
 
     render(page);

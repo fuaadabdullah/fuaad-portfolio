@@ -88,7 +88,7 @@ describe("POST /api/chat", () => {
 
     const response = await post(
       makeRequest(
-        { messages: [{ role: "user", content: "Tell me about GoblinOS" }] },
+        { messages: [{ role: "user", content: "Tell me about AyahOS" }] },
         { origin: "http://127.0.0.1:3000", headers: { Host: "127.0.0.1:3000" } }
       )
     );
@@ -149,11 +149,11 @@ describe("POST /api/chat", () => {
   it("answers documented topics with curated copy without calling the model", async () => {
     const post = await loadRoute();
 
-    const response = await post(makeRequest({ messages: [{ role: "user", content: "Tell me about GoblinOS" }] }));
+    const response = await post(makeRequest({ messages: [{ role: "user", content: "Tell me about AyahOS" }] }));
 
     expect(response.status).toBe(200);
     expect(response.headers.get("X-Chat-Source")).toBe("curated");
-    expect(await response.text()).toBe(getKnowledgeReply("Tell me about GoblinOS"));
+    expect(await response.text()).toBe(getKnowledgeReply("Tell me about AyahOS"));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -177,7 +177,7 @@ describe("POST /api/chat", () => {
     for (const content of ["Where is it deployed?", "Where is RIZZK hosted?"]) {
       const response = await post(makeRequest({ messages: [{ role: "user", content }] }));
       expect(response.headers.get("X-Chat-Source")).toBe("curated");
-      expect(await response.text()).toContain("live at heyimfuaad.me on Vercel");
+      expect(await response.text()).toContain("live at heyimfuaad.is-a.dev on Vercel");
     }
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -200,11 +200,11 @@ describe("POST /api/chat", () => {
     vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("OLLAMA_BASE_URL", OLLAMA_BASE_URL);
     const post = await loadRoute();
-    const response = await post(makeRequest({ messages: [{ role: "user", content: "Tell me about GoblinOS" }] }));
+    const response = await post(makeRequest({ messages: [{ role: "user", content: "Tell me about AyahOS" }] }));
     expect(response.headers.get("X-Chat-Source")).toBe("curated");
     const body = await response.text();
-    expect(body).toBe(getKnowledgeReply("Tell me about GoblinOS"));
-    expect(body).toContain("GoblinOS Assistant");
+    expect(body).toBe(getKnowledgeReply("Tell me about AyahOS"));
+    expect(body).toContain("Ayah Assistant");
     expect(body).not.toContain("mobile mechanic");
     expect(fetchMock).not.toHaveBeenCalled();
   });

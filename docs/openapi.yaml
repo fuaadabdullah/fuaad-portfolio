@@ -14,7 +14,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
 servers:
-  - url: https://heyimfuaad.me
+  - url: https://heyimfuaad.is-a.dev
     description: Production
   - url: http://localhost:3000
     description: Local development
@@ -43,7 +43,7 @@ paths:
           required: true
           schema:
             type: string
-            example: https://heyimfuaad.me
+            example: https://heyimfuaad.is-a.dev
       requestBody:
         required: true
         content:

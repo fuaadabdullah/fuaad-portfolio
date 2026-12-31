@@ -115,12 +115,12 @@ Only supported CSS properties for ImageResponse:
 ## Testing Recommendations
 
 1. **Meta Debugger:** https://developers.facebook.com/tools/debug/
-   - Test: `https://heyimfuaad.me/opengraph-image`
-   - Test: `https://heyimfuaad.me/portfolio/rizzk-calculator/opengraph-image`
+   - Test: `https://heyimfuaad.is-a.dev/opengraph-image`
+   - Test: `https://heyimfuaad.is-a.dev/portfolio/rizzk-calculator/opengraph-image`
 
 2. **Twitter Card Validator:** https://cards-dev.twitter.com/validator
-   - Test: `https://heyimfuaad.me`
-   - Test: `https://heyimfuaad.me/portfolio/rizzk-calculator`
+   - Test: `https://heyimfuaad.is-a.dev`
+   - Test: `https://heyimfuaad.is-a.dev/portfolio/rizzk-calculator`
 
 3. **OG Image Playground:** https://www.opengraph.xyz/
    - Test all routes for visual preview

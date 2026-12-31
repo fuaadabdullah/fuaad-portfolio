@@ -1,5 +1,7 @@
 # TinyLlama host on Oracle Cloud
 
+> Note (2026-12-31): heyimfuaad.me has lapsed and the portfolio now lives at heyimfuaad.is-a.dev, so the Namecheap DNS plan for `ollama.heyimfuaad.me` below is obsolete. The sslip.io hostname remains the production route.
+
 Runs Ollama with `tinyllama:1.1b` on an Always Free Ampere VM. This is the only place TinyLlama runs; there is no local Ollama setup.
 
 The public `/api/chat` route uses this host for generated, streamed replies in production and previews. Its system prompt includes portfolio facts and recent conversation history. Set `OLLAMA_BASE_URL`, `OLLAMA_API_KEY`, and `OLLAMA_MODEL` in the hosting environment; the old experiment flag is no longer needed.

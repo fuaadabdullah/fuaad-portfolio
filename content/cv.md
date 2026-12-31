@@ -2,9 +2,9 @@
 
 Curriculum Vitae
 
-Finance student and developer exploring trading systems, applied decision-making, and production software as a form of real-world problem solving.
+Georgia State economics undergraduate (BS in progress, working toward actuarial science) and freelance developer exploring trading systems, applied decision-making, and production software.
 
-[Professional email](mailto:ayahos.dev@gmail.com) · [Contact](https://heyimfuaad.me/contact) · [heyimfuaad.me](https://heyimfuaad.me) · [LinkedIn](https://www.linkedin.com/in/fuaadabdullah) · [GitHub](https://github.com/fuaadabdullah)
+[Professional email](mailto:ayahos.dev@gmail.com) · [Contact](https://heyimfuaad.is-a.dev/contact) · [heyimfuaad.is-a.dev](https://heyimfuaad.is-a.dev) · [LinkedIn](https://www.linkedin.com/in/fuaadabdullah) · [GitHub](https://github.com/fuaadabdullah)
 
 ---
 
@@ -18,7 +18,7 @@ I am especially interested in environments that reward intellectual curiosity pl
 
 ## Education
 
-**Georgia State University** · Undergraduate studies (in progress)
+**Georgia State University** · BS in Economics (in progress, 60 of 120 credits; graduation target May 2028; working toward actuarial science)
 
 Selected coursework: Financial Accounting · Business Technology · Marketing Principles
 
@@ -45,11 +45,11 @@ Production position-sizing and risk management tool for active day traders.
 - **Tradeoffs:** Streamlit accelerated iteration and deployment, while accepting some performance limits compared with a lower-level custom frontend.
 - **Outcome:** Reduced position-size mistakes by ~90% and sped up sizing decisions by ~50% in live trading sessions — self-reported estimates from my own sessions and early traders, not a controlled measurement.
 
-### Goblin Assistant
+### AyahOS / Ayah Assistant
 
-Multi-provider AI assistant with routing, observability, and privacy controls.
+Founder and lead developer (2025–present); live beta at ayah-assistant.vercel.app. Multi-provider AI assistant with routing, observability, and privacy controls.
 
-*FastAPI · Next.js · TypeScript · PostgreSQL · Redis · Docker · Vercel*
+*FastAPI · Next.js · TypeScript · PostgreSQL · Redis · Docker · Vercel · Fly.io*
 
 - **Problem / research question:** How can an AI assistant become more trustworthy when model choice, latency, and provider health are usually hidden from the user?
 - **Approach:** Designed a system where routing decisions and provider state remain visible, making infrastructure and interaction design part of the product itself.
@@ -79,5 +79,11 @@ Portfolio and case-study site designed as a public record of projects, reasoning
 
 ## Certifications
 
-- Excel Quick Tips — LinkedIn Learning (Sep 2025)
-- Creating Your Personal Brand — LinkedIn Learning (Oct 2025)
+- **Intuit Tax Exam Level 1** — Intuit (Nov 2026)
+- **QuickBooks Certification Level 1** — Intuit (Nov 2026)
+- **Intuit Bookkeeping Certification** — Intuit (Nov 2026)
+- **Tax Preparation Training badge** — Intuit (Nov 2026)
+- **Three ProAdvisor CPE certificates** — Intuit (Nov 2026)
+- **PTIN holder** (number available on request)
+- **Excel Quick Tips** — LinkedIn Learning (Sep 2025)
+- **Creating Your Personal Brand** — LinkedIn Learning (Oct 2025)

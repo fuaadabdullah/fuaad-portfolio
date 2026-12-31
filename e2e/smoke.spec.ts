@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const routesToCheck = ["/", "/portfolio", "/resume", "/contact", "/cv", "/about", "/services", "/blog", "/blog/building-rizzk", "/portfolio/rizzk-calculator", "/portfolio/goblin-assistant"];
+const routesToCheck = ["/", "/portfolio", "/resume", "/contact", "/cv", "/about", "/services", "/blog", "/blog/building-rizzk", "/portfolio/rizzk-calculator", "/portfolio/ayah-assistant"];
 
 test.describe("Core route smoke", () => {
   for (const route of routesToCheck) {

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 "use strict";
 /**
- * Capture GoblinOS panel screenshots for the portfolio proof layer.
+ * Capture AyahOS panel screenshots for the portfolio proof layer.
  */
 
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("/Users/fuaadabdullah/fuaad-portfolio/node_modules/.pnpm/playwright@1.60.0/node_modules/playwright");
 
-const BASE = "https://goblin-assistant.vercel.app";
+const BASE = "https://ayah-assistant.vercel.app";
 const OUT = path.resolve(process.cwd(), "public/projects");
 
 const PANELS = [
@@ -78,7 +78,7 @@ async function main() {
   });
   const page = await context.newPage();
 
-  console.log("Loading GoblinOS main page...");
+  console.log("Loading AyahOS main page...");
   await page.goto(BASE, { waitUntil: "networkidle", timeout: 30000 });
   await page.waitForTimeout(2000);
   console.log("Loaded:", page.url(), "\n");

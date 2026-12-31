@@ -71,7 +71,7 @@ vercel
 
 1. Go to your project **Settings** → **Domains**
 2. Click **"Add Domain"**
-3. Enter your domain (e.g., `heyimfuaad.me`)
+3. Enter your domain (e.g., `heyimfuaad.is-a.dev`)
 4. Vercel will provide DNS records to add at your domain registrar:
    - **Option A (Recommended)**: Point nameservers to Vercel
    - **Option B**: Add A/CNAME records manually
@@ -97,7 +97,7 @@ Value: cname.vercel-dns.com
 
 | Name | Value | Environment |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://heyimfuaad.me` | Production |
+| `NEXT_PUBLIC_SITE_URL` | `https://heyimfuaad.is-a.dev` | Production |
 | `DATABASE_URL` | Supabase pooled Postgres URL | Production, Preview |
 | `DIRECT_URL` | Supabase direct Postgres URL | Production, Preview |
 
@@ -196,21 +196,21 @@ pnpm prisma generate
 1. Go to [Google Search Console](https://search.google.com/search-console)
 2. Click **"Add Property"**
 3. Choose **"Domain"** property type
-4. Enter your domain: `heyimfuaad.me`
+4. Enter your domain: `heyimfuaad.is-a.dev`
 5. Verify ownership (DNS TXT record method):
    - Copy the TXT record from Google
    - Add it to your DNS settings
    - Click **"Verify"**
 6. Once verified, submit your sitemap:
    - Go to **Sitemaps** in the left sidebar
-   - Enter: `https://heyimfuaad.me/sitemap.xml`
+   - Enter: `https://heyimfuaad.is-a.dev/sitemap.xml`
    - Click **"Submit"**
 
 ## Step 6: Final Checklist
 
 After deployment, verify:
 
-- [ ] Site loads at `https://heyimfuaad.me`
+- [ ] Site loads at `https://heyimfuaad.is-a.dev`
 - [ ] Custom domain works (if configured)
 - [ ] Analytics are tracking (check Vercel Analytics tab)
 - [ ] Contact form works (test submission)

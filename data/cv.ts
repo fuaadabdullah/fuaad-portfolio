@@ -21,7 +21,7 @@ export type CvProject = {
 
 const selectedProjectSlugs = [
   "rizzk-calculator",
-  "goblin-assistant",
+  "ayah-assistant",
   "gradem8",
   "personal-portfolio-site",
 ] as const;
@@ -48,7 +48,7 @@ export const cvData = {
     name: "Fuaad Abdullah",
     title: "Curriculum Vitae",
     tagline:
-      "Finance student and developer exploring trading systems, applied decision-making, and production software as a form of real-world problem solving.",
+      "Georgia State economics undergraduate (BS in progress, working toward actuarial science) and freelance developer exploring trading systems, applied decision-making, and production software.",
     pdfHref: "/Fuaad_Abdullah_CV.pdf",
     resumeHref: "/resume",
     linkedInHref: "https://www.linkedin.com/in/fuaadabdullah",
@@ -63,8 +63,8 @@ export const cvData = {
   },
   education: {
     institution: "Georgia State University",
-    degree: "Undergraduate studies (in progress)",
-    years: "Currently enrolled",
+    degree: "BS in Economics (in progress, 60 of 120 credits)",
+    years: "Currently enrolled · graduation target May 2028",
     coursework: ["Financial Accounting", "Business Technology", "Marketing Principles"],
     honors: [] as string[],
     gpa: undefined as string | undefined,
@@ -89,6 +89,12 @@ export const cvData = {
   ] as CvSection[],
   projects: selectedProjects,
   certifications: [
+    "Intuit Tax Exam Level 1 — Intuit (Nov 2026)",
+    "QuickBooks Certification Level 1 — Intuit (Nov 2026)",
+    "Intuit Bookkeeping Certification — Intuit (Nov 2026)",
+    "Tax Preparation Training badge — Intuit (Nov 2026)",
+    "Three ProAdvisor CPE certificates — Intuit (Nov 2026)",
+    "PTIN holder (number available on request)",
     "Excel Quick Tips — LinkedIn Learning (Sep 2025)",
     "Creating Your Personal Brand — LinkedIn Learning (Oct 2025)",
   ],
