@@ -58,7 +58,7 @@ export const resumeData = {
   },
   summary: {
     eyebrow: "Summary",
-    title: "Finance x software delivery",
+    title: "Economics × software delivery",
     paragraphs: [
       "GSU undergraduate (BS in Economics in progress, 60/120 credits, target May 2028, working toward actuarial science) and freelance developer (20–30 hrs/week, Atlanta) building trading, automation, and AI tools from lived workflow experience. Founder/lead developer of AyahOS (2025–present, live beta).",
       "I ship products across the stack, from trader-facing calculators and reporting workflows to production AI backends and client sites, with an emphasis on speed, reliability, and measurable outcomes.",

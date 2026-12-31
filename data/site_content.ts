@@ -66,7 +66,7 @@ export const blogContent: ContentEntry[] = [
 export const projectContent: ContentEntry[] = [
   {
     slug: "rizzk-calculator",
-    title: "(⌐■_■) RIZZK Calculator 🚀",
+    title: "RIZZK Calculator",
     summary: "Risk management tool for day traders providing position sizing and risk/reward calculations.",
     keyPoints: [
       "Real-time position sizing calculations",

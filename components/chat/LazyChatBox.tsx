@@ -32,11 +32,11 @@ export default function LazyChatBox() {
     <button
       type="button"
       onClick={loadChat}
-      className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-[140] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-accent)] text-sm font-semibold text-[var(--color-ink)] shadow-lg transition hover:bg-[var(--color-sand)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:right-6"
-      aria-label={isLoading ? "Loading chat" : "Open chat"}
+      className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-[140] inline-flex h-14 min-w-14 items-center justify-center gap-2 rounded-full px-4 shadow-black/40 bg-[var(--color-accent)] text-sm font-semibold text-[var(--color-ink)] shadow-lg transition hover:bg-[var(--color-sand)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:right-6"
+      aria-label={isLoading ? "Loading chat" : "Ask Ayah — open chat"}
       aria-busy={isLoading}
     >
-      <Bot size={22} aria-hidden="true" />
+      <Bot size={22} aria-hidden="true" /><span className="hidden sm:inline">{isLoading ? "Loading…" : "Ask Ayah"}</span>
     </button>
   );
 }
