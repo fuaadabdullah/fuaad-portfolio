@@ -128,7 +128,7 @@ export default function ProfilePage() {
               <Link href="/portfolio" className="button button-secondary">Explore project case studies</Link>
             </div>
             <p className="text-sm text-[var(--color-muted)]">
-              Technical example: <Link className="text-link" href="/portfolio/goblin-assistant">AI orchestration case study</Link>
+              Technical example: <Link className="text-link" href="/portfolio/ayah-assistant">AI orchestration case study</Link>
             </p>
           </div>
         </div>

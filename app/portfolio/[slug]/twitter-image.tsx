@@ -57,7 +57,7 @@ export default async function Image({ params }: Props) {
 
           <div tw="flex items-center gap-2.5 text-[22px] text-white/55 font-medium">
             <span>🌐</span>
-            heyimfuaad.me
+            heyimfuaad.is-a.dev
           </div>
         </div>
       </div>

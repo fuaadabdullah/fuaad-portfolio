@@ -37,7 +37,7 @@ font_h1 = load_font("Arial Bold.ttf", 58)
 font_h2 = load_font("Arial Bold.ttf", 52)
 
 draw.ellipse((64, 72, 76, 84), fill="#ef4444")
-draw.text((88, 58), "heyimfuaad.me", font=font_label, fill=(255, 255, 255, 188))
+draw.text((88, 58), "heyimfuaad.is-a.dev", font=font_label, fill=(255, 255, 255, 188))
 
 badge_box = (904, 54, 1138, 96)
 draw.rounded_rectangle(badge_box, radius=24, fill=(239, 68, 68, 26), outline=(239, 68, 68, 86), width=1)

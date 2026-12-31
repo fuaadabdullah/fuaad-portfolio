@@ -29,7 +29,7 @@ export default function GoblinRoutingSequence() {
         aria-labelledby="goblin-seq-title goblin-seq-desc"
         className="h-auto min-w-[720px] w-full"
       >
-        <title id="goblin-seq-title">GoblinOS Assistant provider-selection sequence</title>
+        <title id="goblin-seq-title">Ayah Assistant provider-selection sequence</title>
         <desc id="goblin-seq-desc">
           A chat turn flows from the user through the Chat UI and Vercel proxy to the FastAPI router.
           The router evaluates routing strategy with provider-health signals from the backend

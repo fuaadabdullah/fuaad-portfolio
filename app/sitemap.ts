@@ -8,9 +8,9 @@ export const dynamic = "force-static";
 export const revalidate = 3600; // Revalidate every hour
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://heyimfuaad.me";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://heyimfuaad.is-a.dev";
   const defaultBlogSlugs = [
-    "goblinos-assistant-release",
+    "ayah-assistant-release",
     "portfolio-v1-release",
     "building-rizzk",
     "performance-tips",

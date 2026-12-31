@@ -48,7 +48,7 @@ describe("AI API route", () => {
         "Content-Type": "application/json",
         ...headers,
       },
-      body: JSON.stringify({ prompt: "Tell me about GoblinOS" }),
+      body: JSON.stringify({ prompt: "Tell me about AyahOS" }),
     });
   }
 

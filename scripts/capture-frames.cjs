@@ -91,16 +91,16 @@ async function captureRizzk(browser) {
   console.log(`RIZZK: ${n} frames saved\n`);
 }
 
-// ─── GoblinOS ─────────────────────────────────────────────────────────────────
+// ─── AyahOS ─────────────────────────────────────────────────────────────────
 async function captureGoblin(browser) {
   const dir = path.join(FRAMES_DIR, "goblin");
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   const page = await ctx.newPage();
   let n = 0;
-  const BASE = "https://goblin-assistant.vercel.app";
+  const BASE = "https://ayah-assistant.vercel.app";
 
-  console.log("GoblinOS: loading main...");
+  console.log("AyahOS: loading main...");
   await page.goto(BASE, { waitUntil: "networkidle", timeout: 30000 });
   await wait(page, 2000);
   n = await shot(page, dir, n, "main interface");
@@ -140,7 +140,7 @@ async function captureGoblin(browser) {
   n = await shot(page, dir, n, "main again");
 
   await ctx.close();
-  console.log(`GoblinOS: ${n} frames saved\n`);
+  console.log(`AyahOS: ${n} frames saved\n`);
 }
 
 // ─── GradeM8 ──────────────────────────────────────────────────────────────────

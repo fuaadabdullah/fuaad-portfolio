@@ -77,7 +77,7 @@ export default function AboutPage() {
         <div>
           <p className="font-semibold text-white">Now</p>
           <p>
-            GSU Finance · building risk tools, GoblinOS, and client projects.
+            GSU Finance · building risk tools, AyahOS, and client projects.
           </p>
         </div>
         <div>

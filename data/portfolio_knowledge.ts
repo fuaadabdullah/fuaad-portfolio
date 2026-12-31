@@ -2,9 +2,9 @@ import type { FaqEntry } from "@/types/assistant";
 import { blogContent } from "@/data/site_content";
 
 export const siteFacts = `
-This is the portfolio of Fuaad Abdullah — a Georgia State University student, full-stack developer, and builder focused on practical tools, automations, and MVPs.
+This is the portfolio of Fuaad Abdullah — a Georgia State University undergraduate (BS in Economics in progress, 60 of 120 credits, graduation target May 2028, working toward actuarial science), freelance developer (20–30 hrs/week) in Atlanta, and founder/lead developer of AyahOS (2025–present, live beta).
 Built with Next.js 16, App Router, TypeScript, Tailwind CSS, and MDX blogs.
-Projects include RIZZK Calculator, GoblinOS Assistant, personal portfolio site, Elbey Projects customer website, GradeM8 Hugging Face Space demo, and ShopMindAI.
+Projects include RIZZK Calculator, Ayah Assistant, personal portfolio site, Elbey Projects customer website, GradeM8 Hugging Face Space demo, and ShopMindAI.
 
 He offers services:
 – Web app builds
@@ -13,9 +13,10 @@ He offers services:
 
 Background and contact:
 – Based in Atlanta, Georgia
-– Georgia State University student
+– Georgia State University undergraduate, BS in Economics in progress (60/120 credits, target May 2028), working toward actuarial science
+– Intuit Tax Exam Level 1, QuickBooks Certification Level 1, and Intuit Bookkeeping Certification (Nov 2026); PTIN holder; no paid tax seasons yet
 – Open to software engineering roles, internships, contract work, and client projects
-– Professional mailbox: ayahos.dev@gmail.com; contact form: https://heyimfuaad.me/contact
+– Professional mailbox: ayahos.dev@gmail.com; contact form: https://heyimfuaad.is-a.dev/contact
 
 Blog topics cover:
 – Next.js performance
@@ -29,16 +30,16 @@ export const faq: FaqEntry[] = [
     answer: "ShopMindAI uses FastAPI with typed schemas and a modular backend service layer. The project handles VIN, OBD code, and symptom intake, returns ranked causes plus confirmatory tests, and includes health and metrics endpoints for production monitoring."
   },
   {
-    trigger: ["goblin tech stack", "goblinos tech stack", "goblin assistant tech stack", "what's your tech stack for goblinos"],
-    answer: "GoblinOS Assistant uses a Dockerized FastAPI backend, Next.js frontend, TypeScript, Tailwind CSS, PostgreSQL, Redis, Docker, and a Vercel-hosted UI. The focus is multi-provider routing, privacy-first behavior, and clear observability across the stack."
+    trigger: ["ayah tech stack", "ayahos tech stack", "ayah assistant tech stack", "what's your tech stack for ayahos", "goblin tech stack", "goblinos tech stack", "goblin assistant tech stack", "what's your tech stack for goblinos"],
+    answer: "Ayah Assistant uses a Dockerized FastAPI backend, Next.js frontend, TypeScript, Tailwind CSS, PostgreSQL, Redis, Docker, and a Vercel-hosted UI. The focus is multi-provider routing, privacy-first behavior, and clear observability across the stack."
   },
   {
     trigger: ["rizzk", "rizzk calculator", "position sizing", "risk calculator", "trading", "streamlit"],
     answer: "RIZZK Calculator is a production risk-management tool for day traders. It focuses on position sizing and risk/reward math, is built with Python, Streamlit, Plotly, Docker, and Azure, and was designed to reduce manual calculation mistakes under trading pressure."
   },
   {
-    trigger: ["goblin", "goblinos", "goblin assistant"],
-    answer: "GoblinOS Assistant is a multi-provider, privacy-first AI assistant with observable routing. It combines a Dockerized FastAPI backend with a Next.js and TypeScript frontend, adds PostgreSQL and Redis for state and caching, and hosts the UI on Vercel for deployment and infrastructure."
+    trigger: ["ayah", "ayahos", "ayah assistant", "goblin", "goblinos", "goblin assistant"],
+    answer: "Ayah Assistant is a multi-provider, privacy-first AI assistant with observable routing. It combines a Dockerized FastAPI backend with a Next.js and TypeScript frontend, adds PostgreSQL and Redis for state and caching, and hosts the UI on Vercel for deployment and infrastructure."
   },
   {
     trigger: ["portfolio tech stack", "portfolio site tech stack", "tech stack for the portfolio", "what powers this site"],
@@ -51,11 +52,11 @@ export const faq: FaqEntry[] = [
   {
     // Listed before "this site" so recruiter questions that mention the site land here on a tie
     trigger: ["recruiter", "look at first", "start with", "strongest project", "best project", "flagship"],
-    answer: "Start with the [GoblinOS Assistant case study](/portfolio/goblin-assistant), the flagship build featured on the home page, then the [résumé](/resume). Every project is on the [projects page](/portfolio)."
+    answer: "Start with the [Ayah Assistant case study](/portfolio/ayah-assistant), the flagship build featured on the home page, then the [résumé](/resume). Every project is on the [projects page](/portfolio)."
   },
   {
     trigger: ["view projects", "projects", "what has fuaad built", "what have you built", "case study", "case studies"],
-    answer: "Fuaad's projects include RIZZK Calculator (risk management for day traders), GoblinOS Assistant (a multi-provider, privacy-first AI assistant), ShopMindAI (automotive diagnostics), Elbey Projects (a marketing site for a mobile mechanic business), GradeM8 (a grading workflow demo on Hugging Face Spaces), and this portfolio site. Browse them on the [projects page](/portfolio)."
+    answer: "Fuaad's projects include RIZZK Calculator (risk management for day traders), Ayah Assistant (a multi-provider, privacy-first AI assistant), ShopMindAI (automotive diagnostics), Elbey Projects (a marketing site for a mobile mechanic business), GradeM8 (a grading workflow demo on Hugging Face Spaces), and this portfolio site. Browse them on the [projects page](/portfolio)."
   },
   {
     trigger: ["portfolio site", "personal portfolio", "this site", "your portfolio"],
@@ -85,7 +86,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["background", "resume", "résumé", "experience", "who is fuaad", "who is he", "about fuaad", "about him", "his story", "fuaad's story", "your story"],
-    answer: "Fuaad is a Georgia State University student who builds full-stack web apps, automation tooling, and AI-backed products. His background combines finance, independent product development, and client delivery."
+    answer: "Fuaad is a Georgia State University undergraduate (BS in Economics in progress, working toward actuarial science) and freelance developer in Atlanta. He founded AyahOS in 2025 and builds full-stack web apps, automation tooling, and AI-backed products; he also holds Intuit Tax Exam Level 1 and QuickBooks Certification Level 1 (Nov 2026) and a PTIN."
   },
   {
     trigger: ["trader", "day trad", "trade stocks", "does he trade", "stocks"],
@@ -93,7 +94,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["education", "school", "university", "college", "degree", "graduate", "studied", "did he study", "georgia state"],
-    answer: "Fuaad is a current student at Georgia State University in Atlanta. His [résumé](/resume) has the details."
+    answer: "Fuaad is a current undergraduate at Georgia State University in Atlanta — BS in Economics in progress (60 of 120 credits, graduation target May 2028), working toward actuarial science. His [résumé](/resume) has the details."
   },
   {
     trigger: ["location", "where are you based", "atlanta", "he based", "fuaad based", "you based", "based in", "where is he from", "where are you from", "grew up", "raised", "saudi"],
@@ -106,7 +107,7 @@ export const faq: FaqEntry[] = [
   {
     // TinyLlama invented "the site is not yet deployed" for these, so they get reviewed facts
     trigger: ["deploy", "hosted", "hosting", "where is it live", "cloud"],
-    answer: "This portfolio is live at heyimfuaad.me on Vercel. GoblinOS Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator and ShopMindAI run on Azure App Service, GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Live links for each are on the [projects page](/portfolio)."
+    answer: "This portfolio is live at heyimfuaad.is-a.dev on Vercel. Ayah Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator and ShopMindAI run on Azure App Service, GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Live links for each are on the [projects page](/portfolio)."
   },
   {
     trigger: ["tech stack", "built with", "tech", "programming language", "code in"],

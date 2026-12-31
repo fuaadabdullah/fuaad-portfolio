@@ -87,7 +87,6 @@ fuaad-portfolio/
 │   ├── ACCESSIBILITY.md        # Accessibility documentation
 │   ├── SEO_VALIDATION.md       # SEO best practices
 │   ├── OPERATIONS.md           # Operations & maintenance
-│   ├── GOBLIN_ENHANCEMENT_PLAN.md  # GoblinOS integration
 │   ├── OG_IMAGES_ENHANCEMENT.md    # OG image optimization
 │   └── SEARCH_CONSOLE_SETUP.md     # Search Console setup
 │
@@ -181,7 +180,7 @@ Comprehensive project documentation:
 
 - **Technical guides**: Deployment, operations
 - **Best practices**: SEO, accessibility
-- **Enhancement plans**: GoblinOS integration, OG images
+- **Enhancement plans**: AyahOS integration, OG images
 
 ## 🔄 Data Flow
 

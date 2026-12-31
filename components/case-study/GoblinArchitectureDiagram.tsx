@@ -19,7 +19,7 @@ export default function GoblinArchitectureDiagram() {
         aria-labelledby="goblin-arch-title goblin-arch-desc"
         className="h-auto min-w-[700px] w-full"
       >
-        <title id="goblin-arch-title">GoblinOS Assistant deployment topology</title>
+        <title id="goblin-arch-title">Ayah Assistant deployment topology</title>
         <desc id="goblin-arch-desc">
           Browser traffic enters the Next.js app on Vercel whose route-handler proxy forwards
           requests to a Dockerized FastAPI gateway. The gateway owns routing strategy and provider

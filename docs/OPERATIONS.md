@@ -1,6 +1,6 @@
 # Portfolio Operations Manual
 
-> **Private reference** — Quick links and operating rhythms for maintaining heyimfuaad.me
+> **Private reference** — Quick links and operating rhythms for maintaining heyimfuaad.is-a.dev
 
 ---
 
@@ -49,7 +49,7 @@
 - [ ] Check for broken links (especially demo URLs)
 
 **Performance Check**
-- [ ] Run [PageSpeed Insights](https://pagespeed.web.dev/) on homepage (`https://heyimfuaad.me`)
+- [ ] Run [PageSpeed Insights](https://pagespeed.web.dev/) on homepage (`https://heyimfuaad.is-a.dev`)
 - [ ] Verify Core Web Vitals meet thresholds:
   - **LCP** (Largest Contentful Paint): < 2.5s ✅
   - **FID** (First Input Delay): < 100ms ✅
@@ -60,7 +60,7 @@
 **SEO & Indexing**
 - [ ] Submit sitemap after major content changes:
   - Go to [Google Search Console](https://search.google.com/search-console)
-  - Navigate to Sitemaps → Add new sitemap: `https://heyimfuaad.me/sitemap.xml`
+  - Navigate to Sitemaps → Add new sitemap: `https://heyimfuaad.is-a.dev/sitemap.xml`
   - Wait for processing (can take 24-48 hours)
 
 **Search Console Review**
@@ -246,7 +246,7 @@ npx npm-check-updates
 - **Rollback**: Use Vercel dashboard to instantly rollback to previous deployment
 
 ### Domain Issues
-- **DNS Provider**: Namecheap (heyimfuaad.me)
+- **DNS Provider**: is-a.dev (heyimfuaad.is-a.dev; records in github.com/is-a-dev/register)
 - **Nameservers**: Vercel's nameservers (check Vercel domain settings)
 - **Propagation Check**: https://dnschecker.org/
 
@@ -288,7 +288,7 @@ git checkout HEAD -- path/to/file
 - **OG images** are dynamically generated at build time via `/opengraph-image.tsx`
 - **Icons** are dynamically generated via `/icon.tsx` and `/apple-icon.tsx`
 - **Analytics** are privacy-friendly (Vercel Analytics, no cookies)
-- **Environment variables**: Set `NEXT_PUBLIC_SITE_URL=https://heyimfuaad.me` in Vercel
+- **Environment variables**: Set `NEXT_PUBLIC_SITE_URL=https://heyimfuaad.is-a.dev` in Vercel
 
 ---
 

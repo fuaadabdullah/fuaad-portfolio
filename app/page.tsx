@@ -12,16 +12,16 @@ import HeroSignal from "@/components/HeroSignal";
 
 export const metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "https://heyimfuaad.me/" },
+  openGraph: { url: "https://heyimfuaad.is-a.dev/" },
 };
 
 export default function HomePage() {
   const flagship = projects.find(
-    (project) => project.slug === "goblin-assistant",
+    (project) => project.slug === "ayah-assistant",
   );
   const selected = projects
     .filter(
-      (project) => project.featured && project.slug !== "goblin-assistant",
+      (project) => project.featured && project.slug !== "ayah-assistant",
     )
     .slice(0, 2);
   const testimonial = testimonials[0];

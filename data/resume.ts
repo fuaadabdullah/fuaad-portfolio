@@ -46,7 +46,7 @@ export const resumeData = {
     tagline:
       "Software engineer building trading tools, automation, and AI products I actually use.",
     subline:
-      "Georgia State University student · Full-stack engineer shipping fintech, automation, and AI products end to end.",
+      "Georgia State University economics undergraduate · Freelance developer shipping fintech, automation, and AI products end to end.",
     availability: "Open to fintech engineering roles · select contract work",
     signals: [
       { label: "Primary stack", value: "Python · TypeScript · Next.js · FastAPI · PostgreSQL" },
@@ -60,7 +60,7 @@ export const resumeData = {
     eyebrow: "Summary",
     title: "Finance x software delivery",
     paragraphs: [
-      "Full-stack engineer building trading, automation, and AI tools from lived workflow experience — not theoretical projects.",
+      "GSU undergraduate (BS in Economics in progress, 60/120 credits, target May 2028, working toward actuarial science) and freelance developer (20–30 hrs/week, Atlanta) building trading, automation, and AI tools from lived workflow experience. Founder/lead developer of AyahOS (2025–present, live beta).",
       "I ship products across the stack, from trader-facing calculators and reporting workflows to production AI backends and client sites, with an emphasis on speed, reliability, and measurable outcomes.",
     ],
     highlights: [
@@ -72,7 +72,7 @@ export const resumeData = {
       {
         eyebrow: "Contact",
         body:
-          "• Professional inquiries: heyimfuaad.me/contact\n• LinkedIn: linkedin.com/in/fuaadabdullah\n• Atlanta, GA",
+          "• Professional inquiries: heyimfuaad.is-a.dev/contact\n• LinkedIn: linkedin.com/in/fuaadabdullah\n• Atlanta, GA",
       },
       {
         eyebrow: "Recruiter scan",
@@ -85,8 +85,8 @@ export const resumeData = {
     title: "Education",
     details: {
       institution: "Georgia State University",
-      degree: "Undergraduate studies (in progress)",
-      years: "Currently enrolled",
+      degree: "BS in Economics (in progress, 60 of 120 credits)",
+      years: "Currently enrolled · graduation target May 2028",
       coursework: ["Financial Accounting", "Business Technology", "Marketing Principles"],
       notes:
         "Academic details are intentionally limited to relevant coursework and current enrollment.",
@@ -94,9 +94,9 @@ export const resumeData = {
     cards: [
       {
         eyebrow: "University",
-        title: "Georgia State University · Undergraduate studies (in progress)",
+        title: "Georgia State University · BS in Economics (in progress)",
         body:
-          "Currently enrolled · Financial Accounting, Business Technology, Marketing Principles",
+          "60 of 120 credits · graduation target May 2028 · working toward actuarial science · Financial Accounting, Business Technology, Marketing Principles",
       },
       {
         eyebrow: "Relevant focus",
@@ -146,9 +146,9 @@ export const resumeData = {
     title: "Selected projects",
     items: [
       {
-        title: "Goblin Assistant",
-        tagline: "Multi-provider AI assistant with routing, observability, and privacy controls.",
-        tech: ["FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Redis", "Docker", "Vercel"],
+        title: "Ayah Assistant",
+        tagline: "AyahOS live beta — multi-provider AI assistant with routing, observability, and privacy controls. Founder/lead developer, 2025–present.",
+        tech: ["FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Redis", "Docker", "Vercel", "Fly.io"],
         metrics: [
           { value: "2", label: "app layers integrated" },
           { value: "4", label: "visible workflow surfaces" },
@@ -159,8 +159,8 @@ export const resumeData = {
           "Added live status, latency, and routing visibility so model behavior is explainable and operationally credible.",
         ],
         links: {
-          live: "https://goblin-assistant.vercel.app",
-          source: "https://github.com/fuaadabdullah/goblin-assistant",
+          live: "https://ayah-assistant.vercel.app",
+          source: "https://github.com/fuaadabdullah/ayah-assistant",
         },
       },
       {
@@ -210,7 +210,7 @@ export const resumeData = {
           "Built a portfolio that performs like a product, not a static brochure, with strong search and resume delivery baked in.",
         ],
         links: {
-          live: "https://heyimfuaad.me",
+          live: "https://heyimfuaad.is-a.dev",
           source: "https://github.com/fuaadabdullah/fuaad-portfolio",
         },
       },

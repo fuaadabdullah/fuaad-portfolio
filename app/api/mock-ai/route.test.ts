@@ -23,7 +23,7 @@ describe("Mock AI API Route", () => {
 
       expect(response.status).toBe(200);
       expect(data.reply).toContain("projects, tech stack, services, or background");
-      expect(data.reply).toContain("GoblinOS");
+      expect(data.reply).toContain("AyahOS");
       expect(data.reply).toContain("ShopMindAI");
     });
 
@@ -35,7 +35,7 @@ describe("Mock AI API Route", () => {
       expect(data.reply).toContain("Python, Streamlit, Plotly, Docker, and Azure");
     });
 
-    it("answers GoblinOS stack questions with project-specific details", async () => {
+    it("answers AyahOS stack questions with project-specific details", async () => {
       const { response, data } = await postPrompt("what's your tech stack for goblinos?");
 
       expect(response.status).toBe(200);
@@ -56,7 +56,7 @@ describe("Mock AI API Route", () => {
     it("lists all projects for the quick-question button", async () => {
       const { data } = await postPrompt("View projects");
 
-      for (const project of ["RIZZK Calculator", "GoblinOS Assistant", "ShopMindAI", "Elbey Projects", "GradeM8"]) {
+      for (const project of ["RIZZK Calculator", "Ayah Assistant", "ShopMindAI", "Elbey Projects", "GradeM8"]) {
         expect(data.reply).toContain(project);
       }
       expect(data.reply).toContain("[projects page](/portfolio)");
@@ -82,7 +82,7 @@ describe("Mock AI API Route", () => {
       expect(services.data.reply).toContain("MVP bootstrap");
 
       const background = await postPrompt("tell me about your background");
-      expect(background.data.reply).toContain("Georgia State University student");
+      expect(background.data.reply).toContain("Georgia State University undergraduate");
 
       const location = await postPrompt("where are you based?");
       expect(location.data.reply).toContain("Atlanta, Georgia");

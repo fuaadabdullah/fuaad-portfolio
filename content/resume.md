@@ -1,14 +1,14 @@
 # Fuaad Abdullah
 
-Finance student and developer building tools I use in my own trading.
+Georgia State economics undergraduate and freelance developer (Atlanta) building AI, automation, and trading tools.
 
-[Professional email](mailto:ayahos.dev@gmail.com) · [Contact](https://heyimfuaad.me/contact) · [LinkedIn](https://www.linkedin.com/in/fuaadabdullah) · Atlanta, GA
+[Professional email](mailto:ayahos.dev@gmail.com) · [Contact](https://heyimfuaad.is-a.dev/contact) · [LinkedIn](https://www.linkedin.com/in/fuaadabdullah) · Atlanta, GA
 
 ---
 
 ## Summary
 
-University student and full-stack developer building trading, automation, and AI tools from lived workflow experience, not classroom hypotheticals.
+GSU undergraduate (BS in Economics in progress, 60 of 120 credits, graduation target May 2028, working toward actuarial science) and freelance developer (20–30 hrs/week) building trading, automation, and AI tools from lived workflow experience, not classroom hypotheticals. Founder and lead developer of AyahOS (2025–present, live beta). Intuit Tax Exam Level 1 and QuickBooks Certification Level 1 (Nov 2026); PTIN holder, no paid tax seasons yet.
 
 I ship products across the stack, from trader-facing calculators and reporting workflows to production AI backends and client sites, with an emphasis on speed, reliability, and measurable outcomes.
 
@@ -61,7 +61,7 @@ I ship products across the stack, from trader-facing calculators and reporting w
 
 ## Education
 
-**Georgia State University** · Undergraduate studies (in progress)
+**Georgia State University** · BS in Economics (in progress, 60 of 120 credits; graduation target May 2028; working toward actuarial science)
 
 Selected coursework: Financial Accounting · Business Technology · Marketing Principles
 
@@ -71,11 +71,11 @@ Selected coursework: Financial Accounting · Business Technology · Marketing Pr
 
 ## Projects
 
-### Goblin Assistant
+### AyahOS / Ayah Assistant
 
-Multi-provider AI assistant with routing, observability, and privacy controls.
+Founder and lead developer (2025–present). Multi-provider AI assistant with routing, observability, and privacy controls — live beta at ayah-assistant.vercel.app.
 
-*FastAPI · Next.js · TypeScript · PostgreSQL · Redis · Docker · Vercel*
+*FastAPI · Next.js · TypeScript · PostgreSQL · Redis · Docker · Vercel · Fly.io*
 
 - Built an AI system spanning frontend, backend, infra, and provider routing instead of a single demo surface.
 - Added status, latency, and routing visibility across the chat and operations surfaces.
@@ -107,6 +107,10 @@ Recruiter-ready portfolio and case-study site built for performance, accessibili
 - Latest Lighthouse mobile audit (Aug 25, 2026): 89/100 performance, 95/100 accessibility, 100/100 SEO & best-practices, 2.0s LCP — audit artifacts in /proofs.
 - Designed and shipped the site in 2 weeks with resume delivery, case studies, and SEO foundations built in.
 
+### Called It!
+
+Multiplayer game built as a portfolio piece and entered in the Handshake challenge.
+
 ### Elbey Projects
 
 Conversion-focused website for a mobile mechanic business.
@@ -127,5 +131,11 @@ Conversion-focused website for a mobile mechanic business.
 
 ## Certifications
 
+- **Intuit Tax Exam Level 1** — Intuit (Nov 2026)
+- **QuickBooks Certification Level 1** — Intuit (Nov 2026)
+- **Intuit Bookkeeping Certification** — Intuit (Nov 2026)
+- **Tax Preparation Training badge** — Intuit (Nov 2026)
+- **Three ProAdvisor CPE certificates** — Intuit (Nov 2026)
+- **PTIN holder** (number available on request)
 - **Excel Quick Tips** — LinkedIn Learning (Sep 2025)
 - **Creating Your Personal Brand** — LinkedIn Learning (Oct 2025)

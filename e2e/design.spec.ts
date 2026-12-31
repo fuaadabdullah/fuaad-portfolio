@@ -11,7 +11,7 @@ const routes = [
   "/blog",
   "/blog/building-rizzk",
   "/portfolio/rizzk-calculator",
-  "/portfolio/goblin-assistant",
+  "/portfolio/ayah-assistant",
 ];
 
 for (const width of [375, 768, 1440]) {

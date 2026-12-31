@@ -7,14 +7,15 @@ export type NowActivity = {
 };
 
 export const nowActivity: NowActivity = {
-  building: "GoblinOS case study — agent workflow panels, demo GIFs, and observability write-up",
+  building: "AyahOS — multi-provider AI assistant, live in beta (Next.js + FastAPI, Vercel frontend, Fly.io backend)",
   detail:
-    "Full architecture documentation and multi-provider routing deep-dive.",
+    "Founder and lead developer since 2025. Also relaunching this portfolio on heyimfuaad.is-a.dev and studying economics at Georgia State on the path toward actuarial science.",
   shipped: [
-    "GoblinOS Assistant — multi-provider AI agent with provider health monitoring",
-    "GradeM8 — AI document grading pipeline with Llama 2 rubric-based feedback",
+    "Ayah Assistant — multi-provider AI agent with provider health monitoring, live at ayah-assistant.vercel.app",
+    "Portfolio relaunch on heyimfuaad.is-a.dev — new domain, refreshed résumé and case studies",
+    "Intuit certifications (Nov 2026) — Tax Exam Level 1, QuickBooks Certification Level 1, Bookkeeping Certification, plus three ProAdvisor CPE certificates; PTIN holder",
     "RIZZK Calculator — position sizing and risk/reward math tool",
   ],
-  next: "Forge — options flow screener with real-time Greeks dashboard",
-  updatedAt: "2026-08-25",
+  next: "Intuit QuickBooks micro-internship via Parker Dewey (selected Dec 2026, supervisor Kene Turner) alongside GSU economics coursework",
+  updatedAt: "2026-12-31",
 };

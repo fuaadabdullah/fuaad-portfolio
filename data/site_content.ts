@@ -50,9 +50,9 @@ export const blogContent: ContentEntry[] = [
     ]
   },
   {
-    slug: "goblinos-assistant-release",
-    title: "GoblinOS Assistant: Multi-Provider AI Assistant",
-    summary: "Release note for GoblinOS Assistant and its chat + system status UI.",
+    slug: "ayah-assistant-release",
+    title: "Ayah Assistant: Multi-Provider AI Assistant",
+    summary: "Release note for Ayah Assistant and its chat + system status UI.",
     keyPoints: [
       "Chat interface with system status panels",
       "Multi-provider routing with intelligent selection",
@@ -79,8 +79,8 @@ export const projectContent: ContentEntry[] = [
     ]
   },
   {
-    slug: "goblin-assistant",
-    title: "GoblinOS Assistant",
+    slug: "ayah-assistant",
+    title: "Ayah Assistant",
     summary: "Multi-provider, privacy-first AI assistant with intelligent model routing and a chat + system status UI.",
     keyPoints: [
       "Chat interface with system status panels",
@@ -89,7 +89,7 @@ export const projectContent: ContentEntry[] = [
       "Next.js frontend (React/TypeScript)",
       "Dockerized FastAPI backend",
       "Docker-based infrastructure",
-      "Canonical repository: github.com/fuaadabdullah/goblin-assistant"
+      "Canonical repository: github.com/fuaadabdullah/ayah-assistant"
     ]
   },
   {

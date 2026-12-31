@@ -20,7 +20,7 @@
     "e2e:report": "playwright show-report",
     "prepare": "husky",
     "test:contact": "node test-contact-security.js",
-    "test:contact:prod": "BASE_URL=https://heyimfuaad.me node test-contact-security.js"
+    "test:contact:prod": "BASE_URL=https://heyimfuaad.is-a.dev node test-contact-security.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

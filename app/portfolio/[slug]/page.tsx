@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  if (project.slug === "goblin-assistant") {
+  if (project.slug === "ayah-assistant") {
     return <GoblinCaseStudy project={project} />;
   }
 

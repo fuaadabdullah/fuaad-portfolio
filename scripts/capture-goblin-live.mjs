@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Capture real GoblinOS production pages for the portfolio case study.
+ * Capture real AyahOS production pages for the portfolio case study.
  * Only captures routes that actually exist on the live app.
  */
 
 import path from "node:path";
 import { chromium } from "@playwright/test";
 
-const BASE = "https://goblin-assistant.vercel.app";
+const BASE = "https://ayah-assistant.vercel.app";
 const OUT = path.resolve(process.cwd(), "public/projects");
 
 const TARGETS = [

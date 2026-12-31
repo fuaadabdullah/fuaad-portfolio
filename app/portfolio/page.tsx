@@ -14,15 +14,15 @@ export const metadata = {
   openGraph: {
     title: "Portfolio — Fuaad Abdullah",
     description:
-      "Selected projects including GoblinOS Assistant, RIZZK Calculator, and client work.",
+      "Selected projects including Ayah Assistant, RIZZK Calculator, and client work.",
     images: ["/opengraph-image"],
   },
 };
 
 export default function PortfolioPage() {
-  const flagship = projects.find((p) => p.slug === "goblin-assistant");
+  const flagship = projects.find((p) => p.slug === "ayah-assistant");
   const selected = projects.filter(
-    (p) => p.featured && p.slug !== "goblin-assistant",
+    (p) => p.featured && p.slug !== "ayah-assistant",
   );
   const experiments = projects.filter((p) => !p.featured);
   return (

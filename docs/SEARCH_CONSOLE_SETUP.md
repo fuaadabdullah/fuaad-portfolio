@@ -3,18 +3,18 @@
 ## ✅ Current Status
 
 ### Robots.txt
-- **URL**: https://heyimfuaad.me/robots.txt
+- **URL**: https://heyimfuaad.is-a.dev/robots.txt
 - **Status**: ✅ Live and accessible
 - **Content**:
   ```
   User-Agent: *
   Allow: /
   
-  Sitemap: https://heyimfuaad.me/sitemap.xml
+  Sitemap: https://heyimfuaad.is-a.dev/sitemap.xml
   ```
 
 ### Sitemap.xml
-- **URL**: https://heyimfuaad.me/sitemap.xml
+- **URL**: https://heyimfuaad.is-a.dev/sitemap.xml
 - **Status**: ✅ Live and accessible
 - **Pages included**:
   - Homepage (/) - weekly updates, priority 0.8
@@ -29,7 +29,7 @@
 1. Go to [Google Search Console](https://search.google.com/search-console)
 2. Click **"Add Property"**
 3. Choose **"URL prefix"** method
-4. Enter: `https://heyimfuaad.me`
+4. Enter: `https://heyimfuaad.is-a.dev`
 5. Click **Continue**
 
 ### Step 2: Verify Ownership
@@ -61,10 +61,10 @@ You have **multiple verification options**. Choose the easiest:
 2. Add it to `app/layout.tsx` in the `<head>` section
 3. Commit, push, and verify
 
-#### Option C: DNS Record (If you have Namecheap access)
+#### Option C: DNS Record (via is-a.dev)
 
 1. Google will provide a TXT record
-2. Add it to your Namecheap DNS settings for `heyimfuaad.me`
+2. Add it via a PR to is-a-dev/register for `heyimfuaad.is-a.dev`
 3. Wait for DNS propagation (~15 minutes)
 4. Click **"Verify"**
 
@@ -95,7 +95,7 @@ After submission, check these sections:
 
 #### URL Inspection
 - Use the search bar at the top
-- Enter any URL (e.g., `https://heyimfuaad.me/portfolio`)
+- Enter any URL (e.g., `https://heyimfuaad.is-a.dev/portfolio`)
 - Click **"Test live URL"**
 - Request indexing for faster discovery
 
@@ -136,25 +136,25 @@ Check regularly for:
 
 ### 1. Check robots.txt is accessible
 ```bash
-curl https://heyimfuaad.me/robots.txt
+curl https://heyimfuaad.is-a.dev/robots.txt
 ```
 **Expected output:**
 ```
 User-Agent: *
 Allow: /
 
-Sitemap: https://heyimfuaad.me/sitemap.xml
+Sitemap: https://heyimfuaad.is-a.dev/sitemap.xml
 ```
 
 ### 2. Check sitemap.xml is valid
 ```bash
-curl https://heyimfuaad.me/sitemap.xml
+curl https://heyimfuaad.is-a.dev/sitemap.xml
 ```
 **Expected output:**
 ```xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://heyimfuaad.me/</loc>
+    <loc>https://heyimfuaad.is-a.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,7 +164,7 @@ curl https://heyimfuaad.me/sitemap.xml
 
 ### 3. Validate sitemap format
 - Go to: https://www.xml-sitemaps.com/validate-xml-sitemap.html
-- Enter: `https://heyimfuaad.me/sitemap.xml`
+- Enter: `https://heyimfuaad.is-a.dev/sitemap.xml`
 - Should show: ✅ Valid sitemap
 
 ## ⚠️ Common Issues & Solutions
@@ -172,7 +172,7 @@ curl https://heyimfuaad.me/sitemap.xml
 ### Issue: "Sitemap could not be read"
 **Solution**: Check that sitemap.xml returns proper XML headers
 ```bash
-curl -I https://heyimfuaad.me/sitemap.xml
+curl -I https://heyimfuaad.is-a.dev/sitemap.xml
 # Should show: Content-Type: application/xml
 ```
 
@@ -183,7 +183,7 @@ curl -I https://heyimfuaad.me/sitemap.xml
 - Ensure HTTPS is working
 
 ### Issue: "Sitemap contains URLs not in the same domain"
-**Solution**: All URLs in sitemap should start with `https://heyimfuaad.me`
+**Solution**: All URLs in sitemap should start with `https://heyimfuaad.is-a.dev`
 ✅ Already correct in your sitemap
 
 ### Issue: "Some pages not indexed"
@@ -238,7 +238,7 @@ curl -I https://heyimfuaad.me/sitemap.xml
 | sitemap.xml | ✅ Live | Accessible at /sitemap.xml |
 | 4 pages listed | ✅ Yes | Home, portfolio, resume, services |
 | HTTPS enabled | ✅ Yes | SSL from Vercel |
-| Custom domain | ✅ Yes | heyimfuaad.me |
+| Custom domain | ✅ Yes | heyimfuaad.is-a.dev |
 | Mobile friendly | ✅ Yes | Responsive design |
 | Search Console | ⏳ Pending | Awaiting your verification |
 | Sitemap submitted | ⏳ Pending | Submit after verification |

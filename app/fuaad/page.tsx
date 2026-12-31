@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const work = [
-  { number: "01", title: "GoblinOS Assistant", category: "AI / SYSTEMS", description: "Multi-provider AI, transparent routing, and tools built to make complex decisions observable.", href: "/portfolio/goblin-assistant" },
+  { number: "01", title: "Ayah Assistant", category: "AI / SYSTEMS", description: "Multi-provider AI, transparent routing, and tools built to make complex decisions observable.", href: "/portfolio/ayah-assistant" },
   { number: "02", title: "RIZZK Calculator", category: "FINANCE / DATA", description: "Position sizing and risk calculations designed around real trading workflows.", href: "/portfolio/rizzk-calculator" },
   { number: "03", title: "Elbey Projects", category: "CLIENT / WEB", description: "A practical, approachable digital presence built for a real business.", href: "/portfolio/elbey-projects" },
 ];

@@ -33,20 +33,20 @@ ADMIN_TOKEN=your-secure-token-here
 # With curl
 ADMIN_TOKEN="your-token-here"
 curl -H "Authorization: Bearer $ADMIN_TOKEN" \
-  https://heyimfuaad.me/api/contact
+  https://heyimfuaad.is-a.dev/api/contact
 
 curl -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Summarize this portfolio."}' \
-  https://heyimfuaad.me/api/ai
+  https://heyimfuaad.is-a.dev/api/ai
 
 # With HTTPie
 http --auth-type bearer --auth $ADMIN_TOKEN \
-  https://heyimfuaad.me/api/contact?limit=50
+  https://heyimfuaad.is-a.dev/api/contact?limit=50
 
 # With jq for formatted output
 curl -H "Authorization: Bearer $ADMIN_TOKEN" \
-  https://heyimfuaad.me/api/contact | jq '.'
+  https://heyimfuaad.is-a.dev/api/contact | jq '.'
 ```
 
 ## Rate Limiting

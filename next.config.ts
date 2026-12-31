@@ -15,13 +15,24 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "plus.unsplash.com" },
     ],
   },
-  // Serve one canonical host: www.heyimfuaad.me permanently redirects to the apex domain
   async redirects() {
     return [
+      // Serve one canonical host: www permanently redirects to the apex domain
       {
         source: "/:path*",
-        has: [{ type: "host", value: "www.heyimfuaad.me" }],
-        destination: "https://heyimfuaad.me/:path*",
+        has: [{ type: "host", value: "www.heyimfuaad.is-a.dev" }],
+        destination: "https://heyimfuaad.is-a.dev/:path*",
+        permanent: true,
+      },
+      // Goblin -> Ayah rename (Dec 2026): keep old case-study/blog URLs working
+      {
+        source: "/portfolio/goblin-assistant",
+        destination: "/portfolio/ayah-assistant",
+        permanent: true,
+      },
+      {
+        source: "/blog/goblinos-assistant-release",
+        destination: "/blog/ayah-assistant-release",
         permanent: true,
       },
     ];

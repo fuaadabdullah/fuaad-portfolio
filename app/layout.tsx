@@ -9,7 +9,7 @@ import LazyChatBox from "@/components/chat/LazyChatBox";
 import JsonLd from '@/components/JsonLd';
 import { personJsonLd } from '@/lib/seo';
 
-const siteUrl = "https://heyimfuaad.me";
+const siteUrl = "https://heyimfuaad.is-a.dev";
 const siteTitle = "Fuaad Abdullah | Software Developer & Georgia State Undergraduate";
 const siteDescription = "Software projects, AI tools, client services, and current undergraduate studies. Explore the professional portfolio of Fuaad Abdullah.";
 const headingFont = Manrope({ subsets: ["latin"], variable: "--font-heading", display: "swap" });

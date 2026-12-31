@@ -6,7 +6,7 @@ Canonical contract:
 - OpenAPI spec: [openapi.yaml](openapi.yaml)
 
 Base URLs:
-- Production: `https://heyimfuaad.me`
+- Production: `https://heyimfuaad.is-a.dev`
 - Local: `http://localhost:3000`
 
 ## Audience And Scope
@@ -193,7 +193,7 @@ Example request:
 
 ```bash
 curl -H "Authorization: Bearer $ADMIN_TOKEN" \
-  "https://heyimfuaad.me/api/contact?sortBy=createdAt&sortOrder=desc&limit=50"
+  "https://heyimfuaad.is-a.dev/api/contact?sortBy=createdAt&sortOrder=desc&limit=50"
 ```
 
 ## Quick Test Commands

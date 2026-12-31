@@ -13,11 +13,11 @@ const captureTargets = [
   },
   {
     slug: "goblin-assistant",
-    url: "https://goblin-assistant.vercel.app",
+    url: "https://ayah-assistant.vercel.app",
   },
   {
     slug: "personal-portfolio-site",
-    url: "https://heyimfuaad.me",
+    url: "https://heyimfuaad.is-a.dev",
   },
   {
     slug: "elbey-projects",
