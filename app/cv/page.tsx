@@ -278,7 +278,7 @@ export default function CvPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--color-accent)] hover:underline"
-                      aria-label={`${project.title} live site (opens in a new tab)`}
+                      aria-label={`Live — ${project.title} (opens in a new tab)`}
                     >
                       Live
                     </a>
@@ -289,7 +289,7 @@ export default function CvPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--color-accent)] hover:underline"
-                      aria-label={`${project.title} source code (opens in a new tab)`}
+                      aria-label={`Source — ${project.title} (opens in a new tab)`}
                     >
                       Source
                     </a>

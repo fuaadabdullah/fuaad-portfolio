@@ -1,3 +1,4 @@
+import "highlight.js/styles/github-dark.css";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllSlugs, getPostBySlug, formatDate } from "@/lib/blog";

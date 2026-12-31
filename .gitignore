@@ -80,6 +80,7 @@ portfolio/*.pdf
 
 # lighthouse reports and test artifacts
 lighthouse-*.json
+!public/proofs/lighthouse-*.json
 lighthouse-*.html
 create-og-image.html
 

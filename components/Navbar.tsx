@@ -161,7 +161,7 @@ export default function Navbar() {
           <Link
             href="/"
             className="flex items-center gap-3 font-display text-base font-semibold tracking-tight"
-            aria-label="Fuaad Abdullah - Home"
+            aria-label="Hey I'm Fuaad — home"
           >
             <span
               className="brand-mark flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden"

@@ -207,7 +207,7 @@ export default function ServicesPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="button button-primary"
-                        aria-label={`${service.caseStudy.title} live site (opens in a new tab)`}
+                        aria-label={`View live site — ${service.caseStudy.title} (opens in a new tab)`}
                       >
                         View live site
                       </a>

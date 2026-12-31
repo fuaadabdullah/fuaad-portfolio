@@ -104,7 +104,7 @@ Recruiter-ready portfolio and case-study site built for performance, accessibili
 
 *Next.js · React · TypeScript · Tailwind · MDX · Vercel*
 
-- Latest Lighthouse mobile audit (Aug 25, 2026): 89/100 performance, 95/100 accessibility, 100/100 SEO & best-practices, 2.0s LCP — audit artifacts in /proofs.
+- Latest Lighthouse mobile audit (Dec 31, 2026, local production build): 100/100 accessibility, 1.0s LCP, CLS 0 — audit artifacts in /proofs.
 - Designed and shipped the site in 2 weeks with resume delivery, case studies, and SEO foundations built in.
 
 ### Called It!

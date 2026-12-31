@@ -57,7 +57,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               className="button button-primary"
-              aria-label={`${project.title} live demo (opens in a new tab)`}
+              aria-label={`Live demo — ${project.title} (opens in a new tab)`}
             >
               <svg
                 className="w-4 h-4"
@@ -78,7 +78,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               className="button button-secondary"
-              aria-label={`${project.title} GitHub repository (opens in a new tab)`}
+              aria-label={`GitHub repo — ${project.title} (opens in a new tab)`}
             >
               <svg
                 className="w-4 h-4"
@@ -246,7 +246,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
-            aria-label={`Open ${project.title} live demo (opens in a new tab)`}
+            aria-label={`Open live demo → ${project.title} (opens in a new tab)`}
           >
             Open live demo →
           </a>

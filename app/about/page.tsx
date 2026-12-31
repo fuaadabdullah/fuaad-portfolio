@@ -66,7 +66,6 @@ export default function AboutPage() {
               fill
               className="object-cover object-center"
               sizes="(min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
-              priority={i < 2}
             />
           </div>
         ))}

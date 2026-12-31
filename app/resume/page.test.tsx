@@ -56,7 +56,7 @@ describe("ResumePage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
-        name: /View LinkedIn profile \(opens in a new tab\)/i,
+        name: /View LinkedIn — Fuaad Abdullah profile \(opens in a new tab\)/i,
       })
     ).toBeInTheDocument();
   });

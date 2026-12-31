@@ -124,7 +124,7 @@ The interface pairs chat with system status panels so you can see provider healt
     proofMedia: [
       {
         type: "gif",
-        src: "/projects/demos/goblin-assistant-demo.gif",
+        src: "/projects/demos/goblin-assistant-demo.webp",
         width: 1280,
         height: 800,
         alt: "AyahOS control-panel demo — status board with status indicators, rotating 'Currently running' domain tag, chat preview, and a health badge toggling between Degraded and OK",
@@ -317,7 +317,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
     proofMedia: [
       {
         type: "gif",
-        src: "/projects/demos/rizzk-calculator-demo.gif",
+        src: "/projects/demos/rizzk-calculator-demo.webp",
         width: 1280,
         height: 800,
         alt: "RIZZK Calculator — adjusting account size (25000→10000), entry and stop-loss prices, and risk mode, then viewing the calculated position risk of $100.00",
@@ -527,7 +527,7 @@ Built with Gradio for an intuitive web interface and deployed on HuggingFace Spa
     proofMedia: [
       {
         type: "gif",
-        src: "/projects/demos/gradem8-demo.gif",
+        src: "/projects/demos/gradem8-demo.webp",
         width: 1280,
         height: 800,
         alt: "GradeM8 HuggingFace Space — document upload and rubric input setup (no grading result captured in demo)",
@@ -703,7 +703,7 @@ The platform combines VIN and OBD-code intake, retrieval context, and LLM-suppor
       "Production-ready portfolio built with accessibility, performance, and SEO in mind.",
     description: `A modern, performant portfolio website showcasing projects, services, and professional experience. Built with Next.js 14+ using the App Router for optimal performance and SEO. The site features a fully integrated blog system, dynamic service listings, and a downloadable PDF resume.
 
-Designed with a mobile-first approach; latest public Lighthouse mobile audit (Aug 2026) scored performance 89/100 and SEO/best-practices 100/100 — dated audit artifacts are published alongside the project results. Deployed on Vercel with automatic CI/CD integration for seamless updates.`,
+Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2026, local production build) scored accessibility 100/100 with LCP 1.0s and CLS 0 — dated audit artifacts are published alongside the project results. Deployed on Vercel with automatic CI/CD integration for seamless updates.`,
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX", "Vercel"],
     links: {
       live: "https://heyimfuaad.is-a.dev",
@@ -711,17 +711,17 @@ Designed with a mobile-first approach; latest public Lighthouse mobile audit (Au
     },
     results: [
       {
-        label: "Lighthouse performance · homepage, mobile",
-        value: "89/100",
+        label: "Lighthouse accessibility · homepage, mobile",
+        value: "100/100",
         sourceLabel: "audit of Aug 25 2026",
-        proof: { href: "/proofs/lighthouse-home-mobile-2026-08-25.json", label: "audit JSON" },
+        proof: { href: "/proofs/lighthouse-home-mobile-2026-12-31.json", label: "audit JSON" },
       },
       {
         label: "LCP · homepage, mobile",
-        value: "2.0s",
+        value: "1.0s",
         sourceLabel: "same audit · CLS 0",
         timeframe: "TBT 300ms",
-        proof: { href: "/proofs/lighthouse-home-mobile-2026-08-25.json", label: "audit JSON" },
+        proof: { href: "/proofs/lighthouse-home-mobile-2026-12-31.json", label: "audit JSON" },
       },
       {
         label: "build + launch timeline",
@@ -788,7 +788,7 @@ Designed with a mobile-first approach; latest public Lighthouse mobile audit (Au
     tradeoffs:
       "Prioritized accessibility, performance, and SEO over flashy animations or complex interactions. Chose a content-focused design that loads instantly rather than feature-rich experiences that might compromise speed or usability.",
     impact:
-      "Latest public audit (Lighthouse 13, Aug 25 2026, mobile emulation): homepage scores performance 89/100, accessibility 95/100, best-practices 100/100, SEO 100/100 with LCP 2.0s and CLS 0; this case-study page scored 94/96/100/100 (audit JSONs kept in /public/proofs/). I track inquiries that arrive through the contact form but can't cleanly attribute them to search visibility, so I don't claim the site \"generates\" opportunities.",
+      "Latest audit (Lighthouse 13.9, Dec 31 2026, mobile emulation against a local production build): homepage accessibility 100/100, LCP 1.0s, CLS 0, performance 76/100 in a CPU-constrained sandbox that inflates total blocking time versus live Vercel (the Aug 2026 live audit scored performance 89/100); audit JSONs are published in /proofs/. I track inquiries that arrive through the contact form but can't cleanly attribute them to search visibility, so I don't claim the site \"generates\" opportunities.",
   },
 ];
 

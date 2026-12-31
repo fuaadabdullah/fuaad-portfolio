@@ -70,7 +70,7 @@ export default function PortfolioPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="button button-secondary"
-                    aria-label={`${flagship.title} live demo (opens in a new tab)`}
+                    aria-label={`Live demo — ${flagship.title} (opens in a new tab)`}
                   >
                     Live demo
                   </a>
@@ -82,7 +82,7 @@ export default function PortfolioPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-link mt-4 text-sm"
-                  aria-label={`${flagship.title} source code (opens in a new tab)`}
+                  aria-label={`Source code — ${flagship.title} (opens in a new tab)`}
                 >
                   Source code <ArrowUpRight size={14} aria-hidden="true" />
                 </a>

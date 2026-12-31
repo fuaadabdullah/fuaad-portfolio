@@ -73,7 +73,7 @@ Portfolio and case-study site designed as a public record of projects, reasoning
 
 - **Problem / research question:** How should technical work be presented so it communicates both execution quality and the thinking behind it?
 - **Approach:** Treated the portfolio as a product: high-performance delivery, structured content, and case studies that foreground decisions rather than only screenshots.
-- **Outcome:** Latest public Lighthouse mobile audit (Aug 25, 2026): performance 89/100, accessibility 95/100, SEO 100/100, best-practices 100/100, LCP 2.0s — full audit artifacts published in /proofs.
+- **Outcome:** Latest Lighthouse mobile audit (Dec 31, 2026, local production build): accessibility 100/100, LCP 1.0s, CLS 0 — full audit artifacts published in /proofs.
 
 ---
 
