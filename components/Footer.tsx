@@ -34,6 +34,7 @@ export default function Footer() {
                 ["/cv", "CV"],
                 ["/blog", "Blog"],
                 ["/services", "Services"],
+                ["/bookkeeping", "Bookkeeping"],
                 ["/contact", "Contact"],
               ].map(([href, label]) => (
                 <Link
