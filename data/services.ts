@@ -63,7 +63,7 @@ export const services = [
       summary:
         "Recent shipped example: a conversion-focused multi-page site for a mobile mechanic business with booking paths, service pages, and SEO-friendly structure.",
       href: "/portfolio/elbey-projects",
-      liveHref: "https://marcus-website.vercel.app",
+      liveHref: "https://marcus-website-fuaadabdullahs-projects.vercel.app",
       images: [
         {
           src: "/projects/elbey-projects-home.png",

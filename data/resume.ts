@@ -193,7 +193,7 @@ export const resumeData = {
           "Combined document parsing, inference workflows, and test discipline into a tool teachers can actually evaluate for repeated use.",
         ],
         links: {
-          live: "https://huggingface.co/spaces/fuaadabdullah1/gradem8",
+          live: "https://huggingface.co/spaces/fuaadabdullah1/GradeM8",
           source: "https://github.com/fuaadabdullah/gradem8-hf-space-2",
         },
       },
@@ -227,7 +227,7 @@ export const resumeData = {
           "Delivered a complete, SEO-ready client site in one week with mobile booking flows and clear service navigation.",
         ],
         links: {
-          live: "https://marcus-website.vercel.app",
+          live: "https://marcus-website-fuaadabdullahs-projects.vercel.app",
           source: "https://github.com/fuaadabdullah/marcus-website",
         },
       },

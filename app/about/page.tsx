@@ -5,6 +5,7 @@ import { aboutPhotos } from "../../data/aboutPhotos";
 
 export const metadata = {
   alternates: { canonical: "/about" },
+  openGraph: { url: "/about" },
   title: "About - Fuaad Abdullah",
   description:
     "Economics student working toward actuarial science, trader, and builder connecting disciplined decision-making with real-world software systems and problem-solving.",

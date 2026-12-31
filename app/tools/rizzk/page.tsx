@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "Interactive position-sizing and risk/reward calculator for day traders: account risk, entry, stop loss, share count, and 1:1 / 2:1 targets. Not financial advice.",
   alternates: { canonical: "/tools/rizzk" },
+  openGraph: { url: "/tools/rizzk" },
   robots: { index: true, follow: true },
 };
 

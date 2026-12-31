@@ -53,7 +53,7 @@ export default function Footer() {
               {[
                 ["https://github.com/fuaadabdullah", "GitHub"],
                 ["https://www.linkedin.com/in/fuaadabdullah", "LinkedIn"],
-                ["https://instagram.com/fuaadabdullah", "Instagram"],
+                ["https://www.instagram.com/fuaadabdullah", "Instagram"],
               ].map(([href, label]) => (
                 <ExternalLink
                   key={href}

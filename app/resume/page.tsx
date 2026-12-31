@@ -18,6 +18,7 @@ export const metadata = {
   description:
     "Recruiter-ready web resume for Fuaad Abdullah, an economics student working toward actuarial science and a full-stack developer building trading, automation, and AI tools.",
   openGraph: {
+    url: "/resume",
     title: "Resume – Fuaad Abdullah",
     description:
       "Economics × software profile with shipped trading tools, production apps, quantified outcomes, and current availability for part-time tax/bookkeeping roles and fintech internships.",

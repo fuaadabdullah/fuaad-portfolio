@@ -10,6 +10,7 @@ export const metadata = {
   description:
     "Academic CV for Fuaad Abdullah focused on finance, trading systems, applied problem-solving, and production software projects.",
   openGraph: {
+    url: "/cv",
     title: "CV – Fuaad Abdullah",
     description:
       "Academic-facing profile with project reasoning, education context, and a longer-form narrative connecting finance, trading, and building.",

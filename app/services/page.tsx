@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   description:
     "Three scoped packages for small businesses: a website (from $750), an automation or dashboard build (from $500), and QuickBooks setup or cleanup (from $300). Free consultation, written scope, fixed quote.",
   openGraph: {
+    url: "/services",
     title: "Services - Fuaad Abdullah",
     description:
       "Small-business websites from $750, automation/dashboard builds from $500, QuickBooks setup/cleanup from $300. Free consultation first.",

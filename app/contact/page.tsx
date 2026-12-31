@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "Contact Fuaad Abdullah about customer projects, part-time tax/bookkeeping roles, fintech internships, and academic opportunities.",
   openGraph: {
+    url: "/contact",
     title: "Contact - Fuaad Abdullah",
     description:
       "Get in touch about part-time tax/bookkeeping roles, fintech internships, or a project.",
