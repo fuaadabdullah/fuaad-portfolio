@@ -51,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/resume`, changeFrequency: "monthly" },
     { url: `${base}/cv`, changeFrequency: "monthly" },
     { url: `${base}/services`, changeFrequency: "monthly" },
+    { url: `${base}/bookkeeping`, changeFrequency: "monthly" },
     ...portfolioUrls,
     ...blogUrls,
   ];

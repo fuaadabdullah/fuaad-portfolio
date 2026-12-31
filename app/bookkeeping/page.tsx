@@ -13,15 +13,16 @@ import {
 import { bookingCta, bookingLink } from "@/data/contact";
 
 /**
- * Unlisted page: shared by direct link with prospective bookkeeping
- * clients. Deliberately absent from the nav and sitemap, and marked
- * noindex/nofollow so search engines leave it alone.
+ * Public bookkeeping landing page (launched Dec 31, 2026 by executive
+ * decision): linked from nav, footer, and services; in the sitemap.
+ * Starting-from price ($300) is Fuaad's published rate.
  */
 export const metadata: Metadata = {
   title: "Bookkeeping & QuickBooks Help - Fuaad Abdullah",
   description:
     "QuickBooks Online setup, cleanup, and monthly bookkeeping support for small businesses, starting from $300. Free consultation.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/bookkeeping" },
+  robots: { index: true, follow: true },
 };
 
 export default function BookkeepingPage(): JSX.Element {

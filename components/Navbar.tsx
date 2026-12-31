@@ -9,6 +9,8 @@ import SocialIcon from "./SocialIcon";
 const links = [
   { href: "/profile", label: "Profile" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/services", label: "Services" },
+  { href: "/bookkeeping", label: "Bookkeeping" },
   { href: "/resume", label: "Résumé" },
   { href: "/contact", label: "Contact" },
 ] as const;

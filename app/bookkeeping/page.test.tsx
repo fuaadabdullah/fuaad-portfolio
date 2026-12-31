@@ -30,11 +30,11 @@ vi.mock("@/components/ContactForm", () => ({
   ),
 }));
 
-describe("BookkeepingPage (unlisted)", () => {
-  it("is noindex and absent from the sitemap", () => {
-    expect(metadata.robots).toEqual({ index: false, follow: false });
+describe("BookkeepingPage (launched)", () => {
+  it("is indexable and present in the sitemap", () => {
+    expect(metadata.robots).toEqual({ index: true, follow: true });
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls.some((url) => url.includes("/bookkeeping"))).toBe(false);
+    expect(urls.some((url) => url.endsWith("/bookkeeping"))).toBe(true);
   });
 
   it("renders services, starting-from price, credentials, and FAQ", () => {

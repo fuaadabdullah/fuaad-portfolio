@@ -119,6 +119,22 @@ export default function ServicesPage() {
         </section>
       ) : null}
 
+      <section
+        className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+        aria-labelledby="bookkeeping-crosslink-heading"
+      >
+        <h2 id="bookkeeping-crosslink-heading" className="text-xl font-semibold text-white">
+          Need your books handled, not just built?
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-white/65">
+          QuickBooks Online setup, cleanup, and monthly bookkeeping support
+          start from $300 — Intuit QuickBooks and Tax certified, PTIN holder.
+        </p>
+        <Link href="/bookkeeping" className="button button-secondary mt-4">
+          Bookkeeping &amp; QuickBooks help
+        </Link>
+      </section>
+
       {services.map((service) => (
         <article
           key={service.slug}
