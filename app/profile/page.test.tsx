@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
 import ProfilePage from "./page";
+
+expect.extend(toHaveNoViolations);
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: { href: string; children: ReactNode }) => (
@@ -13,6 +16,10 @@ vi.mock("next/image", () => ({
   default: ({ src, alt, ...props }: { src: string; alt: string; [key: string]: unknown }) => (
     <img src={src} alt={alt} {...props} />
   ),
+}));
+
+vi.mock("@/components/CredlyBadge", () => ({
+  default: () => <div data-testid="credly-badge" />,
 }));
 
 describe("ProfessionalProfile", () => {
@@ -36,10 +43,27 @@ describe("ProfessionalProfile", () => {
     expect(screen.getByRole("link", { name: /Schools/i })).toHaveAttribute("href", "#schools");
   });
 
+  it("shows availability, certifications, and the actuarial study status", () => {
+    render(<ProfilePage />);
+    expect(screen.getByRole("heading", { name: /currently available/i })).toBeInTheDocument();
+    expect(screen.getByText(/20–30 hrs\/week · remote or atlanta-hybrid/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /certifications & actuarial path/i })).toBeInTheDocument();
+    expect(screen.getByText(/intuit tax exam level 1/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/studying for soa exam p/i).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("credly-badge")).toBeInTheDocument();
+  });
+
   it("describes enrollment as current rather than a finished degree", () => {
     render(<ProfilePage />);
     expect(screen.getByText(/undergraduate student at Georgia State University/i)).toBeInTheDocument();
     expect(screen.getByText(/My degree remains in progress/i)).toBeInTheDocument();
   });
 
+  it("has no accessibility violations", async () => {
+    const { container } = render(<ProfilePage />);
+    const results = await axe(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
+  });
 });

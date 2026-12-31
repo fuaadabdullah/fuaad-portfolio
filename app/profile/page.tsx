@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, GraduationCap, Layers3 } from "lucide-react";
 import { professionalEmail, professionalEmailHref } from "@/data/contact";
+import AvailabilityBanner from "@/components/AvailabilityBanner";
+import CertificationsBlock from "@/components/CertificationsBlock";
+import CredlyBadge from "@/components/CredlyBadge";
 
 export const metadata: Metadata = {
   title: "Professional Profile | Fuaad Abdullah",
@@ -65,6 +68,8 @@ export default function ProfilePage() {
         </div>
       </section>
 
+      <AvailabilityBanner />
+
       <nav aria-label="Choose your professional profile path" className="grid gap-3 md:grid-cols-3">
         {audiences.map((audience, index) => (
           <a
@@ -120,7 +125,7 @@ export default function ProfilePage() {
             <p className="max-w-[70ch] leading-relaxed text-[var(--color-muted)]">
               I work with TypeScript, React, Next.js, Python, APIs, SQL, Docker, and deployment tools.
               My portfolio documents product decisions and engineering tradeoffs. I am interested in
-              software engineering roles, internships, and teams building reliable user-facing systems.
+              part-time tax and bookkeeping roles, fintech/AI internships, select contract work, and teams building reliable user-facing systems.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/resume" className="button button-primary">Read my résumé <ArrowRight size={17} aria-hidden="true" /></Link>
@@ -143,7 +148,7 @@ export default function ProfilePage() {
           <div className="space-y-5">
             <p className="intro-text">I am an undergraduate student at Georgia State University, exploring how quantitative ideas translate into practical systems.</p>
             <p className="max-w-[70ch] leading-relaxed text-[var(--color-muted)]">
-              My academic interests include statistics, economics, data analysis, and decision-making.
+              I am studying economics (60 of 120 credits, graduation target May 2028) and working toward actuarial science — currently studying for SOA Exam P, with no actuarial exams passed yet. My interests include statistics, data analysis, and decision-making.
               I apply these interests in independent software projects and welcome conversations about
               academic opportunities, collaboration, and relevant programs. My degree remains in progress.
             </p>
@@ -155,6 +160,15 @@ export default function ProfilePage() {
               Applied project: <Link className="text-link" href="/portfolio/gradem8">GradeM8</Link>
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--color-border)] pt-9" aria-labelledby="credentials-heading">
+        <p className="eyebrow mb-3">Credentials</p>
+        <h2 id="credentials-heading" className="section-title">Certifications & actuarial path</h2>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto]">
+          <CertificationsBlock />
+          <CredlyBadge />
         </div>
       </section>
 

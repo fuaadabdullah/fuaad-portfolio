@@ -9,6 +9,8 @@ import { nowActivity } from "@/data/now";
 import ProjectPreview from "@/components/ProjectPreview";
 import ProjectCard from "@/components/ProjectCard";
 import HeroSignal from "@/components/HeroSignal";
+import AvailabilityBanner from "@/components/AvailabilityBanner";
+import CertificationsBlock from "@/components/CertificationsBlock";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -29,7 +31,7 @@ export default function HomePage() {
     <div className="page-shell home-page">
       <section className="hero-grid entrance" aria-labelledby="home-heading">
         <div className="hero-copy">
-          <p className="eyebrow mb-5">Fuaad Abdullah / Finance × Engineering</p>
+          <p className="eyebrow mb-5">Fuaad Abdullah / Economics × Engineering</p>
           <p className="availability mb-7">{resumeData.header.availability}</p>
           <h1 id="home-heading" className="hero-title">
             I build software for{" "}
@@ -51,7 +53,7 @@ export default function HomePage() {
           </div>
           <p className="mt-7 text-sm text-[var(--color-muted)]">
             Atlanta, GA{" "}
-            <span className="mx-3 text-[var(--color-border)]">/</span> Finance ×
+            <span className="mx-3 text-[var(--color-border)]">/</span> Economics ×
             software engineering
           </p>
         </div>
@@ -88,6 +90,8 @@ export default function HomePage() {
           </div>
         )}
       </section>
+
+      <AvailabilityBanner />
 
       <section className="section-space" aria-labelledby="selected-heading">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-t border-[var(--color-border)] pt-8">
@@ -181,16 +185,29 @@ export default function HomePage() {
         <div>
           <p className="eyebrow mb-3">A little context</p>
           <h2 id="about-preview-heading" className="section-title">
-            Finance student. Trader. Builder.
+            Economics student. Trader. Builder.
           </h2>
           <p className="intro-text mt-4">
-            Saudi raised, Atlanta based. I connect what I learn in finance with
+            Saudi raised, Atlanta based. I connect what I learn in economics with
             what I build in software — making risk clearer and everyday work
             simpler.
           </p>
           <Link href="/profile" className="text-link mt-5">
             Professional profile <ArrowRight size={17} aria-hidden="true" />
           </Link>
+        </div>
+      </section>
+
+      <section
+        className="section-space border-t border-[var(--color-border)] pt-8"
+        aria-labelledby="credentials-heading"
+      >
+        <p className="eyebrow mb-3">Credentials</p>
+        <h2 id="credentials-heading" className="section-title">
+          Certified, and studying toward actuarial.
+        </h2>
+        <div className="mt-8">
+          <CertificationsBlock />
         </div>
       </section>
 
@@ -205,7 +222,7 @@ export default function HomePage() {
               Let’s build something useful.
             </h2>
             <p className="intro-text mt-4">
-              Hiring for a software engineering role or internship? Let’s talk.
+              Open to part-time tax and bookkeeping roles, fintech/AI internships, and select contract work.
             </p>
           </div>
           <Link href="/contact" className="button button-primary">
