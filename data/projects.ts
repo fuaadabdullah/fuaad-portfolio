@@ -9,6 +9,20 @@ export interface Project {
   tech: string[];
   links?: { live?: string; source?: string };
   proofMedia?: ProofMediaItem[];
+  /** Self-hosted demo video walkthrough (native controls, no autoplay). */
+  demoVideo?: {
+    src: string;
+    poster: string;
+    /** Accessible name for the video element. */
+    label: string;
+    /** Visible caption describing what the video shows. */
+    caption: string;
+  };
+  /**
+   * Honest label shown instead of a live-demo link when a formerly live
+   * demo is offline. Links to the demo walkthrough section on the page.
+   */
+  demoOfflineNote?: string;
   /** When true, no interactive demo was captured — shown honestly, never fabricated. */
   missingDemoEvidence?: boolean;
   image?: {
@@ -111,6 +125,14 @@ The interface pairs chat with system status panels so you can see provider healt
     links: {
       live: "https://ayah-assistant.vercel.app",
       source: "https://github.com/fuaadabdullah/ayah-assistant",
+    },
+    demoVideo: {
+      src: "/videos/ayah-assistant-demo.mp4",
+      poster: "/videos/ayah-assistant-poster.jpg",
+      label:
+        "Video walkthrough of Ayah Assistant (1 minute 26 seconds): control panel with provider status, live chat demo, and platform capabilities",
+      caption:
+        "Recorded walkthrough (1:26) of the live Ayah Assistant: the control panel's provider/routing status, the guest live-chat demo, and the platform capability panels. No audio narration — on-screen UI only.",
     },
     results: [
       {
@@ -304,9 +326,17 @@ The interface pairs chat with system status panels so you can see provider healt
 The tool removes the manual calculation step from pre-trade sizing decisions. It features an intuitive interface with interactive charts powered by Plotly, making complex risk/reward scenarios easy to visualize and understand.`,
     tech: ["Python", "Streamlit", "Plotly", "Docker", "Azure"],
     links: {
-      live: "https://rizzk-calculator-demo-eus2-f1.azurewebsites.net",
       source: "https://github.com/fuaadabdullah/rr-calculator",
     },
+    demoVideo: {
+      src: "/videos/rizzk-calculator-demo.mp4",
+      poster: "/videos/rizzk-calculator-poster.jpg",
+      label:
+        "Video walkthrough of the RIZZK Calculator (1 minute 18 seconds): entering account size, entry and stop-loss prices, and reading the position-size and risk/reward results",
+      caption:
+        "Recorded walkthrough (1:18) of the running RIZZK Calculator: position type and risk-mode inputs, account size and entry price, then the calculated position size, dollar risk, and risk/reward results. No audio narration — on-screen UI only.",
+    },
+    demoOfflineNote: "Live demo offline — watch the video walkthrough",
     results: [
       {
         label: "fewer position-size mistakes",
@@ -367,7 +397,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
       "Multi-scenario comparison with side-by-side charting",
       "Responsive design optimized for both desktop and mobile trading",
       "Dockerized deployment for consistent environments",
-      "Azure Web App hosting with auto-scaling capabilities",
+      "Formerly hosted on Azure Web Apps — that demo is currently offline; the video walkthrough below shows the running app",
     ],
     challenges: [
       "Optimizing Streamlit performance for real-time calculations without lag",
@@ -378,7 +408,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
     learnings: [
       "Streamlit's reactive model requires careful state management for complex UIs",
       "Docker multi-stage builds significantly reduce deployment image size",
-      "Azure App Service provides excellent Python support with minimal configuration",
+      "Azure App Service provided solid Python support with minimal configuration while the demo was hosted there",
       "User feedback from real traders led to 3 major UX improvements post-launch",
     ],
     problem:
@@ -386,7 +416,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
     audienceAndStakes:
       "Active day traders and risk managers who make real-money decisions in fast-moving markets. A single calculation error can result in significant financial losses or missed opportunities, impacting both profitability and trading confidence.",
     approach:
-      "Built a responsive web application using Python and Streamlit for rapid development and deployment, with Plotly for interactive risk/reward visualization. Containerized with Docker for consistent environments and deployed on Azure Web Apps for reliable hosting with auto-scaling capabilities.",
+      "Built a responsive web application using Python and Streamlit for rapid development and deployment, with Plotly for interactive risk/reward visualization. Containerized with Docker for consistent environments and deployed on Azure Web Apps. That hosted demo is currently offline (verified Dec 31, 2026), so this page carries a recorded video walkthrough of the running app instead of a dead live link.",
     tradeoffs:
       "Prioritized ease of use and rapid iteration over raw performance - Streamlit's reactive model introduces some latency for complex calculations, but this was acceptable for a tool used for strategic planning rather than high-frequency trading.",
     impact:
@@ -503,7 +533,7 @@ Delivered a complete multi-page site (About, Services, Gallery, Contact/booking,
   {
     slug: "gradem8",
     resultsSummary:
-      "Teachers who tried GradeM8 reported routine grading taking roughly 60\u201370% less time \u2014 that's informal teacher feedback, not a controlled study, and it's labeled that way below. The verifiable numbers are in the repo: 285+ unit tests across four supported document formats.",
+      "Teachers who tried GradeM8 reported routine grading taking roughly 60\u201370% less time \u2014 that's informal teacher feedback, not a controlled study, and it's labeled that way below. The verifiable numbers are in the repo: 13 test files covering the document-parsing and grading flows, across four supported document formats.",
     challengesSummary:
       "Grading input is hostile: scanned PDFs, legacy .doc files, rubric text in any shape, and an LLM that doesn't always return clean JSON. Most of the engineering went into document extraction, OCR fallback, rate-limit handling, and fallback parsing so a bad input degrades gracefully instead of failing the batch.",
     featured: true,
@@ -534,8 +564,8 @@ Built with Gradio for an intuitive web interface and deployed on HuggingFace Spa
         sourceLabel: "teacher feedback · informal",
       },
       {
-        label: "unit tests in suite",
-        value: "285+",
+        label: "test files · parsing/grading flows",
+        value: "13",
         sourceLabel: "verifiable in linked repo",
       },
       {
@@ -576,7 +606,7 @@ Built with Gradio for an intuitive web interface and deployed on HuggingFace Spa
       "Batch processing with concurrent grading and progress tracking",
       "Detailed rubric-based feedback with score breakdowns",
       "Responsive Gradio UI with accessibility features",
-      "Comprehensive test suite with 285+ unit tests",
+      "Test suite across 13 files covering document parsing and grading flows",
     ],
     challenges: [
       "Parsing diverse document formats reliably (scanned PDFs, legacy .doc files)",
@@ -601,12 +631,12 @@ Built with Gradio for an intuitive web interface and deployed on HuggingFace Spa
     tradeoffs:
       "Chose HuggingFace Spaces over custom deployment for zero infrastructure management. Accepted API latency trade-off for simplified hosting and automatic scaling.",
     impact:
-      "Teachers reported routine grading time down roughly 60–70% (informal feedback, not a controlled study). Provides consistent, detailed feedback that teachers can review and customize. 285 unit tests ensure reliability across document types.",
+      "Teachers reported routine grading time down roughly 60–70% (informal feedback, not a controlled study). Provides consistent, detailed feedback that teachers can review and customize. 13 test files cover the parsing and grading flows across document types.",
   },
   {
     slug: "shopmind-ai",
     resultsSummary:
-      "ShopMindAI delivers a working diagnostic workflow: VIN, OBD code, and symptom intake in, ranked likely causes with confirmatory tests out, with production health and metrics endpoints running on Azure. It's a production-ready demo rather than a product with published users, so no usage or accuracy figures are claimed.",
+      "ShopMindAI delivers a working diagnostic workflow: VIN, OBD code, and symptom intake in, ranked likely causes with confirmatory tests out, with production health and metrics endpoints. It was deployed on Azure; that demo is currently offline (verified Dec 31, 2026), so this page offers screenshots and source instead of a dead live link. It's a production-ready demo rather than a product with published users, so no usage or accuracy figures are claimed.",
     challengesSummary:
       "Technician input is messy and free-form, but diagnostic output has to be structured enough to act on. Balancing strict validation against real-world input, and merging retrieval context with model reasoning into ranked, testable causes, was the core tension.",
     title: "ShopMindAI",
@@ -614,7 +644,7 @@ Built with Gradio for an intuitive web interface and deployed on HuggingFace Spa
       "Automotive diagnostic assistant with ranked repair guidance and observability.",
     description: `ShopMindAI is an automotive diagnostic assistant built to help technicians and small shops move from symptom notes to structured, testable repair plans.
 
-The platform combines VIN and OBD-code intake, retrieval context, and LLM-supported reasoning to return ranked likely causes plus confirmatory tests. It includes production health and metrics endpoints and is deployed on Azure.`,
+The platform combines VIN and OBD-code intake, retrieval context, and LLM-supported reasoning to return ranked likely causes plus confirmatory tests. It includes production health and metrics endpoints and was deployed on Azure App Service; that hosted demo is currently offline, so the screenshots and source below are the way to evaluate it.`,
     tech: [
       "FastAPI",
       "Python",
@@ -626,6 +656,7 @@ The platform combines VIN and OBD-code intake, retrieval context, and LLM-suppor
     links: {
       source: "https://github.com/fuaadabdullah/shopmind-ai",
     },
+    demoOfflineNote: "Live demo offline — see the screenshots and source code",
     results: [
       {
         label: "production health endpoints",
@@ -695,7 +726,7 @@ The platform combines VIN and OBD-code intake, retrieval context, and LLM-suppor
       "Ranked diagnostic causes with confidence and confirmatory test recommendations",
       "FastAPI API surface with typed request/response schemas",
       "Operational endpoints for uptime (`/health`) and metrics (`/metrics`)",
-      "Azure-hosted deployment for recruiter/demo access",
+      "Azure App Service deployment (demo currently offline — screenshots and source on this page)",
     ],
     challenges: [
       "Balancing strict validation with flexible real-world technician input",
@@ -714,11 +745,102 @@ The platform combines VIN and OBD-code intake, retrieval context, and LLM-suppor
     audienceAndStakes:
       "Independent mechanics and small shops where each misdiagnosis increases labor cost, parts waste, and customer downtime.",
     approach:
-      "Built a FastAPI application with structured intake, ranking logic, and deployment-safe configuration. Added health and metrics endpoints for production monitoring and deployed on Azure.",
+      "Built a FastAPI application with structured intake, ranking logic, and deployment-safe configuration. Added health and metrics endpoints for production monitoring and deployed on Azure App Service (that demo is currently offline).",
     tradeoffs:
       "Prioritized reliability and clear response structure over a complex front-end experience to keep iteration speed high and output quality measurable.",
     impact:
       "Delivers a production-ready diagnostic workflow demo that turns free-text issues into ranked, testable repair guidance with operational monitoring built in.",
+  },
+  {
+    slug: "actuarial-loss-simulator",
+    resultsSummary:
+      "Default scenario (Poisson \u03bb=3 \u00d7 Lognormal \u03bc=8, \u03c3=1.2; seed 42, 100,000 simulations): simulated pure premium $18,406 against the analytic $18,373 (+0.18% simulation error), while the median year is $12,205 \u2014 the mean is not the typical year. VaR 99% is $100,085 (5.4\u00d7 the mean) and TVaR 99% is $143,212. Pricing-principle choice dominates: a 25% standard-deviation load gives $23,891, the 90th-percentile principle $41,322 \u2014 73% higher for the same distribution. A $1,000 deductible cuts the pure premium 15% but VaR 95% only 8%: deductibles remove small claims, large claims drive the tail. I'm studying for SOA Exam P and have not passed any actuarial exams; this is an educational model with illustrative parameters, not actuarial advice.",
+    challengesSummary:
+      "The challenge was keeping the model honest where the math breaks: heavy tails with infinite moments, analytic formulas that stop being exact once deductibles and limits apply, and Monte Carlo tests that must be deterministic rather than flaky.",
+    title: "Actuarial Loss Simulator",
+    tagline:
+      "Frequency\u2013severity Monte Carlo model of aggregate insurance loss \u2014 pure premium, risk loads, and tail risk, with the analytic check printed on every run.",
+    description: `A zero-dependency Python simulator of aggregate loss S = X\u2081 + \u2026 + X_N. Claim frequency is Poisson or Negative Binomial (clustered counts); claim severity is Lognormal, Pareto (heavy tail), or Gamma. It applies per-claim deductibles and limits, then reports the pure premium, percentiles, VaR/TVaR at 95%/99%, and premiums under standard-deviation and percentile pricing principles.
+
+Every run is seeded for exact reproducibility, and ground-up runs print the analytic compound-distribution moments next to the simulated ones so simulation error is never hidden. I built it to apply Exam P probability (compound distributions, moments, percentiles) to a real pricing question: how much does the tail, not the average, drive the premium? I'm studying for SOA Exam P and have not passed any actuarial exams.
+
+Educational model with illustrative parameters \u2014 not actuarial advice. There is no live web demo: a browser port would duplicate the model in JavaScript, so the CLI, the committed chart, and the reproducible numbers are the demo.`,
+    tech: ["Python 3 (standard library only)", "unittest", "matplotlib", "GitHub"],
+    links: {
+      source: "https://github.com/fuaadabdullah/actuarial-loss-simulator",
+    },
+    results: [
+      {
+        label: "pure premium vs analytic (seed 42, 100k sims)",
+        value: "$18,406 vs $18,373",
+        sourceLabel: "+0.18% simulation error · reproducible in repo",
+      },
+      {
+        label: "VaR 99% · TVaR 99%",
+        value: "$100,085 · $143,212",
+        sourceLabel: "5.4\u00d7 the mean · default scenario",
+      },
+      {
+        label: "unit tests passing",
+        value: "21/21",
+        sourceLabel: "moments, seed reproducibility, deductible/limit math",
+      },
+    ],
+    proofMedia: [
+      {
+        type: "image",
+        src: "/projects/actuarial-loss-simulator-chart.png",
+        width: 1760,
+        height: 672,
+        alt: "Two-panel chart from the simulator: left, aggregate loss distribution for Poisson(3) frequency and Lognormal(8, 1.2) severity over 100,000 simulations (seed 42), with mean $18,406, VaR 95% $56,373, and VaR 99% $100,085 marked; right, pure premium falling from $18,406 at no deductible to $9,340 at a $5,000 per-claim deductible",
+        status: "ready",
+      },
+    ],
+    image: {
+      src: "/projects/actuarial-loss-simulator-chart.png",
+      width: 1760,
+      height: 672,
+      alt: "Actuarial Loss Simulator chart: aggregate loss distribution with mean and VaR markers, and pure premium versus per-claim deductible",
+    },
+    gallery: [
+      {
+        src: "/projects/actuarial-loss-simulator-chart.png",
+        width: 1760,
+        height: 672,
+        alt: "Aggregate loss distribution (Poisson(3) \u00d7 Lognormal(8, 1.2), 100k sims, seed 42) and pure premium versus deductible, generated by the simulator",
+      },
+    ],
+    role: "Solo Developer",
+    features: [
+      "Poisson or Negative Binomial claim frequency; Lognormal, Pareto, or Gamma severity",
+      "Per-claim deductibles and limits applied before aggregation",
+      "Pure premium, percentiles, and VaR/TVaR at 95% and 99%",
+      "Premiums under standard-deviation and percentile pricing principles",
+      "Seeded runs for exact reproducibility; analytic moments printed beside simulated ones on ground-up runs",
+      "Zero dependencies \u2014 Python 3 standard library only (matplotlib only for the example chart)",
+    ],
+    challenges: [
+      "Pareto \u03b1 \u2264 1 (infinite mean) is rejected, and 1 < \u03b1 \u2264 2 reports infinite variance instead of a fake finite standard deviation",
+      "Analytic moments are only claimed where they are exact \u2014 no deductible or limit \u2014 so the printed check never overstates itself",
+      "Test tolerances are set from Monte Carlo standard error with fixed seeds, so the 21 tests are deterministic, not flaky",
+      "No live web demo: a browser port would duplicate the model in JavaScript; the CLI, committed chart, and reproducible numbers are the demo",
+    ],
+    learnings: [
+      "The tail, not the average, drives the premium: the median year ($12,205) sits far below the mean ($18,406)",
+      "Pricing-principle choice can move the premium more than the underlying distribution does",
+      "Deductibles cut expected loss much faster than they cut tail risk",
+      "Printing the analytic answer next to the simulated one turns simulation error into a visible, checkable quantity",
+    ],
+    problem:
+      "Exam P probability \u2014 compound distributions, moments, percentiles \u2014 stays abstract until it prices something. The question: for a frequency\u2013severity aggregate loss model, how much does the tail, rather than the average year, drive the premium?",
+    audienceAndStakes:
+      "Actuarial students and quantitatively curious readers who want to see pure premium, risk loads, and VaR/TVaR computed transparently \u2014 with the analytic check visible \u2014 instead of trusting a black-box number. Illustrative parameters only; not actuarial advice.",
+    approach:
+      "Built a zero-dependency Python Monte Carlo simulator: Poisson/Negative Binomial frequency, Lognormal/Pareto/Gamma severity, per-claim deductibles and limits, seeded reproducibility, and analytic compound-distribution moments printed beside simulated results on ground-up runs. 21 unit tests cover simulated-vs-analytic moments, seed reproducibility, and deductible/limit math.",
+    tradeoffs:
+      "Standard library only, no web demo: a browser port would duplicate the model in JavaScript and create a second implementation to keep honest. The CLI, the committed chart, and seeded, reproducible numbers are the demo. Analytic moments are deliberately not claimed once deductibles or limits make them inexact.",
+    impact:
+      "A reproducible, inspectable pricing model: pure premium within 0.18% of the analytic value on the default scenario, tail measures (VaR/TVaR) quantified against the mean, and the deductible effect separated into expected-loss vs tail-risk terms. Built while studying for SOA Exam P \u2014 no actuarial exams passed yet. Educational model with illustrative parameters, not actuarial advice.",
   },
   {
     slug: "personal-portfolio-site",

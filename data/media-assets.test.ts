@@ -34,6 +34,11 @@ describe("public media assets", () => {
       for (const shot of project.observability?.shots ?? []) {
         expectPublicAsset(shot.src);
       }
+
+      if (project.demoVideo !== undefined) {
+        expectPublicAsset(project.demoVideo.src);
+        expectPublicAsset(project.demoVideo.poster);
+      }
     }
   });
 

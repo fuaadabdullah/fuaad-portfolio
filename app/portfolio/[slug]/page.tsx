@@ -12,6 +12,7 @@ import ProductionObservability from "@/components/case-study/ProductionObservabi
 import AtScalePlan from "@/components/case-study/AtScalePlan";
 import GoblinCaseStudy from "@/components/case-study/GoblinCaseStudy";
 import ResultsAndChallenges from "@/components/case-study/ResultsAndChallenges";
+import DemoVideo from "@/components/DemoVideo";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -136,6 +137,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               Live Demo
             </a>
           )}
+          {project.demoOfflineNote !== undefined && (
+            <a
+              href={project.demoVideo !== undefined ? "#demo-video" : "#demo-walkthrough"}
+              className="button button-secondary"
+              aria-label={`${project.demoOfflineNote} — ${project.title}`}
+            >
+              {project.demoOfflineNote}
+            </a>
+          )}
           {project.links?.source && (
             <a
               href={project.links.source}
@@ -232,8 +242,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <ResultsAndChallenges project={project} />
 
-      <section className="mb-12">
+      <section className="mb-12" id="demo-walkthrough">
         <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Demo walkthrough</h2>
+        {project.demoVideo !== undefined && <DemoVideo demoVideo={project.demoVideo} />}
         <ProjectProofMedia media={project.proofMedia} mode="detail" />
       </section>
 

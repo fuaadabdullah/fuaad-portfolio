@@ -177,7 +177,6 @@ export const resumeData = {
           "Built for real-money trading workflows I use myself, which made the UX and risk model grounded in actual trading pressure.",
         ],
         links: {
-          live: "https://rizzk-calculator-demo-eus2-f1.azurewebsites.net",
           source: "https://github.com/fuaadabdullah/rr-calculator",
         },
       },
@@ -187,7 +186,7 @@ export const resumeData = {
         tech: ["Python", "Gradio", "Hugging Face", "pytest"],
         metrics: [
           { value: "60-70%", label: "routine grading time reduced · teacher feedback, informal" },
-          { value: "285+", label: "tests in suite" },
+          { value: "13", label: "test files · parsing/grading flows" },
           { value: "4", label: "document formats supported" },
         ],
         bullets: [

@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
 import type { ReactNode } from "react";
 import ProjectPage from "./page";
+
+expect.extend(toHaveNoViolations);
 
 vi.mock("next/link", () => ({
   default: ({
@@ -132,4 +135,88 @@ describe("Project detail route", () => {
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId("goblin-architecture-diagram")).not.toBeInTheDocument();
   });
+
+  it("embeds the RIZZK demo video and labels the live demo offline instead of linking to Azure", async () => {
+    const page = await ProjectPage({
+      params: Promise.resolve({ slug: "rizzk-calculator" }),
+    });
+    const { container } = render(page);
+
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video).toHaveAttribute("poster", "/videos/rizzk-calculator-poster.jpg");
+    expect(video).not.toHaveAttribute("autoplay");
+    expect(video?.getAttribute("aria-label")).toMatch(/RIZZK Calculator/i);
+    expect(
+      container.querySelector('source[src="/videos/rizzk-calculator-demo.mp4"]')
+    ).not.toBeNull();
+    expect(screen.getByText(/Recorded walkthrough \(1:18\)/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Live demo offline — watch the video walkthrough/i })
+    ).toHaveAttribute("href", "#demo-video");
+    expect(container.innerHTML).not.toContain("azurewebsites.net");
+  });
+
+  it("embeds the Ayah Assistant demo video with poster and caption", async () => {
+    const page = await ProjectPage({
+      params: Promise.resolve({ slug: "ayah-assistant" }),
+    });
+    const { container } = render(page);
+
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video).toHaveAttribute("poster", "/videos/ayah-assistant-poster.jpg");
+    expect(video).not.toHaveAttribute("autoplay");
+    expect(
+      container.querySelector('source[src="/videos/ayah-assistant-demo.mp4"]')
+    ).not.toBeNull();
+    expect(screen.getByText(/Recorded walkthrough \(1:26\)/i)).toBeInTheDocument();
+  });
+
+  it("renders the Actuarial Loss Simulator case study with honest exam framing", async () => {
+    const page = await ProjectPage({
+      params: Promise.resolve({ slug: "actuarial-loss-simulator" }),
+    });
+    const { container } = render(page);
+
+    expect(
+      screen.getByRole("heading", { name: /Actuarial Loss Simulator/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/studying for SOA Exam P/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/not passed any actuarial exams/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/not actuarial advice/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/\$18,406/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByAltText(/aggregate loss distribution for Poisson\(3\)/i)
+    ).toBeInTheDocument();
+    expect(container.innerHTML).toContain(
+      "https://github.com/fuaadabdullah/actuarial-loss-simulator"
+    );
+  });
+
+  it("labels the ShopMindAI live demo offline with no dead link", async () => {
+    const page = await ProjectPage({
+      params: Promise.resolve({ slug: "shopmind-ai" }),
+    });
+    const { container } = render(page);
+
+    expect(
+      screen.getByRole("link", { name: /Live demo offline — see the screenshots/i })
+    ).toHaveAttribute("href", "#demo-walkthrough");
+    expect(container.innerHTML).not.toContain("azurewebsites.net");
+  });
+
+  it.each(["ayah-assistant", "rizzk-calculator", "actuarial-loss-simulator", "shopmind-ai"])(
+    "has no axe violations on the %s case study",
+    async (slug) => {
+      const page = await ProjectPage({ params: Promise.resolve({ slug }) });
+      const { container } = render(page);
+      const results = await axe(container);
+      expect(results).toHaveNoViolations();
+    }
+  );
 });
