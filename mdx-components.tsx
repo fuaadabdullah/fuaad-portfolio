@@ -86,9 +86,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       );
     },
     pre: ({ children }) => (
-      <pre className="bg-white/5 border border-white/10 rounded-lg p-4 overflow-x-auto mb-6 text-sm">
+      <pre tabIndex={0} className="bg-white/5 border border-white/10 rounded-lg p-4 overflow-x-auto mb-6 text-sm">
         {children}
       </pre>
+    ),
+    input: (props) => (
+      <input {...props} aria-label={props.type === "checkbox" ? "Task list item" : undefined} />
     ),
     img: ({ src, alt }) => (
       <span className="block my-6">

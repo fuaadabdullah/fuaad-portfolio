@@ -502,9 +502,9 @@ Delivered a complete multi-page site (About, Services, Gallery, Contact/booking,
   {
     slug: "gradem8",
     resultsSummary:
-      "Teachers who tried GradeM8 reported routine grading taking roughly 60\u201370% less time \u2014 that's informal teacher feedback, not a controlled study, and it's labeled that way below. The verifiable numbers are in the repo: 13 test files covering the document-parsing and grading flows, across four supported document formats.",
+      "Teachers who tried GradeM8 reported routine grading taking roughly 60\u201370% less time \u2014 that's informal teacher feedback, not a controlled study, and it's labeled that way below. The verifiable numbers are in the repo: 13 test files covering the document-parsing and grading flows, across three supported document formats (PDF, DOCX, TXT).",
     challengesSummary:
-      "Grading input is hostile: scanned PDFs, legacy .doc files, rubric text in any shape, and an LLM that doesn't always return clean JSON. Most of the engineering went into document extraction, OCR fallback, rate-limit handling, and fallback parsing so a bad input degrades gracefully instead of failing the batch.",
+      "Grading input is hostile: PDFs with no extractable text, rubric text in any shape, and an LLM that doesn't always return clean JSON. Most of the engineering went into text-only document extraction (no OCR), rate-limit handling, and fallback parsing so a bad input degrades gracefully instead of failing the batch.",
     featured: true,
     title: "GradeM8 — AI Grading Assistant",
     tagline: "Rubric-grounded essay-grading workspace for teacher review.",
@@ -535,8 +535,8 @@ Built with Next.js and TypeScript with a server-side grading route, optional Hug
         sourceLabel: "verifiable in linked repo",
       },
       {
-        label: "document formats supported",
-        value: "4",
+        label: "document formats supported (PDF/DOCX/TXT)",
+        value: "3",
         sourceLabel: "product scope",
       },
     ],
@@ -880,7 +880,7 @@ Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2
       "Responsive design with Tailwind CSS utility-first approach",
       "Accessibility-first implementation with ARIA labels and semantic HTML",
       "Custom OG images and metadata for social sharing",
-      "Contact form integration with Formspree",
+      "Contact form with validation, honeypot, and rate limiting",
       "Google Search Console verified with sitemap and robots.txt",
     ],
     challenges: [

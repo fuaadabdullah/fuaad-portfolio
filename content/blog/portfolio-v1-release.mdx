@@ -15,14 +15,14 @@ tags: ["portfolio", "nextjs", "accessibility", "performance"]
 - **Portfolio showcase** with RIZZK Calculator and future projects
 - **Resume page** with downloadable PDF
 - **Services page** with time-boxed consulting packages
-- **Contact form** powered by Formspree
+- **Contact form** (originally Formspree; since replaced with a first-party endpoint with validation, honeypot, and rate limiting)
 - **Blog** with MDX support for essays and release notes
 
 ### Performance & Accessibility
 
-- ✅ **Lighthouse 98/100** performance score
+- ✅ **Lighthouse audited** — launch-era numbers below are historical; latest dated audit: Dec 31, 2026 (see update note)
 - ✅ **Accessibility audited** (Dec 31, 2026: axe 0 violations, Lighthouse a11y 100/100)
-- ✅ **Core Web Vitals**: LCP 2.0s, CLS 0, TBT 120ms
+- ✅ **Core Web Vitals** (launch-era, historical): LCP 2.0s, CLS 0, TBT 120ms
 - ✅ **Mobile-first** responsive design
 
 ### SEO & Analytics
@@ -38,20 +38,13 @@ tags: ["portfolio", "nextjs", "accessibility", "performance"]
 - **Framework**: Next.js 16 (App Router)
 - **Styling**: Tailwind CSS
 - **Hosting**: Vercel
-- **Forms**: Formspree
+- **Forms**: first-party contact endpoint (Formspree at launch, since replaced)
 - **Analytics**: Vercel Web Analytics
 - **Blog**: MDX with syntax highlighting
 
 ## 📊 Performance Metrics
 
-| Metric | Score | Target |
-|--------|-------|--------|
-| Performance | 98/100 | ≥90 |
-| Accessibility | 100/100 | 100 |
-| Best Practices | 96/100 | ≥90 |
-| SEO | 91/100 | ≥90 |
-| LCP | 2.0s | ≤2.5s |
-| CLS | 0 | ≤0.1 |
+Launch-era scores are not republished here because the original audit artifact wasn't preserved. Dated, verifiable audits since then: Aug 25, 2026 live mobile audit — 89 performance / 95 accessibility / 100 best-practices / 100 SEO; Dec 31, 2026 local-build mobile audit — accessibility 100/100, LCP 1.0s, CLS 0, with audit JSON published in `/proofs/`.
 
 ## 🎯 What's Next
 

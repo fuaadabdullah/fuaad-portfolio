@@ -44,7 +44,7 @@ export const resumeData = {
   header: {
     name: "Fuaad Abdullah",
     tagline:
-      "Software engineer building trading tools, automation, and AI products I actually use.",
+      "Freelance developer building trading tools, automation, and AI products I actually use.",
     subline:
       "Georgia State University economics undergraduate · Freelance developer shipping fintech, automation, and AI products end to end.",
     availability: "Open to part-time tax/bookkeeping · fintech/AI internships · select contract work",
@@ -177,6 +177,7 @@ export const resumeData = {
           "Built for real-money trading workflows I use myself, which made the UX and risk model grounded in actual trading pressure.",
         ],
         links: {
+          live: "https://heyimfuaad.is-a.dev/tools/rizzk",
           source: "https://github.com/fuaadabdullah/rr-calculator",
         },
       },
@@ -187,7 +188,7 @@ export const resumeData = {
         metrics: [
           { value: "60-70%", label: "routine grading time reduced · teacher feedback, informal" },
           { value: "13", label: "test files · parsing/grading flows" },
-          { value: "4", label: "document formats supported" },
+          { value: "3", label: "document formats (PDF/DOCX/TXT)" },
         ],
         bullets: [
           "Combined document parsing, inference workflows, and test discipline into a tool teachers can actually evaluate for repeated use.",

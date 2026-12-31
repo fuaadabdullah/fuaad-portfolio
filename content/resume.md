@@ -95,7 +95,7 @@ AI grading assistant with rubric-based feedback and production-minded test cover
 
 *Next.js · TypeScript · Hugging Face · Vercel*
 
-- Reduced routine grading time by 60-70% (informal teacher feedback) while supporting 4 document formats.
+- Reduced routine grading time by 60-70% (informal teacher feedback) while supporting 3 document formats (PDF, DOCX, TXT).
 - Backed the app with 13 test files covering the document-parsing and grading flows.
 
 ### Portfolio
