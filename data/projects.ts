@@ -326,6 +326,7 @@ The interface pairs chat with system status panels so you can see provider healt
 The tool removes the manual calculation step from pre-trade sizing decisions. It features an intuitive interface with interactive charts powered by Plotly, making complex risk/reward scenarios easy to visualize and understand.`,
     tech: ["Python", "Streamlit", "Plotly", "Docker", "Azure"],
     links: {
+      live: "/tools/rizzk",
       source: "https://github.com/fuaadabdullah/rr-calculator",
     },
     demoVideo: {
@@ -336,7 +337,6 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
       caption:
         "Recorded walkthrough (1:18) of the running RIZZK Calculator: position type and risk-mode inputs, account size and entry price, then the calculated position size, dollar risk, and risk/reward results. No audio narration — on-screen UI only.",
     },
-    demoOfflineNote: "Live demo offline — watch the video walkthrough",
     results: [
       {
         label: "fewer position-size mistakes",
@@ -397,7 +397,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
       "Multi-scenario comparison with side-by-side charting",
       "Responsive design optimized for both desktop and mobile trading",
       "Dockerized deployment for consistent environments",
-      "Formerly hosted on Azure Web Apps — that demo is currently offline; the video walkthrough below shows the running app",
+      "Live demo runs natively on this site at /tools/rizzk — same math as the Python original, parity-tested",
     ],
     challenges: [
       "Optimizing Streamlit performance for real-time calculations without lag",
@@ -416,7 +416,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
     audienceAndStakes:
       "Active day traders and risk managers who make real-money decisions in fast-moving markets. A single calculation error can result in significant financial losses or missed opportunities, impacting both profitability and trading confidence.",
     approach:
-      "Built a responsive web application using Python and Streamlit for rapid development and deployment, with Plotly for interactive risk/reward visualization. Containerized with Docker for consistent environments and deployed on Azure Web Apps. That hosted demo is currently offline (verified Dec 31, 2026), so this page carries a recorded video walkthrough of the running app instead of a dead live link.",
+      "Built a responsive web application using Python and Streamlit for rapid development and deployment, with Plotly for interactive risk/reward visualization. Containerized with Docker for consistent environments and formerly deployed on Azure Web Apps. That hosted demo went offline, so on Dec 31, 2026 the calculator was rebuilt as a native page on this portfolio (/tools/rizzk) — TypeScript port of the same Python math, unit-tested against the original outputs — alongside the recorded video walkthrough below.",
     tradeoffs:
       "Prioritized ease of use and rapid iteration over raw performance - Streamlit's reactive model introduces some latency for complex calculations, but this was acceptable for a tool used for strategic planning rather than high-frequency trading.",
     impact:

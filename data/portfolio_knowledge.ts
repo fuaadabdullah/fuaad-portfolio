@@ -36,7 +36,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["rizzk", "rizzk calculator", "position sizing", "risk calculator", "trading", "streamlit"],
-    answer: "RIZZK Calculator is a production risk-management tool for day traders. It focuses on position sizing and risk/reward math, is built with Python, Streamlit, Plotly, Docker, and Azure, and was designed to reduce manual calculation mistakes under trading pressure."
+    answer: "RIZZK Calculator is a production risk-management tool for day traders. It focuses on position sizing and risk/reward math, was built with Python and Streamlit, and its live demo now runs natively on this portfolio at /tools/rizzk, and was designed to reduce manual calculation mistakes under trading pressure."
   },
   {
     trigger: ["ayah", "ayahos", "ayah assistant", "goblin", "goblinos", "goblin assistant"],
@@ -108,7 +108,7 @@ export const faq: FaqEntry[] = [
   {
     // TinyLlama invented "the site is not yet deployed" for these, so they get reviewed facts
     trigger: ["deploy", "hosted", "hosting", "where is it live", "cloud"],
-    answer: "This portfolio is live at heyimfuaad.is-a.dev on Vercel. Ayah Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator and ShopMindAI were deployed on Azure App Service — both demos are currently offline, so their case-study pages carry a video walkthrough (RIZZK) and screenshots/source (ShopMindAI) instead of live links. GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Links for each are on the [projects page](/portfolio)."
+    answer: "This portfolio is live at heyimfuaad.is-a.dev on Vercel. Ayah Assistant pairs a Vercel-hosted Next.js UI with a Dockerized FastAPI backend, RIZZK Calculator's live demo runs natively on this portfolio at /tools/rizzk (TypeScript port of the Python original); ShopMindAI's Azure demo is currently offline, so its case-study page carries screenshots/source instead of a live link. GradeM8 runs on Hugging Face Spaces, and Elbey Projects is deployed on Vercel. Links for each are on the [projects page](/portfolio)."
   },
   {
     trigger: ["tech stack", "built with", "tech", "programming language", "code in"],
