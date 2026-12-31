@@ -50,7 +50,7 @@ export default function LorePage() {
           {loreChapters.map((chapter) => (
             <li
               key={chapter.era}
-              className="rounded-lg border border-[var(--color-border)] bg-[color:var(--color-coal)] p-6"
+              className="rounded-2xl border border-[var(--color-border)] bg-[color:var(--color-coal)] p-6 shadow-[inset_0_1px_0_#ffffff0d,0_12px_32px_#00000026]"
             >
               <p className="eyebrow">{chapter.era}</p>
               <h3 className="mt-3 text-2xl font-semibold">{chapter.title}</h3>
@@ -84,7 +84,7 @@ export default function LorePage() {
           {loreQuotes.map((quote) => (
             <blockquote
               key={quote}
-              className="rounded-lg border border-[var(--color-border)] p-8 text-center"
+              className="rounded-2xl border border-[var(--color-border)] bg-[color:var(--color-coal)] p-8 text-center shadow-[inset_0_1px_0_#ffffff0d,0_12px_32px_#00000026]"
             >
               <p className="text-xl font-medium leading-snug">“{quote}”</p>
             </blockquote>
@@ -103,7 +103,7 @@ export default function LorePage() {
           {loreFolders.map((folder) => (
             <li
               key={folder.name}
-              className="rounded-lg border border-[var(--color-border)] bg-[color:var(--color-coal)] p-6"
+              className="rounded-2xl border border-[var(--color-border)] bg-[color:var(--color-coal)] p-6 shadow-[inset_0_1px_0_#ffffff0d,0_12px_32px_#00000026]"
             >
               <h3 className="text-lg font-semibold">{folder.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">

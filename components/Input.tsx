@@ -18,10 +18,10 @@ export function Input({ name, label, validation, ...rest }: InputProps) {
         id={name}
         {...register(name, validation)}
         {...rest}
-        className="w-full rounded border border-white/20 bg-transparent px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-accent"
+        className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-ink)] px-3.5 py-2.5 text-[var(--color-sand)] transition-shadow focus:border-[var(--color-accent)] focus:outline-none focus:ring-[3px] focus:ring-[#c5f58b2e]"
       />
       {errors[name] && (
-        <span className="text-red-500 text-xs mt-1 block">
+        <span className="text-red-400 text-xs mt-1 block">
           {errors[name]?.message as string}
         </span>
       )}

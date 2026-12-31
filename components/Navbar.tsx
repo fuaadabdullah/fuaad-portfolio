@@ -189,7 +189,7 @@ export default function Navbar() {
                 className={
                   link.href === "/contact"
                     ? "button button-primary !min-h-10 !px-4 !py-2"
-                    : `text-sm transition-colors hover:text-[var(--color-accent)] ${pathname.startsWith(link.href) ? "text-[var(--color-accent)]" : "text-[var(--color-muted)]"}`
+                    : `nav-link text-sm transition-colors hover:text-[var(--color-accent)] ${pathname.startsWith(link.href) ? "text-[var(--color-accent)]" : "text-[var(--color-muted)]"}`
                 }
               >
                 {link.label}

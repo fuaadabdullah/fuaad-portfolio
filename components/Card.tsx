@@ -20,7 +20,7 @@ export default function Card({
       className={clsx(
         "surface p-6 transition-shadow",
         variant === "compact" && "p-3 text-sm",
-        variant === "featured" && "shadow-2xl border-white/20 bg-white/5",
+        variant === "featured" && "border-[#6c815c] shadow-[0_20px_50px_#00000040]",
         className
       )}
     >
