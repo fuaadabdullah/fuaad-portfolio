@@ -44,7 +44,7 @@ I stripped it down to the core calculator and added a **one-click share** featur
 
 ### 2. Free ≠ Low Quality
 
-Charging $5/month would've made me $2,500/month (500 users). But it would've kept 90% of users away.
+Charging even $5/month would have kept most people away. I don't publish aggregate usage stats, so I won't put a user count on it — free was the point.
 
 Going free meant:
 - **More feedback** from real users
@@ -56,11 +56,11 @@ Going free meant:
 ### 3. Tech Stack Matters (For Learning)
 
 I built RIZZK with:
-- **Next.js** (React framework)
-- **FastAPI** (Python backend)
-- **Azure** (hosting and CI/CD)
+- **Python + Streamlit** (calculator UI)
+- **Plotly** (risk/reward charts)
+- **Docker** (packaging; previously hosted on Azure — that demo is currently offline, redeploy pending, see the [case study](/portfolio/rizzk-calculator) for the demo video)
 
-This forced me to learn full-stack development, DevOps, and cloud infrastructure—skills I use daily now.
+This forced me to learn deployment, input validation, and cloud infrastructure—skills I use daily now.
 
 **Lesson**: Side projects are the best classroom.
 
@@ -68,7 +68,7 @@ Want to learn how I scope and ship projects like this in 2 weeks? Read my [80/20
 
 ## What's Next
 
-RIZZK is stable and part of my daily pre-trade workflow. Here's what's coming:
+RIZZK is stable and built around the pre-trade sizing workflow I use myself. Here's what's coming:
 
 1. **Multi-asset support** (options, futures, crypto)
 2. **Trade journal integration** (track actual vs. planned risk)
