@@ -1,6 +1,7 @@
 // app/about/page.tsx
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import Link from "next/link";
 import { aboutPhotos } from "../../data/aboutPhotos";
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default function AboutPage() {
           label="The person behind the work"
           title="Economics student. Trader. Builder."
         >
-          <p>Saudi raised. Atlanta based. Curious about how things work.</p>
+          <p>Saudi raised. Atlanta based. Curious about how things work. For the full story in chapters, see <Link href="/lore" className="text-link">the lore</Link>.</p>
         </PageHeader>
         <div className="max-w-[65ch] space-y-5 text-[var(--color-muted)] text-lg leading-relaxed">
           <p>

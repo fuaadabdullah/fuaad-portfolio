@@ -125,7 +125,11 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["for fun", "hobbies", "hobby", "outside of work", "free time", "sports"],
-    answer: "Outside of work, Fuaad grew up playing soccer, recently got into tennis, and will happily watch basketball for hours. He also games and builds little ecosystems in tanks. More on the [about page](/about)."
+    answer: "Outside of work, Fuaad grew up playing soccer, recently got into tennis, and will happily watch basketball for hours. He also games and builds little ecosystems in tanks. More on the [about page](/about) and [the lore](/lore)."
+  },
+  {
+    trigger: ["lore", "background story", "jeddah", "where is he from", "where are you from"],
+    answer: "The short version: born and raised in Jeddah, now Atlanta-based; GSU economics toward actuarial science; trader turned builder (RIZZK, GradeM8, AyahOS); Intuit Tax and QuickBooks certified Nov 2026. Full chapters on [the lore page](/lore)."
   },
   {
     trigger: ["bookkeeping", "quickbooks", "cleanup", "catch-up", "monthly books"],
