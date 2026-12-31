@@ -30,6 +30,8 @@ export const actuarialStudy = {
   status: "Studying for SOA Exam P",
   detail:
     "Georgia State University BS in Economics in progress (60 of 120 credits, graduation target May 2028), working toward actuarial science. No actuarial exams passed yet.",
+  studyLogUrl: "https://github.com/fuaadabdullah/exam-p-study",
+  studyLogLabel: "Public Exam P study log & practice problems",
 };
 
 export interface AvailabilityLane {

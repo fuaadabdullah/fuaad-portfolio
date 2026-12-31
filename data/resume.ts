@@ -183,7 +183,7 @@ export const resumeData = {
       {
         title: "GradeM8",
         tagline: "AI grading assistant with rubric-based feedback and production-minded test coverage.",
-        tech: ["Python", "Gradio", "Hugging Face", "pytest"],
+        tech: ["Next.js", "TypeScript", "Hugging Face", "Vercel"],
         metrics: [
           { value: "60-70%", label: "routine grading time reduced · teacher feedback, informal" },
           { value: "13", label: "test files · parsing/grading flows" },
