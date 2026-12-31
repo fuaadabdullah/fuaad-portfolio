@@ -1,26 +1,39 @@
 # Fuaad Portfolio
 
-Production portfolio for Fuaad Abdullah, focused on employer-ready project presentation, case studies, and resume delivery.
-
-## What this project does
-
-- Presents selected engineering and fintech-adjacent projects with clear business and technical context.
-- Publishes a resume page and downloadable PDF for applications and recruiter outreach.
-- Includes a lightweight public portfolio assistant plus authenticated admin API docs.
-
-## Screenshots
+Production portfolio for Fuaad Abdullah — project case studies with verified numbers, résumé delivery, and one profile page routed for customers, employers, and schools.
 
 ![Portfolio homepage hero](docs/images/hero.webp)
+
+**Live:** https://heyimfuaad.is-a.dev
+**Case study:** https://heyimfuaad.is-a.dev/portfolio/personal-portfolio-site
+
+## Problem
+
+A résumé alone can't show how projects were built or what they actually achieved, and different audiences (customers, employers, schools) need different proof. The site had to present engineering and fintech work with honest, checkable numbers — self-reported figures labeled, never inflated.
+
+## What I built
+
+- Next.js App Router site with project case studies (`data/projects.ts` as the single content source), services, blog (MDX), and résumé page with downloadable PDF
+- Audience routing: one `/profile` page with customers / employers / schools sections
+- Lightweight public portfolio assistant (`/api/mock-ai`) plus authenticated admin API (`/api/ai`) with published OpenAPI docs
+- Contact endpoint with security tests; Playwright E2E route smoke checks
+- Deployed on Vercel at heyimfuaad.is-a.dev
+
+Stack: Next.js, React, TypeScript, Tailwind CSS, MDX, Prisma, Vercel.
+
 ![Project index and case-study cards](docs/images/feature-01.webp)
 ![Resume page with downloadable PDF flow](docs/images/feature-02.webp)
 
-## Stack
+## What I measured
 
-- Next.js (App Router)
-- React + TypeScript
-- Tailwind CSS
-- MDX content pipeline
-- Vercel deployment
+- Lighthouse (homepage, mobile, local production build, Dec 31, 2026): accessibility 100/100, LCP 1.0s, CLS 0, TBT 300ms. The dated audit JSON is published with the project results on the live site.
+- E2E scope: route smoke checks for `/`, `/portfolio`, `/resume`, `/contact`, `/cv`; contact happy-path with mocked `/api/contact`; résumé/CV PDF link and response validation.
+
+## Limits
+
+- Lighthouse figures are lab audits of a local production build, not field data from real visitors.
+- Case-study metrics are only as strong as their labels: delivery-scope counts, self-reported estimates, and audit results are marked as such on each page.
+- Solo-maintained; content updates ship with the code, so the site can lag behind the work it describes.
 
 ## Quickstart
 
@@ -51,12 +64,6 @@ corepack pnpm e2e:headed
 corepack pnpm e2e:ui
 corepack pnpm e2e:report
 ```
-
-Current E2E scope (MVP):
-
-- Route smoke checks for `/`, `/portfolio`, `/resume`, `/contact`, `/cv`
-- Contact form happy-path submission (mocked `/api/contact` for deterministic UI validation)
-- Resume and CV PDF link and response validation
 
 ## Key routes
 
