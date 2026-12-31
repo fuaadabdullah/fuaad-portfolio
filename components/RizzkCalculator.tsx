@@ -29,7 +29,7 @@ const money = (value: number): string =>
   });
 
 const inputClass =
-  "w-full rounded border border-white/20 bg-transparent px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]";
+  "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-ink)] px-3.5 py-2.5 text-[var(--color-sand)] transition-shadow focus:border-[var(--color-accent)] focus:outline-none focus:ring-[3px] focus:ring-[#c5f58b2e]";
 const labelClass = "block font-medium mb-1";
 
 function Metric({
@@ -43,7 +43,7 @@ function Metric({
 }): JSX.Element {
   return (
     <div className="surface p-4">
-      <p className="text-xs uppercase tracking-[0.15em] text-white/55">{label}</p>
+      <p className="text-xs uppercase tracking-[0.15em] text-[var(--color-muted)]">{label}</p>
       <p className="mt-1 text-xl font-semibold">{value}</p>
       {caption !== undefined && (
         <p className="mt-1 text-sm text-[var(--color-muted)]">{caption}</p>
