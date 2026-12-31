@@ -47,7 +47,7 @@ export const resumeData = {
       "Software engineer building trading tools, automation, and AI products I actually use.",
     subline:
       "Georgia State University economics undergraduate · Freelance developer shipping fintech, automation, and AI products end to end.",
-    availability: "Open to fintech engineering roles · select contract work",
+    availability: "Open to part-time tax/bookkeeping · fintech/AI internships · select contract work",
     signals: [
       { label: "Primary stack", value: "Python · TypeScript · Next.js · FastAPI · PostgreSQL" },
       { label: "Flagship proof", value: "Trading tools, AI workflows, and client sites shipped to production" },

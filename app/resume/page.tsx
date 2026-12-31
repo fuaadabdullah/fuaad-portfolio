@@ -16,7 +16,7 @@ export const metadata = {
   alternates: { canonical: "/resume" },
   title: "Resume – Fuaad Abdullah",
   description:
-    "Recruiter-ready web resume for Fuaad Abdullah, a finance student and full-stack developer building trading, automation, and AI tools.",
+    "Recruiter-ready web resume for Fuaad Abdullah, an economics student working toward actuarial science and a full-stack developer building trading, automation, and AI tools.",
   openGraph: {
     title: "Resume – Fuaad Abdullah",
     description:

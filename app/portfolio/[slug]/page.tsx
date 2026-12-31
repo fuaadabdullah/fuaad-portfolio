@@ -6,12 +6,12 @@ import Image from "next/image";
 import projects from "@/data/projects";
 import Badge from "@/components/Badge";
 import ProjectProofMedia from "@/components/ProjectProofMedia";
-import ProjectResultChips from "@/components/ProjectResultChips";
 import GoblinArchitectureDiagram from "@/components/case-study/GoblinArchitectureDiagram";
 import GoblinRoutingSequence from "@/components/case-study/GoblinRoutingSequence";
 import ProductionObservability from "@/components/case-study/ProductionObservability";
 import AtScalePlan from "@/components/case-study/AtScalePlan";
 import GoblinCaseStudy from "@/components/case-study/GoblinCaseStudy";
+import ResultsAndChallenges from "@/components/case-study/ResultsAndChallenges";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -215,12 +215,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </ul>
               </div>
             )}
-            {project.impact && (
-              <div>
-                <h3 className="text-lg font-medium mb-2 text-white">Outcome</h3>
-                <p className="text-white/80 leading-relaxed">{project.impact}</p>
-              </div>
-            )}
           </div>
         </section>
       )}
@@ -236,10 +230,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Results at a glance</h2>
-        <ProjectResultChips results={project.results} />
-      </section>
+      <ResultsAndChallenges project={project} />
 
       <section className="mb-12">
         <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Demo walkthrough</h2>
@@ -353,35 +344,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               />
             </div>
           </div>
-        </section>
-      )}
-
-      {/* Challenges */}
-      {project.challenges && project.challenges.length > 0 && (
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Technical Challenges</h2>
-          <ul className="space-y-3">
-            {project.challenges.map((challenge, idx) => (
-              <li key={idx} className="flex items-start gap-3">
-                <svg
-                  className="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-                <span className="text-white/80">{challenge}</span>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 

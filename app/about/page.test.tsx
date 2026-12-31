@@ -23,8 +23,15 @@ describe("AboutPage", () => {
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { level: 1, name: /Finance student\. Trader\. Builder\./i })
+      screen.getByRole("heading", { level: 1, name: /Economics student\. Trader\. Builder\./i })
     ).toBeInTheDocument();
+  });
+
+  it("states the economics/actuarial path instead of the stale finance label", () => {
+    render(<AboutPage />);
+    expect(screen.getByText(/GSU economics \(60 of 120 credits/)).toBeInTheDocument();
+    expect(screen.getByText(/studying for SOA Exam P/)).toBeInTheDocument();
+    expect(screen.queryByText(/GSU Finance/)).not.toBeInTheDocument();
   });
 
   it("has no accessibility violations", async () => {

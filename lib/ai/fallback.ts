@@ -3,7 +3,7 @@
 export const MOCK_RESPONSES = {
   "rizzk": "RIZZK Calculator provides risk management tools for traders. Built with Python and Streamlit for position sizing and analysis. See the [RIZZK case study](/portfolio/rizzk-calculator) or [more projects](/portfolio).",
   "80/20": "Fuaad applies the 80/20 principle to development: focus on core features that deliver maximum value, shipping MVPs in weeks. Read his [blog post about this approach](/blog/80-20-rule-student-projects) or [view his services](/services).",
-  "services": "Fuaad builds web applications, MVPs, custom dashboards, and developer utilities. Focus on practical solutions. See his [service offerings](/services) or [get in touch to discuss your project](/contact).",
+  "services": "Fuaad offers three scoped packages: a small-business website (from $750), an automation or dashboard build (from $500), and QuickBooks setup or cleanup (from $300), each starting with a free consultation. See his [service offerings](/services) or [get in touch to discuss your project](/contact).",
   "tech": "This site runs on Next.js 16 with TypeScript, Tailwind CSS, and MDX. Clean architecture with custom AI integration. Explore the [technical details](/about) or see the [live projects](/portfolio).",
   "portfolio": "This portfolio showcases Fuaad's projects including trading tools, web applications, and development frameworks. Browse the [full portfolio](/portfolio) or [download his resume](/resume).",
   "fuaad": "Fuaad combines finance expertise with full-stack development, focusing on practical web applications and developer tools. View his [professional background](/about) or [contact him directly](/contact).",

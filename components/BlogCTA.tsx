@@ -9,7 +9,7 @@ export function BlogCTA({ variant = "services" }: BlogCTAProps) {
   const configs = {
     services: {
       title: "Want help building tools like this?",
-      description: "I help founders and teams ship focused MVPs in 2 weeks. From idea to production.",
+      description: "Scoped packages for small businesses: websites from $750, automation builds from $500, QuickBooks setup/cleanup from $300. Free consultation first.",
       primaryText: "View Services",
       primaryHref: "/services",
       secondaryText: "See Portfolio",

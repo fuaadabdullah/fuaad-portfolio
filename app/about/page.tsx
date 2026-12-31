@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: "/about" },
   title: "About - Fuaad Abdullah",
   description:
-    "Finance student, trader, and builder connecting disciplined decision-making with real-world software systems and problem-solving.",
+    "Economics student working toward actuarial science, trader, and builder connecting disciplined decision-making with real-world software systems and problem-solving.",
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
       <section className="space-y-4">
         <PageHeader
           label="The person behind the work"
-          title="Finance student. Trader. Builder."
+          title="Economics student. Trader. Builder."
         >
           <p>Saudi raised. Atlanta based. Curious about how things work.</p>
         </PageHeader>
@@ -44,7 +44,7 @@ export default function AboutPage() {
           </p>
           <p>
             The reason I keep building is that software gives me a way to turn
-            abstract finance ideas into something testable. Studying finance
+            abstract economics ideas into something testable. Studying economics
             taught me to think about incentives, uncertainty, and downside.
             Trading made those ideas immediate. Building tools is how I close
             the gap between theory and behavior, whether that means making risk
@@ -76,7 +76,7 @@ export default function AboutPage() {
         <div>
           <p className="font-semibold text-white">Now</p>
           <p>
-            GSU Finance · building risk tools, AyahOS, and client projects.
+            GSU economics (60 of 120 credits, target May 2028), working toward actuarial science and studying for SOA Exam P · building risk tools, AyahOS, and client projects.
           </p>
         </div>
         <div>

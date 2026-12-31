@@ -56,6 +56,18 @@ describe("HomePage", () => {
     expect(screen.getByText(/Featured build/i)).toBeInTheDocument();
   });
 
+  it("shows both availability lanes and the certifications block", async () => {
+    render(await HomePage());
+
+    expect(screen.getByRole("heading", { name: /currently available/i })).toBeInTheDocument();
+    expect(screen.getByText(/part-time tax & bookkeeping/i)).toBeInTheDocument();
+    expect(screen.getByText(/fintech\/ai internships & select contract work/i)).toBeInTheDocument();
+    expect(screen.getByText(/20–30 hrs\/week · remote or atlanta-hybrid/i)).toBeInTheDocument();
+    expect(screen.getByText(/quickbooks certification level 1/i)).toBeInTheDocument();
+    expect(screen.getByText(/studying for soa exam p/i)).toBeInTheDocument();
+    expect(screen.getByText(/no actuarial exams passed yet/i)).toBeInTheDocument();
+  });
+
   it("renders exactly one h1", async () => {
     render(await HomePage());
 

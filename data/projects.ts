@@ -36,6 +36,10 @@ export interface Project {
   approach?: string;
   tradeoffs?: string;
   impact?: string;
+  /** Results narrative. Qualitative unless a sourced metric backs a number. */
+  resultsSummary?: string;
+  /** Challenges narrative introducing the `challenges` list. */
+  challengesSummary?: string;
   // Flagship case study extensions (currently Ayah Assistant)
   architectureDiagram?: string;
   routingSequence?: string;
@@ -82,6 +86,10 @@ export interface AtScaleSection {
 const projects: Project[] = [
   {
     slug: "ayah-assistant",
+    resultsSummary:
+      "Ayah Assistant is live in beta as the public face of AyahOS: chat paired with status panels that expose provider health, latency, and routing decisions instead of hiding them. I don't publish user counts for it, so the honest result is qualitative \u2014 a provider-agnostic assistant I operate in production, where routing behavior is inspectable rather than a black box.",
+    challengesSummary:
+      "The hard part was never calling a model API; it was keeping multi-provider routing explainable. Every added provider multiplies the ways a request can fail or surprise you, so the work went into visibility \u2014 health scoring, status panels, and cost telemetry \u2014 as much as into the routing itself.",
     featured: true,
     title: "Ayah Assistant",
     tagline:
@@ -284,6 +292,10 @@ The interface pairs chat with system status panels so you can see provider healt
   },
   {
     slug: "rizzk-calculator",
+    resultsSummary:
+      "RIZZK removed the manual arithmetic step from my pre-trade sizing and became a default step before entering orders, for me and for the early traders I shared it with. The ~90% fewer mistakes and ~50% faster decisions figures below are self-reported estimates from those sessions, not a controlled measurement, and I don't publish aggregate usage stats \u2014 treat them as directional.",
+    challengesSummary:
+      "A sizing tool is only useful if it's faster than the mental math it replaces, under time pressure, on a phone. That meant fighting Streamlit's reactive model for real-time calculation without lag, and validating inputs hard enough that a typo can't produce a confident, wrong position size.",
     featured: true,
     title: "(⌐■_■) RIZZK Calculator 🚀",
     tagline: "Position sizing and risk/reward math with a responsive UI.",
@@ -382,6 +394,10 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
   },
   {
     slug: "elbey-projects",
+    resultsSummary:
+      "The site shipped in one week: seven customer-facing pages with three core booking paths, structured for mobile customers and search. The client's verdict was \"Fuaad built our site in a week, clean and fast.\" I don't have verified traffic or lead numbers from the client, so none are claimed here \u2014 the result is the delivered site and that feedback.",
+    challengesSummary:
+      "A service business site lives or dies on a phone screen. The challenge was keeping services, gallery, FAQ, and booking scannable on mobile without cutting the detail that builds trust, while keeping load fast and pages structured for SEO.",
     featured: true,
     category: "customer",
     title: "Elbey Projects Website",
@@ -486,6 +502,10 @@ Delivered a complete multi-page site (About, Services, Gallery, Contact/booking,
   },
   {
     slug: "gradem8",
+    resultsSummary:
+      "Teachers who tried GradeM8 reported routine grading taking roughly 60\u201370% less time \u2014 that's informal teacher feedback, not a controlled study, and it's labeled that way below. The verifiable numbers are in the repo: 285+ unit tests across four supported document formats.",
+    challengesSummary:
+      "Grading input is hostile: scanned PDFs, legacy .doc files, rubric text in any shape, and an LLM that doesn't always return clean JSON. Most of the engineering went into document extraction, OCR fallback, rate-limit handling, and fallback parsing so a bad input degrades gracefully instead of failing the batch.",
     featured: true,
     title: "GradeM8 — AI Grading Assistant",
     tagline: "AI-powered document grading with rubric-based feedback using Llama 2.",
@@ -581,10 +601,14 @@ Built with Gradio for an intuitive web interface and deployed on HuggingFace Spa
     tradeoffs:
       "Chose HuggingFace Spaces over custom deployment for zero infrastructure management. Accepted API latency trade-off for simplified hosting and automatic scaling.",
     impact:
-      "Reduces grading time by 60-70% for routine assignments. Provides consistent, detailed feedback that teachers can review and customize. 285 unit tests ensure reliability across document types.",
+      "Teachers reported routine grading time down roughly 60–70% (informal feedback, not a controlled study). Provides consistent, detailed feedback that teachers can review and customize. 285 unit tests ensure reliability across document types.",
   },
   {
     slug: "shopmind-ai",
+    resultsSummary:
+      "ShopMindAI delivers a working diagnostic workflow: VIN, OBD code, and symptom intake in, ranked likely causes with confirmatory tests out, with production health and metrics endpoints running on Azure. It's a production-ready demo rather than a product with published users, so no usage or accuracy figures are claimed.",
+    challengesSummary:
+      "Technician input is messy and free-form, but diagnostic output has to be structured enough to act on. Balancing strict validation against real-world input, and merging retrieval context with model reasoning into ranked, testable causes, was the core tension.",
     title: "ShopMindAI",
     tagline:
       "Automotive diagnostic assistant with ranked repair guidance and observability.",
@@ -698,6 +722,10 @@ The platform combines VIN and OBD-code intake, retrieval context, and LLM-suppor
   },
   {
     slug: "personal-portfolio-site",
+    resultsSummary:
+      "This site is the result: a production portfolio with a dated, published Lighthouse audit \u2014 accessibility 100/100, LCP 1.0s, CLS 0 on the Dec 31, 2026 mobile audit, with the audit JSON linked below. I track inquiries through the contact form but can't cleanly attribute them to search visibility, so I don't claim the site \"generates\" opportunities.",
+    challengesSummary:
+      "The challenge was restraint: hitting accessibility, performance, and SEO standards in the Next.js App Router while keeping the design distinctive, and publishing proof (audit artifacts, sourced metrics) instead of adjectives.",
     title: "Personal Portfolio & Services Site",
     tagline:
       "Production-ready portfolio built with accessibility, performance, and SEO in mind.",
@@ -713,7 +741,7 @@ Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2
       {
         label: "Lighthouse accessibility · homepage, mobile",
         value: "100/100",
-        sourceLabel: "audit of Aug 25 2026",
+        sourceLabel: "Lighthouse audit, Dec 31 2026",
         proof: { href: "/proofs/lighthouse-home-mobile-2026-12-31.json", label: "audit JSON" },
       },
       {
