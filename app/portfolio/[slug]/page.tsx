@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="button button-primary"
-              aria-label={`${project.title} live demo (opens in a new tab)`}
+              aria-label={`Live Demo — ${project.title} (opens in a new tab)`}
             >
               <svg
                 className="w-4 h-4"
@@ -142,7 +142,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="button button-secondary"
-              aria-label={`${project.title} source code (opens in a new tab)`}
+              aria-label={`Source Code — ${project.title} (opens in a new tab)`}
             >
               <svg
                 className="w-4 h-4"

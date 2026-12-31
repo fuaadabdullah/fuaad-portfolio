@@ -70,7 +70,6 @@ export default function ProfilePage() {
           <a
             key={audience.id}
             href={`#${audience.id}`}
-            aria-label={`${audience.label}, go to section`}
             className="group surface flex items-start justify-between gap-4 p-5 transition-colors hover:border-[var(--color-accent)]"
           >
             <div className="space-y-2">
@@ -167,7 +166,7 @@ export default function ProfilePage() {
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           <Link href="/contact" className="button button-primary">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          <a href={professionalEmailHref} aria-label="Email AyahOS professional account" className="button button-secondary">{professionalEmail}</a>
+          <a href={professionalEmailHref} aria-label={`${professionalEmail} — email the AyahOS professional account`} className="button button-secondary">{professionalEmail}</a>
         </div>
       </section>
     </div>

@@ -36,6 +36,6 @@ describe("ResponsiveTopbar", () => {
 
   it("contains the main navigation link with Homepage label", () => {
     render(<ResponsiveTopbar />);
-    expect(screen.getByRole("link", { name: /fuaad abdullah - home/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /hey i'm fuaad — home/i })).toBeInTheDocument();
   });
 });

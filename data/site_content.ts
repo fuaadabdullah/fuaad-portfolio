@@ -15,9 +15,8 @@ export const blogContent: ContentEntry[] = [
   {
     slug: "portfolio-v1-release",
     title: "Portfolio v1.0 Release",
-    summary: "Launch of production-ready portfolio with Next.js 16, WCAG 2.2 AA accessibility, and Lighthouse 98/100 performance.",
+    summary: "Launch of production-ready portfolio with Next.js 16 and WCAG 2.2 AA accessibility.",
     keyPoints: [
-      "Lighthouse 98/100 performance score",
       "WCAG 2.2 AA accessibility compliant",
       "Next.js 16 with App Router",
       "Tailwind CSS styling",
@@ -98,7 +97,7 @@ export const projectContent: ContentEntry[] = [
     summary: "Modern portfolio website showcasing projects with publicly audited Lighthouse scores.",
     keyPoints: [
       "Next.js 16 with App Router",
-      "Lighthouse audit (Aug 2026): perf 89/100, a11y 95/100, SEO 100/100",
+      "Lighthouse audit (Dec 31, 2026, local build): a11y 100/100, LCP 1.0s, CLS 0",
       "MDX-powered blog system",
       "Tailwind CSS styling",
       "Vercel deployment",

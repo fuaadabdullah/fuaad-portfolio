@@ -31,8 +31,8 @@ async function testUnauthenticatedGet() {
   
   try {
     const response = await fetch(`${BASE_URL}/api/contact`);
-    const data = await response.json();
-    
+    await response.json();
+
     if (response.status === 401) {
       log('✓ PASS: Got 401 Unauthorized', 'green');
       log(`  Error: ${data.error}`, 'gray');
@@ -87,7 +87,7 @@ async function testInvalidToken() {
         'Authorization': 'Bearer invalid-token-xyz',
       },
     });
-    const data = await response.json();
+    await response.json();
     
     if (response.status === 401) {
       log('✓ PASS: Got 401 Unauthorized', 'green');

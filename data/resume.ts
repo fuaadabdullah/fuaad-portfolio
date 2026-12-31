@@ -203,7 +203,7 @@ export const resumeData = {
         tagline: "Recruiter-ready portfolio and case-study site built for performance, accessibility, and SEO.",
         tech: ["Next.js", "React", "TypeScript", "Tailwind", "MDX", "Vercel"],
         metrics: [
-          { value: "89/100", label: "Lighthouse perf · mobile audit Aug 2026" },
+          { value: "100/100", label: "Lighthouse a11y · mobile audit Dec 2026" },
           { value: "2.0s", label: "LCP homepage mobile · same audit" },
           { value: "2 weeks", label: "build + launch timeline" },
         ],

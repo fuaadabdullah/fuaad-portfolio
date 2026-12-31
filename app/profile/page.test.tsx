@@ -18,7 +18,7 @@ vi.mock("next/image", () => ({
 describe("ProfessionalProfile", () => {
   it("shows the professional identity and three intended audiences", () => {
     render(<ProfilePage />);
-    expect(screen.getByRole("link", { name: /email ayahos professional account/i })).toHaveAttribute("href", "mailto:ayahos.dev@gmail.com");
+    expect(screen.getByRole("link", { name: /ayahos\.dev@gmail\.com — email the ayahos professional account/i })).toHaveAttribute("href", "mailto:ayahos.dev@gmail.com");
     expect(screen.getByRole("heading", { level: 1, name: /Fuaad Abdullah/i })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Professional portrait of Fuaad Abdullah/i })).toHaveAttribute("src", "/fuaad-professional-portrait.jpg");
     expect(screen.getByRole("heading", { name: /For customers/i })).toBeInTheDocument();
@@ -31,9 +31,9 @@ describe("ProfessionalProfile", () => {
     expect(screen.getByRole("link", { name: /Read my résumé/i })).toHaveAttribute("href", "/resume");
     expect(screen.getByRole("link", { name: /Review academic profile/i })).toHaveAttribute("href", "/cv");
     expect(screen.getByRole("link", { name: /See client services/i })).toHaveAttribute("href", "/services");
-    expect(screen.getByRole("link", { name: /Customers, go to section/i })).toHaveAttribute("href", "#customers");
-    expect(screen.getByRole("link", { name: /Employers, go to section/i })).toHaveAttribute("href", "#employers");
-    expect(screen.getByRole("link", { name: /Schools, go to section/i })).toHaveAttribute("href", "#schools");
+    expect(screen.getByRole("link", { name: /Customers/i })).toHaveAttribute("href", "#customers");
+    expect(screen.getByRole("link", { name: /Employers/i })).toHaveAttribute("href", "#employers");
+    expect(screen.getByRole("link", { name: /Schools/i })).toHaveAttribute("href", "#schools");
   });
 
   it("describes enrollment as current rather than a finished degree", () => {

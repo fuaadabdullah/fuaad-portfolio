@@ -53,7 +53,7 @@ export default function ProjectCard({
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} live demo (opens in a new tab)`}
+                aria-label={`Live demo — ${project.title} (opens in a new tab)`}
               >
                 Live demo
               </a>
@@ -64,7 +64,7 @@ export default function ProjectCard({
                 href={project.links.source}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} source code (opens in a new tab)`}
+                aria-label={`Source code — ${project.title} (opens in a new tab)`}
               >
                 Source code
               </a>
