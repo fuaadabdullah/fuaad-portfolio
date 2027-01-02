@@ -107,11 +107,11 @@
 
 ### Task 7: Chrome and a11y
 
-- [ ] Chat dialog sets `inert` on background, matching Navbar
-- [ ] Contact uses PageHeader
-- [ ] Resume/CV keep document layout but use token colors where cheap
-- [ ] Deduplicate the worst `.surface` / `.contact-panel` repeats if safe
-- [ ] Browser-check chat on mobile home
+- [x] Chat dialog sets `inert` on background, matching Navbar
+- [x] Contact uses PageHeader
+- [x] Resume/CV keep document layout but use token colors where cheap
+- [x] Deduplicate the worst `.surface` / `.contact-panel` repeats if safe
+- [x] Browser-check chat on mobile home
 - [ ] Commit and merge
 
 ### Task 8: Ops and leftovers

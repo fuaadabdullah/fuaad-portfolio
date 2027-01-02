@@ -231,4 +231,20 @@ describe('ChatBox Component', () => {
     expect(screen.getByRole('button', { name: 'Close chat' })).toHaveFocus();
   });
 
+  it('sets the page background inert while the dialog is open', () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    render(
+      <>
+        <main id="main-content">Behind the chat</main>
+        <ChatBox />
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /open chat/i }));
+    expect(document.getElementById('main-content')).toHaveProperty('inert', true);
+
+    fireEvent.click(screen.getByRole('button', { name: /close chat/i }));
+    expect(document.getElementById('main-content')).toHaveProperty('inert', false);
+  });
+
 });

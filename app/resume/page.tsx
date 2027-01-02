@@ -54,11 +54,11 @@ function MultilineText({ text }: { text: string }): React.JSX.Element {
 function MiniCard({ card }: { card: ResumeCard }): React.JSX.Element {
   return (
     <CardShell className="space-y-1">
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400">
+      <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-muted)]">
         {card.eyebrow}
       </p>
-      {present(card.title) ? <p className="text-zinc-100">{card.title}</p> : null}
-      <p className="text-zinc-300">
+      {present(card.title) ? <p className="text-[var(--color-sand)]">{card.title}</p> : null}
+      <p className="text-[var(--color-muted)]">
         <MultilineText text={card.body} />
       </p>
     </CardShell>
@@ -73,30 +73,30 @@ function AcademicDetails({ details }: { details?: AcademicDetail }): React.JSX.E
   return (
     <div className="space-y-3 document-row">
       <div>
-        <h3 className="text-base font-semibold text-zinc-100">
+        <h3 className="text-base font-semibold text-[var(--color-sand)]">
           {details.institution} · {details.degree}
         </h3>
-        <p className="text-sm text-zinc-300">{details.years}</p>
+        <p className="text-sm text-[var(--color-muted)]">{details.years}</p>
       </div>
       {present(details.gpa) ? (
-        <p className="text-sm text-zinc-300">
-          <span className="text-zinc-100">GPA:</span> {details.gpa}
+        <p className="text-sm text-[var(--color-muted)]">
+          <span className="text-[var(--color-sand)]">GPA:</span> {details.gpa}
         </p>
       ) : null}
       {presentList(details.coursework) ? (
-        <p className="text-sm text-zinc-300">
-          <span className="text-zinc-100">Coursework:</span>{" "}
+        <p className="text-sm text-[var(--color-muted)]">
+          <span className="text-[var(--color-sand)]">Coursework:</span>{" "}
           {details.coursework.join(" · ")}
         </p>
       ) : null}
       {presentList(details.honors) ? (
-        <p className="text-sm text-zinc-300">
-          <span className="text-zinc-100">Honors:</span>{" "}
+        <p className="text-sm text-[var(--color-muted)]">
+          <span className="text-[var(--color-sand)]">Honors:</span>{" "}
           {details.honors.join(" · ")}
         </p>
       ) : null}
       {present(details.notes) ? (
-        <p className="text-sm text-zinc-400">{details.notes}</p>
+        <p className="text-sm text-[var(--color-muted)]">{details.notes}</p>
       ) : null}
     </div>
   );
@@ -108,7 +108,7 @@ function RecruiterSignal({ label, value }: { label: string; value: string }): Re
       <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
         {label}
       </p>
-      <p className="mt-2 text-sm text-zinc-200">{value}</p>
+      <p className="mt-2 text-sm text-[var(--color-sand)]">{value}</p>
     </div>
   );
 }
@@ -118,14 +118,14 @@ function ExperienceCard({ exp }: { exp: ResumeExperience }): React.JSX.Element {
     <div className="space-y-3 document-row">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-zinc-100">{exp.title}</h3>
-          <p className="text-sm text-zinc-300">{exp.subtitle}</p>
+          <h3 className="text-base font-semibold text-[var(--color-sand)]">{exp.title}</h3>
+          <p className="text-sm text-[var(--color-muted)]">{exp.subtitle}</p>
         </div>
       </div>
 
-      <p className="text-sm text-zinc-300">{exp.description}</p>
+      <p className="text-sm text-[var(--color-muted)]">{exp.description}</p>
 
-      <ul className="list-disc space-y-1.5 pl-5 text-sm text-zinc-300">
+      <ul className="list-disc space-y-1.5 pl-5 text-sm text-[var(--color-muted)]">
         {exp.bullets.map((bullet) => (
           <li key={bullet}>{bullet}</li>
         ))}
@@ -140,10 +140,10 @@ function ProjectCard({ project }: { project: ResumeProject }): React.JSX.Element
       <div className="space-y-2">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-zinc-100">
+            <h3 className="text-base font-semibold text-[var(--color-sand)]">
               {project.title}
             </h3>
-            <p className="text-sm text-zinc-300">{project.tagline}</p>
+            <p className="text-sm text-[var(--color-muted)]">{project.tagline}</p>
           </div>
           {present(project.links?.live) ? (
             isInternalHref(project.links.live) ? (
@@ -171,7 +171,7 @@ function ProjectCard({ project }: { project: ResumeProject }): React.JSX.Element
           {project.tech.map((tech) => (
             <span
               key={tech}
-              className="rounded bg-white/10 px-2 py-1 text-xs text-zinc-300"
+              className="rounded bg-white/10 px-2 py-1 text-xs text-[var(--color-muted)]"
             >
               {tech}
             </span>
@@ -186,17 +186,17 @@ function ProjectCard({ project }: { project: ResumeProject }): React.JSX.Element
               key={`${project.title}-${metric.label}`}
               className="border-l border-[var(--color-border)] py-2 pl-3"
             >
-              <p className="text-base font-semibold text-zinc-100">
+              <p className="text-base font-semibold text-[var(--color-sand)]">
                 {metric.value}
               </p>
-              <p className="text-xs text-zinc-400">{metric.label}</p>
+              <p className="text-xs text-[var(--color-muted)]">{metric.label}</p>
             </div>
           ))}
         </div>
       ) : null}
 
       {presentList(project.bullets) ? (
-        <ul className="list-disc space-y-1.5 pl-5 text-sm text-zinc-300">
+        <ul className="list-disc space-y-1.5 pl-5 text-sm text-[var(--color-muted)]">
           {project.bullets.map((bullet) => (
             <li key={bullet}>{bullet}</li>
           ))}
@@ -234,10 +234,10 @@ function ResumeHero({
           Resume & Profile
         </p>
         <div className="flex flex-wrap gap-3 text-sm">
-          <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-accent-soft)] px-3 py-1.5 text-zinc-100">
+          <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-accent-soft)] px-3 py-1.5 text-[var(--color-sand)]">
             {header.availability}
           </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-zinc-100">
+          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[var(--color-sand)]">
             Economics × software
           </span>
         </div>
@@ -245,8 +245,8 @@ function ResumeHero({
           <h1 id="resume-heading" className="page-heading">
             {header.name}
           </h1>
-          <p className="text-lg text-zinc-100">{header.tagline}</p>
-          <p className="max-w-3xl text-sm leading-relaxed text-zinc-300">
+          <p className="text-lg text-[var(--color-sand)]">{header.tagline}</p>
+          <p className="max-w-3xl text-sm leading-relaxed text-[var(--color-muted)]">
             {header.subline}
           </p>
         </div>
@@ -334,12 +334,12 @@ function ResumeSummary({
           <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
             {summary.eyebrow}
           </p>
-          <p className="mt-2 text-lg font-medium text-zinc-100">
+          <p className="mt-2 text-lg font-medium text-[var(--color-sand)]">
             {summary.title}
           </p>
         </div>
         {summary.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-sm leading-relaxed text-zinc-300">
+          <p key={paragraph} className="text-sm leading-relaxed text-[var(--color-muted)]">
             {paragraph}
           </p>
         ))}
@@ -360,7 +360,7 @@ function ResumeSummary({
             <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
               {card.eyebrow}
             </p>
-            <p className="mt-2 text-zinc-300">
+            <p className="mt-2 text-[var(--color-muted)]">
               <MultilineText text={card.body} />
             </p>
           </CardShell>
@@ -379,7 +379,7 @@ function ResumeCardGrid({
 }): React.JSX.Element {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+      <h2 className="text-lg font-semibold text-[var(--color-sand)]">{title}</h2>
       <div className="grid gap-4 text-sm md:grid-cols-2">
         {cards.map((card) => (
           <MiniCard key={card.eyebrow} card={card} />
@@ -400,7 +400,7 @@ function EducationSection({
 }): React.JSX.Element {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+      <h2 className="text-lg font-semibold text-[var(--color-sand)]">{title}</h2>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <AcademicDetails details={details} />
         <div className="grid gap-4 text-sm">
@@ -422,7 +422,7 @@ function ResumeExperienceSection({
 }): React.JSX.Element {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+      <h2 className="text-lg font-semibold text-[var(--color-sand)]">{title}</h2>
       <div className="space-y-4">
         {entries.map((entry) => (
           <ExperienceCard key={entry.title} exp={entry} />
@@ -441,7 +441,7 @@ function ProjectsSection({
 }): React.JSX.Element {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+      <h2 className="text-lg font-semibold text-[var(--color-sand)]">{title}</h2>
       <div className="grid gap-4">
         {items.map((project) => (
           <ProjectCard key={project.title} project={project} />
@@ -459,14 +459,14 @@ function ResumeContact({
   return (
     <section className="grid items-start gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="space-y-3">
-        <h2 className="text-lg font-semibold text-zinc-100">{contact.title}</h2>
+        <h2 className="text-lg font-semibold text-[var(--color-sand)]">{contact.title}</h2>
         {contact.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-sm text-zinc-300">
+          <p key={paragraph} className="text-sm text-[var(--color-muted)]">
             {paragraph}
           </p>
         ))}
-        <p className="text-sm text-zinc-300">
-          <span className="text-zinc-100">Contact:</span>{" "}
+        <p className="text-sm text-[var(--color-muted)]">
+          <span className="text-[var(--color-sand)]">Contact:</span>{" "}
           <a href={contact.emailHref} className="underline underline-offset-2">
             {contact.emailLabel}
           </a>

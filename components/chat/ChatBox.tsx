@@ -38,6 +38,7 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps): React.JSX.Elemen
   const [open, setOpen] = useState(initialOpen);
   const { messages, input, setInput, sendMessage, status, clearMessages, stopMessage, retryMessage } = useChat();
   const dialogRef = useRef<HTMLElement>(null);
+  const chatRootRef = useRef<HTMLDivElement>(null);
   const dialogId = useId();
   const titleId = useId();
   const descriptionId = useId();
@@ -91,6 +92,44 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps): React.JSX.Elemen
     };
   }, [open]);
 
+  // Match the mobile nav: while the dialog is open, the rest of the page
+  // cannot be clicked or reached with assistive tech.
+  useEffect(() => {
+    if (!open) return;
+
+    const chatRoot = chatRootRef.current;
+    const background = new Set<HTMLElement>();
+
+    for (const node of Array.from(document.body.children)) {
+      if (
+        node instanceof HTMLElement &&
+        node.tagName !== "SCRIPT" &&
+        (chatRoot === null || !node.contains(chatRoot))
+      ) {
+        background.add(node);
+      }
+    }
+
+    for (const node of document.querySelectorAll<HTMLElement>(
+      "#main-content, header.site-header, footer, a.skip-to-main",
+    )) {
+      if (chatRoot === null || !node.contains(chatRoot)) {
+        background.add(node);
+      }
+    }
+
+    const previousInert = [...background].map((node) => node.inert);
+    background.forEach((node) => {
+      node.inert = true;
+    });
+
+    return () => {
+      [...background].forEach((node, index) => {
+        node.inert = previousInert[index] ?? false;
+      });
+    };
+  }, [open]);
+
   const suggestions = [
     "View projects",
     "Understand tech stack",
@@ -121,7 +160,7 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps): React.JSX.Elemen
   const awaitingFirstToken = status === "loading" && !lastMessage?.text;
 
   return (
-    <>
+    <div ref={chatRootRef} data-chat-root="">
       {/* Toggle Button */}
       <button
         ref={toggleButtonRef}
@@ -290,6 +329,6 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps): React.JSX.Elemen
           </section>
         </>
       )}
-    </>
+    </div>
   );
 }

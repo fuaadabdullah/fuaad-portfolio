@@ -20,6 +20,7 @@ describe("ContactPage", () => {
 
     expect(screen.getByRole("link", { name: /ayahos\.dev@gmail\.com — email the ayahos professional account/i })).toHaveAttribute("href", "mailto:ayahos.dev@gmail.com");
     expect(screen.getByRole("heading", { name: /good work starts with a conversation/i })).toBeInTheDocument();
+    expect(screen.getByText("Contact")).toHaveClass("eyebrow");
     expect(screen.getByRole("link", { name: /book a call/i })).toHaveAttribute(
       "href",
       "https://calendly.com/fuaadabdullah/30min"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import PageHeader from "@/components/PageHeader";
 import {
   bookingCta,
   bookingLink,
@@ -29,18 +30,15 @@ export default function ContactPage(): React.JSX.Element {
     <section className="page-shell">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-6">
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.2em] text-white/50">
-              Contact
-            </p>
-            <h1 className="page-heading">
-              Good work starts with a conversation.
-            </h1>
-            <p className="max-w-2xl text-white/80">
+          <PageHeader
+            label="Contact"
+            title="Good work starts with a conversation."
+          >
+            <p>
               Whether you are a customer, employer, or school, please share
               the project, role, or academic opportunity you have in mind.
             </p>
-          </div>
+          </PageHeader>
 
           <div className="flex flex-wrap gap-3">
             <a href={professionalEmailHref} className="button button-secondary" aria-label={`${professionalEmail} — email the AyahOS professional account`}>{professionalEmail}</a>

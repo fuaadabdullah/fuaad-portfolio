@@ -28,7 +28,7 @@ function SectionCard({
 }): React.JSX.Element {
   return (
     <section className="space-y-4 document-row">
-      <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+      <h2 className="text-lg font-semibold text-[var(--color-sand)]">{title}</h2>
       {children}
     </section>
   );
@@ -40,7 +40,7 @@ function KeyValue({ label, value }: { label: string; value: string }): React.JSX
       <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
         {label}
       </p>
-      <p className="mt-2 text-sm text-zinc-200">{value}</p>
+      <p className="mt-2 text-sm text-[var(--color-sand)]">{value}</p>
     </div>
   );
 }
@@ -58,7 +58,7 @@ export default function CvPage(): React.JSX.Element {
               <h1 id="cv-heading" className="page-heading">
                 {cvData.header.name}
               </h1>
-              <p className="text-lg text-zinc-100">{cvData.header.tagline}</p>
+              <p className="text-lg text-[var(--color-sand)]">{cvData.header.tagline}</p>
             </div>
           </div>
 
@@ -131,7 +131,7 @@ export default function CvPage(): React.JSX.Element {
             {cvData.summary.paragraphs.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-sm leading-relaxed text-zinc-300"
+                className="text-sm leading-relaxed text-[var(--color-muted)]"
               >
                 {paragraph}
               </p>
@@ -142,31 +142,31 @@ export default function CvPage(): React.JSX.Element {
         <SectionCard title="Education">
           <div className="space-y-4">
             <div>
-              <h3 className="text-base font-semibold text-zinc-100">
+              <h3 className="text-base font-semibold text-[var(--color-sand)]">
                 {cvData.education.institution} · {cvData.education.degree}
               </h3>
-              <p className="text-sm text-zinc-300">{cvData.education.years}</p>
+              <p className="text-sm text-[var(--color-muted)]">{cvData.education.years}</p>
             </div>
             {present(cvData.education.gpa) ? (
-              <p className="text-sm text-zinc-300">
-                <span className="text-zinc-100">GPA:</span>{" "}
+              <p className="text-sm text-[var(--color-muted)]">
+                <span className="text-[var(--color-sand)]">GPA:</span>{" "}
                 {cvData.education.gpa}
               </p>
             ) : null}
             {cvData.education.coursework.length > 0 ? (
-              <p className="text-sm text-zinc-300">
-                <span className="text-zinc-100">Selected coursework:</span>{" "}
+              <p className="text-sm text-[var(--color-muted)]">
+                <span className="text-[var(--color-sand)]">Selected coursework:</span>{" "}
                 {cvData.education.coursework.join(" · ")}
               </p>
             ) : null}
             {cvData.education.honors.length > 0 ? (
-              <p className="text-sm text-zinc-300">
-                <span className="text-zinc-100">Honors:</span>{" "}
+              <p className="text-sm text-[var(--color-muted)]">
+                <span className="text-[var(--color-sand)]">Honors:</span>{" "}
                 {cvData.education.honors.join(" · ")}
               </p>
             ) : null}
             {cvData.education.notes.map((note) => (
-              <p key={note} className="text-sm text-zinc-400">
+              <p key={note} className="text-sm text-[var(--color-muted)]">
                 {note}
               </p>
             ))}
@@ -180,7 +180,7 @@ export default function CvPage(): React.JSX.Element {
                 {section.body.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="text-sm leading-relaxed text-zinc-300"
+                    className="text-sm leading-relaxed text-[var(--color-muted)]"
                   >
                     {paragraph}
                   </p>
@@ -191,7 +191,7 @@ export default function CvPage(): React.JSX.Element {
         </div>
 
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-zinc-100">
+          <h2 className="text-lg font-semibold text-[var(--color-sand)]">
             Projects & problem-solving
           </h2>
           <div className="space-y-5">
@@ -200,10 +200,10 @@ export default function CvPage(): React.JSX.Element {
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-base font-semibold text-zinc-100">
+                      <h3 className="text-base font-semibold text-[var(--color-sand)]">
                         {project.title}
                       </h3>
-                      <p className="text-sm text-zinc-300">
+                      <p className="text-sm text-[var(--color-muted)]">
                         {project.subtitle}
                       </p>
                     </div>
@@ -215,7 +215,7 @@ export default function CvPage(): React.JSX.Element {
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded bg-white/10 px-2 py-1 text-xs text-zinc-300"
+                        className="rounded bg-white/10 px-2 py-1 text-xs text-[var(--color-muted)]"
                       >
                         {tech}
                       </span>
@@ -255,10 +255,10 @@ export default function CvPage(): React.JSX.Element {
 
                 {presentList(project.learnings) ? (
                   <div>
-                    <h4 className="text-sm font-medium text-zinc-100">
+                    <h4 className="text-sm font-medium text-[var(--color-sand)]">
                       What changed my thinking
                     </h4>
-                    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">
+                    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[var(--color-muted)]">
                       {project.learnings.map((learning) => (
                         <li key={learning}>{learning}</li>
                       ))}
@@ -267,8 +267,8 @@ export default function CvPage(): React.JSX.Element {
                 ) : null}
 
                 {present(project.impact) ? (
-                  <p className="text-sm leading-relaxed text-zinc-300">
-                    <span className="text-zinc-100">Outcome:</span>{" "}
+                  <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                    <span className="text-[var(--color-sand)]">Outcome:</span>{" "}
                     {project.impact}
                   </p>
                 ) : null}
@@ -312,7 +312,7 @@ export default function CvPage(): React.JSX.Element {
         </section>
 
         <SectionCard title="Certifications">
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-zinc-300">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-[var(--color-muted)]">
             {cvData.certifications.map((certification) => (
               <li key={certification}>{certification}</li>
             ))}
