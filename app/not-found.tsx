@@ -24,7 +24,7 @@ export default function NotFound(): React.JSX.Element {
         </Link>
         <Link
           href="/resume"
-          className="rounded-xl border border-white/15 px-5 py-2.5 text-sm font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white"
+          className="button button-secondary"
         >
           View resume
         </Link>

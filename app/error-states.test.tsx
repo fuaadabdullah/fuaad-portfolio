@@ -35,5 +35,6 @@ describe("app shell states", () => {
     expect(screen.getByRole("heading", { name: /page not found/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /view portfolio/i })).toHaveAttribute("href", "/portfolio");
     expect(screen.getByRole("link", { name: /view resume/i })).toHaveAttribute("href", "/resume");
+    expect(screen.getByRole("link", { name: /view resume/i }).className).toContain("button-secondary");
   });
 });

@@ -163,7 +163,7 @@ export default function ContactForm(): React.JSX.Element {
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="rounded-lg bg-[color:var(--color-accent)] px-6 py-3 font-medium text-black transition-colors hover:bg-[color:var(--color-accent)]/90 focus:outline-none focus:ring-2 focus:ring-[color:var(--color-accent)] focus:ring-offset-2 focus:ring-offset-[color:var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-70"
+        className="button button-primary disabled:cursor-not-allowed disabled:opacity-70"
       >
         {isSubmitting ? "Sending…" : "Send Message"}
       </button>
