@@ -7,7 +7,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { chromium } = require("/Users/fuaadabdullah/fuaad-portfolio/node_modules/.pnpm/playwright@1.60.0/node_modules/playwright");
+const { chromium } = require("playwright");
 
 const FRAMES_DIR = path.resolve(process.cwd(), "scripts/demo-frames");
 const W = 1280;
@@ -92,8 +92,8 @@ async function captureRizzk(browser) {
 }
 
 // ─── AyahOS ─────────────────────────────────────────────────────────────────
-async function captureGoblin(browser) {
-  const dir = path.join(FRAMES_DIR, "goblin");
+async function captureAyah(browser) {
+  const dir = path.join(FRAMES_DIR, "ayah");
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   const page = await ctx.newPage();
@@ -211,7 +211,9 @@ async function main() {
 
   try {
     if (target === "all" || target === "rizzk") await captureRizzk(browser);
-    if (target === "all" || target === "goblin") await captureGoblin(browser);
+    if (target === "all" || target === "ayah" || target === "goblin") {
+      await captureAyah(browser);
+    }
     if (target === "all" || target === "gradem8") await captureGradem8(browser);
   } finally {
     await browser.close();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Stitches captured frame directories into animated GIFs using Pillow.
-Usage: python3 scripts/make-gifs.py [rizzk|goblin|gradem8|all]
+Usage: python3 scripts/make-gifs.py [rizzk|ayah|gradem8|all]
 """
 
 import sys
@@ -26,8 +26,8 @@ CONFIGS = {
         "last_ms": 2200,   # hold last frame longer
         "colors": 128,
     },
-    "goblin": {
-        "output": "goblin-assistant-demo.gif",
+    "ayah": {
+        "output": "ayah-assistant-demo.gif",
         "frame_ms": 1200,
         "first_ms": 2000,
         "last_ms": 2500,
@@ -95,6 +95,8 @@ def make_gif(slug: str, cfg: dict):
 
 def main():
     target = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if target == "goblin":
+        target = "ayah"
     print(f"Building GIFs (target={target})...\n")
     for slug, cfg in CONFIGS.items():
         if target == "all" or target == slug:

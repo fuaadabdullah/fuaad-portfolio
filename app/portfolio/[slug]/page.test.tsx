@@ -168,7 +168,24 @@ describe("Project detail route", () => {
     expect(
       container.querySelector('source[src="/videos/ayah-assistant-demo.mp4"]')
     ).not.toBeNull();
-    expect(screen.getByText(/Recorded walkthrough \(1:26\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Recorded walkthrough \(0:15\)/i)).toBeInTheDocument();
+  });
+
+  it("lets leftover odd proof tiles and a single observability shot use the full content width", async () => {
+    const page = await ProjectPage({
+      params: Promise.resolve({ slug: "ayah-assistant" }),
+    });
+    const { container } = render(page);
+
+    const tiles = container.querySelectorAll('[data-testid="project-proof-tile"]');
+    expect(tiles).toHaveLength(4);
+    expect(tiles[0]?.className).toMatch(/md:col-span-2/);
+    expect(tiles[1]?.className).not.toMatch(/md:col-span-2/);
+    expect(tiles[2]?.className).not.toMatch(/md:col-span-2/);
+    expect(tiles[3]?.className).toMatch(/md:col-span-2/);
+
+    const shot = container.querySelector('[data-testid="observability-shot"]');
+    expect(shot?.parentElement?.className).not.toMatch(/md:grid-cols-2/);
   });
 
   it("renders the Actuarial Loss Simulator case study with honest exam framing", async () => {

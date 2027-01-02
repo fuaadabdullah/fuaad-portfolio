@@ -9,10 +9,10 @@ const outputDir = path.resolve(process.cwd(), "public/projects/demos");
 const captureTargets = [
   {
     slug: "rizzk-calculator",
-    url: "https://rizzk-calculator-demo-eus2-f1.azurewebsites.net",
+    url: "https://heyimfuaad.is-a.dev/tools/rizzk",
   },
   {
-    slug: "goblin-assistant",
+    slug: "ayah-assistant",
     url: "https://ayah-assistant.vercel.app",
   },
   {

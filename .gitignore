@@ -73,6 +73,8 @@ Thumbs.db
 
 # GIF pipeline intermediates
 scripts/demo-frames/
+.tmp-ayah-video/
+.tmp-ayah-frames/
 
 # portfolio build artifacts
 portfolio/*.pdf

@@ -94,18 +94,22 @@ export default function ProjectProofMedia({
             ordered.length > 1 ? "md:grid-cols-2" : "",
           )}
         >
-          {ordered.map((item, index) =>
-            renderTile(
+          {ordered.map((item, index) => {
+            const remainingCount = ordered.length - 1;
+            const isHero = index === 0 && ordered.length > 1;
+            const isLeftoverOddTile =
+              remainingCount % 2 === 1 && index === ordered.length - 1 && index !== 0;
+            return renderTile(
               item,
               index,
-              clsx(index === 0 && ordered.length > 1 && "md:col-span-2"),
+              clsx((isHero || isLeftoverOddTile) && "md:col-span-2"),
               true,
-              index === 0
+              isHero || isLeftoverOddTile
                 ? "(min-width: 1152px) 1104px, calc(100vw - 3rem)"
                 : "(min-width: 1152px) 540px, (min-width: 768px) 50vw, calc(100vw - 3rem)",
               index === 0,
-            ),
-          )}
+            );
+          })}
         </div>
         {hasPending && (
           <p className="mt-3 text-xs text-amber-300/70">

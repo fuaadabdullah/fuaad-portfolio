@@ -9,7 +9,11 @@ export default function ProductionObservability({
   return (
     <div>
       <p className="mb-6 leading-relaxed text-white/80">{observability.intro}</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div
+        className={
+          observability.shots.length === 1 ? "grid gap-4" : "grid gap-4 md:grid-cols-2"
+        }
+      >
         {observability.shots.map((shot) => (
           <figure
             key={shot.src}
@@ -21,7 +25,11 @@ export default function ProductionObservability({
               alt={shot.alt}
               width={shot.width}
               height={shot.height}
-              sizes="(min-width: 768px) 27rem, calc(100vw - 3rem)"
+              sizes={
+                observability.shots.length === 1
+                  ? "(min-width: 1152px) 1104px, calc(100vw - 3rem)"
+                  : "(min-width: 768px) 27rem, calc(100vw - 3rem)"
+              }
               className="h-auto w-full"
             />
             <figcaption className="p-3 text-xs leading-relaxed text-white/70">
