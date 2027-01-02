@@ -1,4 +1,4 @@
-export default function GoblinArchitectureDiagram(): React.JSX.Element {
+export default function ArchitectureDiagram(): React.JSX.Element {
   const boxFill = "rgba(255,255,255,0.04)";
   const boxStroke = "rgba(255,255,255,0.16)";
   const chipFill = "rgba(52,211,153,0.08)";
@@ -9,18 +9,18 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
 
   return (
     <figure
-      data-testid="goblin-architecture-diagram"
+      data-testid="architecture-diagram"
       className="rounded-xl border border-white/10 bg-black/20 p-2 md:p-4"
     >
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="System architecture diagram">
       <svg
         viewBox="0 0 960 720"
         role="img"
-        aria-labelledby="goblin-arch-title goblin-arch-desc"
+        aria-labelledby="architecture-arch-title architecture-arch-desc"
         className="h-auto min-w-[700px] w-full"
       >
-        <title id="goblin-arch-title">Ayah Assistant deployment topology</title>
-        <desc id="goblin-arch-desc">
+        <title id="architecture-arch-title">Ayah Assistant deployment topology</title>
+        <desc id="architecture-arch-desc">
           Browser traffic enters the Next.js app on Vercel whose route-handler proxy forwards
           requests to a Dockerized FastAPI gateway. The gateway owns routing strategy and provider
           health scoring, persists durable records to PostgreSQL, and calls the LLM provider pool.
@@ -28,7 +28,7 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
         </desc>
         <defs>
           <marker
-            id="goblin-arch-arrow"
+            id="architecture-arch-arrow"
             viewBox="0 0 10 10"
             refX="9"
             refY="5"
@@ -39,7 +39,7 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
             <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,255,255,0.5)" />
           </marker>
           <marker
-            id="goblin-arch-arrow-teal"
+            id="architecture-arch-arrow-teal"
             viewBox="0 0 10 10"
             refX="9"
             refY="5"
@@ -60,7 +60,7 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
           chat session
         </text>
 
-        <line x1="480" y1="78" x2="480" y2="210" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
+        <line x1="480" y1="78" x2="480" y2="210" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
 
         {/* Vercel / Next.js */}
         <rect x="250" y="212" width="460" height="104" rx="12" fill={boxFill} stroke={boxStroke} />
@@ -82,7 +82,7 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
           typed contract
         </text>
 
-        <line x1="480" y1="316" x2="480" y2="370" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
+        <line x1="480" y1="316" x2="480" y2="370" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
 
         {/* FastAPI gateway */}
         <rect x="250" y="372" width="460" height="116" rx="12" fill={boxFill} stroke={boxStroke} />
@@ -119,16 +119,16 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
         <text x="121" y="490" textAnchor="middle" fontSize="10" fill={subFill}>
           cache · worker state
         </text>
-        <line x1="250" y1="412" x2="210" y2="412" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
-        <line x1="250" y1="478" x2="210" y2="478" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
+        <line x1="250" y1="412" x2="210" y2="412" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
+        <line x1="250" y1="478" x2="210" y2="478" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
 
         {/* Provider pool */}
         <text x="480" y="548" textAnchor="middle" fontSize="11" fill={subFill} letterSpacing="1.5">
           LLM PROVIDER POOL
         </text>
-        <line x1="380" y1="488" x2="182" y2="566" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
-        <line x1="480" y1="488" x2="480" y2="566" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
-        <line x1="580" y1="488" x2="778" y2="566" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#goblin-arch-arrow)" />
+        <line x1="380" y1="488" x2="182" y2="566" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
+        <line x1="480" y1="488" x2="480" y2="566" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
+        <line x1="580" y1="488" x2="778" y2="566" stroke={arrowStroke} strokeWidth="1.5" markerEnd="url(#architecture-arch-arrow)" />
 
         <rect x="70" y="568" width="220" height="64" rx="10" fill={boxFill} stroke={boxStroke} />
         <text x="180" y="594" textAnchor="middle" fontSize="13" fontWeight="600" fill={titleFill}>
@@ -159,7 +159,7 @@ export default function GoblinArchitectureDiagram(): React.JSX.Element {
           stroke="#34d399"
           strokeWidth="1.5"
           strokeDasharray="6 5"
-          markerEnd="url(#goblin-arch-arrow-teal)"
+          markerEnd="url(#architecture-arch-arrow-teal)"
         />
         <text
           x="924"

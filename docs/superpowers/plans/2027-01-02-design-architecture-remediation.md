@@ -91,10 +91,10 @@
 
 ### Task 5: Case studies
 
-- [ ] Rename Goblin components to CaseStudy / ArchitectureDiagram / RoutingSequence
-- [ ] Use the shared template for every project; Ayah-only blocks stay data-gated
-- [ ] Shared h1 scale, TOC order Overview → Demo → Problem → Tech stack
-- [ ] Unit test the slug page for a non-Ayah project and Ayah
+- [x] Rename Goblin components to CaseStudy / ArchitectureDiagram / RoutingSequence
+- [x] Use the shared template for every project; Ayah-only blocks stay data-gated
+- [x] Shared h1 scale, TOC order Overview → Demo → Problem → Tech stack
+- [x] Unit test the slug page for a non-Ayah project and Ayah
 - [ ] Commit and merge
 
 ### Task 6: Content source of truth

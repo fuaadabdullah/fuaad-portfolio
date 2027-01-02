@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { axe, toHaveNoViolations } from "jest-axe";
 import type { ReactNode } from "react";
 import ProjectPage, { generateMetadata } from "./page";
@@ -102,8 +102,8 @@ describe("Project detail route", () => {
     expect(screen.getByText(/don't publish user counts/i)).toBeInTheDocument();
 
     // Diagrams render with accessible names
-    expect(screen.getByTestId("goblin-architecture-diagram")).toBeInTheDocument();
-    expect(screen.getByTestId("goblin-routing-sequence")).toBeInTheDocument();
+    expect(screen.getByTestId("architecture-diagram")).toBeInTheDocument();
+    expect(screen.getByTestId("routing-sequence")).toBeInTheDocument();
 
     // 10x scale items render
     expect(screen.getAllByTestId("at-scale-item").length).toBe(6);
@@ -127,7 +127,7 @@ describe("Project detail route", () => {
     expect(
       screen.queryByRole("heading", { name: /Incident postmortem/i })
     ).not.toBeInTheDocument();
-    expect(screen.queryByTestId("goblin-architecture-diagram")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("architecture-diagram")).not.toBeInTheDocument();
   });
 
   it("embeds the RIZZK demo video and links the native live demo instead of Azure", async () => {
@@ -203,6 +203,45 @@ describe("Project detail route", () => {
     ).toHaveAttribute("href", "#demo-walkthrough");
     expect(container.innerHTML).not.toContain("azurewebsites.net");
   });
+
+  it.each(["ayah-assistant", "rizzk-calculator"])(
+    "uses one case-study chrome for %s",
+    async (slug) => {
+      const page = await ProjectPage({
+        params: Promise.resolve({ slug }),
+      });
+
+      render(page);
+
+      const toc = screen.getByRole("navigation", { name: /Case study sections/i });
+      expect(
+        within(toc)
+          .getAllByRole("link")
+          .map((link) => link.textContent),
+      ).toEqual(["Overview", "Demo", "Problem", "Tech stack"]);
+
+      const heading = screen.getByRole("heading", { level: 1 });
+      expect(heading.className).toContain("text-4xl");
+      expect(heading.className).toContain("md:text-5xl");
+
+      const overview = screen.getByRole("heading", { name: /^Overview$/i });
+      const demo = screen.getByRole("heading", { name: /Demo walkthrough/i });
+      const problem = screen.getByRole("heading", {
+        level: 2,
+        name: /Problem & approach/i,
+      });
+      const stack = screen.getByRole("heading", { level: 2, name: /^Tech stack$/i });
+      expect(
+        overview.compareDocumentPosition(demo) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        demo.compareDocumentPosition(problem) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        problem.compareDocumentPosition(stack) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    },
+  );
 
   it("points social previews at the generated project cards", async () => {
     const metadata = await generateMetadata({
