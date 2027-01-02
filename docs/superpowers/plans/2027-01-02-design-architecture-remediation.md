@@ -50,35 +50,35 @@
 
 **Files:** entire current dirty tree.
 
-- [ ] Create branch `fix/design-architecture-audit`
-- [ ] Commit current uncommitted lint/runtime fixes as the baseline
-- [ ] Merge checkpoint to local `main`
+- [x] Create branch `fix/design-architecture-audit`
+- [x] Commit current uncommitted lint/runtime fixes as the baseline
+- [x] Merge checkpoint to local `main`
 
 ### Task 1: Honest photos
 
 **Files:** listed above.
 
-- [ ] Failing tests: alts must not claim portraits of Fuaad for concert/cat photos; `lore-11.jpg` must not be referenced; about page must not say photos are deferred
-- [ ] Replace `aboutPhotos` with portrait + honest scene photos
-- [ ] Remove `public/lore-11.jpg` from the public folder
-- [ ] Lore gallery: only the first image is `priority`
-- [ ] `pnpm test data/media-assets.test.ts app/about/page.test.tsx app/lore/page.test.tsx`
-- [ ] Commit and merge
+- [x] Failing tests: alts must not claim portraits of Fuaad for concert/cat photos; `lore-11.jpg` must not be referenced; about page must not say photos are deferred
+- [x] Replace `aboutPhotos` with portrait + honest scene photos
+- [x] Remove `public/lore-11.jpg` from the public folder
+- [x] Lore gallery: only the first image is `priority`
+- [x] `pnpm test data/media-assets.test.ts app/about/page.test.tsx app/lore/page.test.tsx`
+- [x] Commit and merge
 
 ### Task 2: Identity IA
 
-- [ ] Failing tests: footer links Profile; home about link goes to `/about`; sitemap omits `/fuaad`; Next redirect `/fuaad` → `/profile`
-- [ ] Implement nav/footer/home/profile/about cross-links
-- [ ] Redirect `/fuaad`, keep `app/fuaad/page.tsx` unused or delete after redirect (prefer delete page after redirect so the island cannot render)
-- [ ] Point chat fallback “about” links at `/about` or `/profile` consistently (`/profile` for professional, `/about` for personal)
-- [ ] Commit and merge
+- [x] Failing tests: footer links Profile; home about link goes to `/about`; sitemap omits `/fuaad`; Next redirect `/fuaad` → `/profile`
+- [x] Implement nav/footer/home/profile/about cross-links
+- [x] Redirect `/fuaad`, keep `app/fuaad/page.tsx` unused or delete after redirect (prefer delete page after redirect so the island cannot render)
+- [x] Point chat fallback “about” links at `/about` or `/profile` consistently (`/profile` for professional, `/about` for personal)
+- [x] Commit and merge
 
 ### Task 3: Button unification
 
-- [ ] Make `Button` emit `.button` classes
-- [ ] ContactForm submit, BlogCTA, 404 secondary use `.button`
-- [ ] Browser-check contact, blog, 404
-- [ ] Commit and merge
+- [x] Make `Button` emit `.button` classes
+- [x] ContactForm submit, BlogCTA, 404 secondary use `.button`
+- [x] Browser-check contact, blog, 404
+- [x] Commit and merge
 
 ### Task 4: RIZZK honesty
 
@@ -87,7 +87,7 @@
 - [x] ProjectCard/CV/resume: internal live links stay in-app
 - [x] Home featured row includes GradeM8 (also Task 6 if not done here)
 - [x] Browser-check home card and RIZZK case study
-- [ ] Commit and merge
+- [x] Commit and merge
 
 ### Task 5: Case studies
 
@@ -127,6 +127,6 @@
 
 ## Verification
 
-- Unit/lint/typecheck after each module
-- Browser: home, about, lore, profile, portfolio, rizzk case study, tools/rizzk, contact, blog, 404, mobile menu, chat
-- Playwright smoke for redirects and core routes when the suite can run
+- [x] Unit/lint/typecheck after each module
+- [x] Browser: home, about, lore, profile, portfolio, rizzk case study, tools/rizzk, contact, blog, 404, mobile menu, chat
+- [x] Playwright smoke for redirects and core routes when the suite can run
