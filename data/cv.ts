@@ -35,7 +35,10 @@ const selectedProjects: CvProject[] = selectedProjectSlugs
     context: `${project.role ?? "Solo builder"} · ${project.timeline ?? "Independent project"}`,
     problem: project.problem,
     audienceAndStakes: project.audienceAndStakes,
-    approach: project.approach,
+    approach: project.approach?.replace(
+      /\s*[—-]\s*alongside the recorded video walkthrough below\.?/i,
+      ".",
+    ),
     tradeoffs: project.tradeoffs,
     learnings: project.learnings,
     impact: project.impact,

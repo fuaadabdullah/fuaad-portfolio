@@ -290,10 +290,10 @@ The interface pairs chat with system status panels so you can see provider healt
     featured: true,
     title: "RIZZK Calculator",
     tagline: "Position sizing and risk/reward math with a responsive UI.",
-    description: `RIZZK Calculator is a production-grade risk management tool designed for day traders who need to make quick, accurate position sizing decisions. Built with Python and Streamlit, it provides real-time calculations for stop-loss, take-profit, and position size based on account risk parameters.
+    description: `RIZZK Calculator is a production-grade risk management tool designed for day traders who need to make quick, accurate position sizing decisions. The live demo is a native TypeScript page on this site, ported from the original Python math and unit-tested against those outputs. It calculates stop-loss, take-profit, and position size from account risk parameters.
 
-The tool removes the manual calculation step from pre-trade sizing decisions. It features an intuitive interface with interactive charts powered by Plotly, making complex risk/reward scenarios easy to visualize and understand.`,
-    tech: ["Python", "Streamlit", "Plotly", "Docker", "Azure"],
+The tool removes the manual calculation step from pre-trade sizing decisions. The original Streamlit interface used Plotly charts; the current live demo focuses on the sizing math traders need under time pressure.`,
+    tech: ["TypeScript", "Next.js", "Python", "Vitest"],
     links: {
       live: "/tools/rizzk",
       source: "https://github.com/fuaadabdullah/rr-calculator",
@@ -302,9 +302,9 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
       src: "/videos/rizzk-calculator-demo.mp4",
       poster: "/videos/rizzk-calculator-poster.jpg",
       label:
-        "Video walkthrough of the RIZZK Calculator (1 minute 18 seconds): entering account size, entry and stop-loss prices, and reading the position-size and risk/reward results",
+        "Video walkthrough of the original Streamlit RIZZK Calculator (1 minute 18 seconds): entering account size, entry and stop-loss prices, and reading the position-size and risk/reward results",
       caption:
-        "Recorded walkthrough (1:18) of the running RIZZK Calculator: position type and risk-mode inputs, account size and entry price, then the calculated position size, dollar risk, and risk/reward results. No audio narration — on-screen UI only.",
+        "Recorded walkthrough (1:18) of the original Streamlit RIZZK Calculator: position type and risk-mode inputs, account size and entry price, then the calculated position size, dollar risk, and risk/reward results. The live demo is now the native page at /tools/rizzk. No audio narration — on-screen UI only.",
     },
     results: [
       {
@@ -331,7 +331,7 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
         src: "/projects/demos/rizzk-calculator-demo.webp",
         width: 1280,
         height: 800,
-        alt: "RIZZK Calculator — adjusting account size (25000→10000), entry and stop-loss prices, and risk mode, then viewing the calculated position risk of $100.00",
+        alt: "Original Streamlit RIZZK Calculator — adjusting account size (25000→10000), entry and stop-loss prices, and risk mode, then viewing the calculated position risk of $100.00",
         status: "ready",
       },
       {
@@ -355,17 +355,16 @@ The tool removes the manual calculation step from pre-trade sizing decisions. It
       src: "/rizzk-desktop-screenshot.png",
       width: 1920,
       height: 1080,
-      alt: "RIZZK Calculator desktop interface showing position sizing calculator with interactive charts",
+      alt: "RIZZK Calculator desktop interface showing position sizing inputs and results",
       priority: true,
     },
     timeline: "4 weeks",
     role: "Solo Developer",
     features: [
       "Real-time position sizing based on account balance and risk percentage",
-      "Interactive risk/reward ratio calculator with visual feedback",
-      "Multi-scenario comparison with side-by-side charting",
+      "1:1 and 2:1 risk/reward targets with visual scenario bars",
+      "Calculation history for comparing setups during a session",
       "Responsive design optimized for both desktop and mobile trading",
-      "Dockerized deployment for consistent environments",
       "Live demo runs natively on this site at /tools/rizzk — same math as the Python original, parity-tested",
     ],
     challenges: [

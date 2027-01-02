@@ -82,11 +82,11 @@
 
 ### Task 4: RIZZK honesty
 
-- [ ] Update description/tech/image alts/approach for native live demo; keep Streamlit as history
-- [ ] Point capture script at `http://localhost:3000/tools/rizzk` and recapture
-- [ ] ProjectCard/CV/resume: internal live links stay in-app
-- [ ] Home featured row includes GradeM8 (also Task 6 if not done here)
-- [ ] Browser-check home card and RIZZK case study
+- [x] Update description/tech/image alts/approach for native live demo; keep Streamlit as history
+- [x] Point capture script at `http://localhost:3000/tools/rizzk` and recapture
+- [x] ProjectCard/CV/resume: internal live links stay in-app
+- [x] Home featured row includes GradeM8 (also Task 6 if not done here)
+- [x] Browser-check home card and RIZZK case study
 - [ ] Commit and merge
 
 ### Task 5: Case studies

@@ -32,6 +32,11 @@ describe("CvPage", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
+  it("does not copy case-study video directions onto the CV", () => {
+    render(<CvPage />);
+    expect(screen.queryByText(/walkthrough below/i)).not.toBeInTheDocument();
+  });
+
   it("announces external links as opening in a new tab", () => {
     render(<CvPage />);
 

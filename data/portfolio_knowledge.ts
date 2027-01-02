@@ -37,7 +37,7 @@ export const faq: FaqEntry[] = [
   },
   {
     trigger: ["rizzk", "rizzk calculator", "position sizing", "risk calculator", "trading", "streamlit"],
-    answer: "RIZZK Calculator is a production risk-management tool for day traders. It focuses on position sizing and risk/reward math, was built with Python and Streamlit, and its live demo now runs natively on this portfolio at /tools/rizzk, and was designed to reduce manual calculation mistakes under trading pressure."
+    answer: "RIZZK Calculator is a production risk-management tool for day traders. It focuses on position sizing and risk/reward math. It started as a Python and Streamlit prototype; the live demo now runs natively on this portfolio at /tools/rizzk as a TypeScript port of the same math."
   },
   {
     trigger: ["ayah", "ayahos", "ayah assistant", "goblin", "goblinos", "goblin assistant"],

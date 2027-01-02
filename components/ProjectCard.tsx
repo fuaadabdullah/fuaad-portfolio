@@ -5,7 +5,7 @@ import Badge from "./Badge";
 import type { Project } from "@/data/projects";
 import ProjectPreview from "./ProjectPreview";
 import ProjectResultChips from "./ProjectResultChips";
-import { present } from "@/lib/present";
+import { isInternalHref, present, siteHref } from "@/lib/present";
 
 interface ProjectCardProps {
   project: Project;
@@ -49,15 +49,24 @@ export default function ProjectCard({
               View details <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
             {present(project.links?.live) && (
-              <a
-                className="text-link"
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Live demo — ${project.title} (opens in a new tab)`}
-              >
-                Live demo
-              </a>
+              isInternalHref(project.links.live) ? (
+                <Link
+                  className="text-link"
+                  href={siteHref(project.links.live)}
+                >
+                  Live demo
+                </Link>
+              ) : (
+                <a
+                  className="text-link"
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Live demo — ${project.title} (opens in a new tab)`}
+                >
+                  Live demo
+                </a>
+              )
             )}
             {project.demoOfflineNote !== undefined && (
               <Link

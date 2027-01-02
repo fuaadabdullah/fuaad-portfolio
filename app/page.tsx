@@ -25,8 +25,7 @@ export default function HomePage(): React.JSX.Element {
   const selected = projects
     .filter(
       (project) => project.featured === true && project.slug !== "ayah-assistant",
-    )
-    .slice(0, 2);
+    );
   const testimonial = testimonials[0];
   return (
     <div className="page-shell home-page">

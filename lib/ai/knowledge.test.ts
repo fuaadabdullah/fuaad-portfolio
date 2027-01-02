@@ -48,9 +48,9 @@ describe("getCuratedReply", () => {
   });
 
   it.each([
-    ["Which project uses Plotly?", "Plotly is part of the RIZZK Calculator stack"],
+    ["Which project uses Vitest?", "Vitest is part of the RIZZK Calculator stack"],
     ["Does he know TypeScript?", "TypeScript shows up in Ayah Assistant"],
-    ["What runs on Azure?", "Azure shows up in RIZZK Calculator and ShopMindAI"],
+    ["What runs on Azure?", "Azure App Service is part of the ShopMindAI stack"],
     ["Has he used FastAPI?", "FastAPI shows up in Ayah Assistant and ShopMindAI"],
     ["Is he good with React?", "React is part of the Personal Portfolio & Services Site stack"],
     ["Which project uses FAISS?", "FAISS is part of the ShopMindAI stack"],

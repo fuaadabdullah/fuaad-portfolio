@@ -167,7 +167,7 @@ export const resumeData = {
       {
         title: "RIZZK Calculator",
         tagline: "Production position-sizing and risk management tool for active day traders.",
-        tech: ["Python", "Streamlit", "Plotly", "Docker", "Azure"],
+        tech: ["TypeScript", "Next.js", "Python", "Vitest"],
         metrics: [
           { value: "~90%", label: "fewer position-size mistakes · self-reported" },
           { value: "~50%", label: "faster sizing decisions · self-reported" },

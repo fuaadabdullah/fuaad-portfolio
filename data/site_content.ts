@@ -72,7 +72,7 @@ export const projectContent: ContentEntry[] = [
       "Real-time position sizing calculations",
       "Risk/reward ratio analysis",
       "Mobile-first responsive design",
-      "Built with Python and Streamlit",
+      "Live demo is a native TypeScript page; originally prototyped in Python and Streamlit",
       "Live demo at heyimfuaad.is-a.dev/tools/rizzk (native TypeScript port, parity-tested vs the Python original)"
     ]
   },

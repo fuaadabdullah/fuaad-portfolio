@@ -116,6 +116,21 @@ describe("ProjectCard", () => {
     expect(screen.getByText(/Preview coming soon/i)).toBeInTheDocument();
   });
 
+  it("keeps same-site live demos in the current tab", () => {
+    render(
+      <ProjectCard
+        project={{
+          ...baseProject,
+          links: { live: "/tools/rizzk", source: "https://github.com/example/repo" },
+        }}
+      />,
+    );
+
+    const live = screen.getByRole("link", { name: /^Live demo$/i });
+    expect(live).toHaveAttribute("href", "/tools/rizzk");
+    expect(live).not.toHaveAttribute("target", "_blank");
+  });
+
   it("keeps tech row below outcomes in visual hierarchy", () => {
     render(<ProjectCard project={baseProject} />);
 

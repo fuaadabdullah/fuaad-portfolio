@@ -12,3 +12,19 @@ export function presentList<T>(value: T[] | null | undefined): value is T[] {
 export function presentEnv(value: string | undefined): value is string {
   return value !== undefined && value !== "";
 }
+
+const SITE_ORIGIN = "https://heyimfuaad.is-a.dev";
+
+/** True when a href stays on this portfolio, including the production origin. */
+export function isInternalHref(href: string): boolean {
+  return href.startsWith("/") || href.startsWith(SITE_ORIGIN);
+}
+
+/** Prefer a same-origin path so local and production visits stay on this site. */
+export function siteHref(href: string): string {
+  if (href.startsWith(SITE_ORIGIN)) {
+    const path = href.slice(SITE_ORIGIN.length);
+    return path === "" ? "/" : path;
+  }
+  return href;
+}

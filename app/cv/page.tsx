@@ -3,7 +3,7 @@ import CredlyBadge from "@/components/CredlyBadge";
 import Container from "@/components/layout/Container";
 import { cvData } from "@/data/cv";
 import { nowActivity } from "@/data/now";
-import { present, presentList } from "@/lib/present";
+import { isInternalHref, present, presentList, siteHref } from "@/lib/present";
 
 export const metadata = {
   alternates: { canonical: "/cv" },
@@ -275,15 +275,24 @@ export default function CvPage(): React.JSX.Element {
 
                 <div className="flex flex-wrap gap-3 text-xs">
                   {present(project.links?.live) ? (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--color-accent)] hover:underline"
-                      aria-label={`Live — ${project.title} (opens in a new tab)`}
-                    >
-                      Live
-                    </a>
+                    isInternalHref(project.links.live) ? (
+                      <Link
+                        href={siteHref(project.links.live)}
+                        className="text-[var(--color-accent)] hover:underline"
+                      >
+                        Live
+                      </Link>
+                    ) : (
+                      <a
+                        href={project.links.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--color-accent)] hover:underline"
+                        aria-label={`Live — ${project.title} (opens in a new tab)`}
+                      >
+                        Live
+                      </a>
+                    )
                   ) : null}
                   {present(project.links?.source) ? (
                     <a

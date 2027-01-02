@@ -11,7 +11,7 @@ import {
 import { cvData } from "@/data/cv";
 import Container from "@/components/layout/Container";
 import { nowActivity, type NowActivity } from "@/data/now";
-import { present, presentList } from "@/lib/present";
+import { isInternalHref, present, presentList, siteHref } from "@/lib/present";
 
 export const metadata = {
   alternates: { canonical: "/resume" },
@@ -146,15 +146,24 @@ function ProjectCard({ project }: { project: ResumeProject }): React.JSX.Element
             <p className="text-sm text-zinc-300">{project.tagline}</p>
           </div>
           {present(project.links?.live) ? (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button-secondary"
-              aria-label={`Live — ${project.title} (opens in a new tab)`}
-            >
-              Live
-            </a>
+            isInternalHref(project.links.live) ? (
+              <Link
+                href={siteHref(project.links.live)}
+                className="button button-secondary"
+              >
+                Live
+              </Link>
+            ) : (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-secondary"
+                aria-label={`Live — ${project.title} (opens in a new tab)`}
+              >
+                Live
+              </a>
+            )
           ) : null}
         </div>
 
