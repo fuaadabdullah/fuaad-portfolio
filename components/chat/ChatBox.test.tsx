@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ChatBox } from './ChatBox';
-import { useChat } from './useChat';
+import { useChat, type UseChatReturn } from './useChat';
 
 // Mock the useChat hook at the module level
 vi.mock('./useChat');
 
 describe('ChatBox Component', () => {
-  let mockReturnValue: any;
+  let mockReturnValue: UseChatReturn;
 
   beforeEach(() => {
     mockReturnValue = {
@@ -15,10 +15,10 @@ describe('ChatBox Component', () => {
       input: '',
       status: 'idle',
       setInput: vi.fn(),
-      sendMessage: vi.fn(),
+      sendMessage: vi.fn(async () => undefined),
       clearMessages: vi.fn(),
       stopMessage: vi.fn(),
-      retryMessage: vi.fn(),
+      retryMessage: vi.fn(async () => undefined),
     };
 
     vi.mocked(useChat).mockReturnValue(mockReturnValue);

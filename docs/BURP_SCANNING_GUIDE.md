@@ -121,6 +121,7 @@ curl -H "Authorization: Bearer invalid-token" http://localhost:3000/api/contact
 for i in {1..6}; do
   curl -X POST http://localhost:3000/api/contact \
     -H "Content-Type: application/json" \
+    -H "Origin: http://localhost:3000" \
     -d '{"name":"Test","email":"test@example.com","message":"Test '$i'"}'
   echo ""
 done
@@ -131,11 +132,13 @@ done
 # SQL Injection attempt (should be blocked by Zod validation)
 curl -X POST http://localhost:3000/api/contact \
   -H "Content-Type: application/json" \
+  -H "Origin: http://localhost:3000" \
   -d '{"name":"Test","email":"test@example.com","message":"<script>alert(1)</script>"}'
 
 # Missing required fields
 curl -X POST http://localhost:3000/api/contact \
   -H "Content-Type: application/json" \
+  -H "Origin: http://localhost:3000" \
   -d '{"name":""}'
 ```
 
@@ -212,9 +215,8 @@ curl -H "Authorization: Bearer $ADMIN_TOKEN" \
 - Constant-time comparison prevents timing attacks
 
 ✅ **Contact Rate Limiting**
-- Uses an in-memory 24h submission counter
 - 5 submissions per IP per 24 hours
-- Persistent cross-deployment rate limiting remains a hardening backlog item
+- Uses Redis when `REDIS_URL` is set, otherwise an in-memory counter on each instance
 
 ✅ **Input Validation**
 - Zod schemas enforce type and length constraints

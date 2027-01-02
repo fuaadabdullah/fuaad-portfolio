@@ -8,7 +8,7 @@ import { MAX_INPUT_CHARS, useChat } from "./useChat";
 import { ChatMessage } from "./ChatMessage";
 
 // Typing indicator component
-function TypingIndicator() {
+function TypingIndicator(): React.JSX.Element {
   const [dots, setDots] = useState("");
 
   React.useEffect(() => {
@@ -34,7 +34,7 @@ interface ChatBoxProps {
   initialOpen?: boolean;
 }
 
-export function ChatBox({ initialOpen = false }: ChatBoxProps) {
+export function ChatBox({ initialOpen = false }: ChatBoxProps): React.JSX.Element {
   const [open, setOpen] = useState(initialOpen);
   const { messages, input, setInput, sendMessage, status, clearMessages, stopMessage, retryMessage } = useChat();
   const dialogRef = useRef<HTMLElement>(null);
@@ -61,14 +61,17 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps) {
   useEffect(() => {
     if (!open) return;
 
-    function onKeyDown(e: KeyboardEvent) {
+    function onKeyDown(e: KeyboardEvent): void {
       if (e.key === "Tab") {
         const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), a[href]');
         const first = controls?.[0];
         const last = controls?.[controls.length - 1];
-        if (e.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) {
+        const active = document.activeElement;
+        const dialog = dialogRef.current;
+        const focusInside = dialog !== null && active instanceof Node && dialog.contains(active);
+        if (e.shiftKey && (active === first || !focusInside)) {
           e.preventDefault(); last?.focus();
-        } else if (!e.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) {
+        } else if (!e.shiftKey && (active === last || !focusInside)) {
           e.preventDefault(); first?.focus();
         }
       }
@@ -96,21 +99,21 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps) {
   ];
 
   // Pass the text directly: reading `input` after setInput would see the stale value
-  const handleSuggestionClick = (suggestion: string) => {
-    sendMessage(suggestion);
+  const handleSuggestionClick = (suggestion: string): void => {
+    void sendMessage(suggestion);
   };
 
-  const handleClose = () => {
+  const handleClose = (): void => {
     setOpen(false);
     requestAnimationFrame(() => toggleButtonRef.current?.focus());
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent): void => {
     // Enter while composing (Japanese, Chinese, Korean input) confirms a character, not the message
     if (e.key === "Enter" && !e.nativeEvent.isComposing && status !== "loading") {
       // Prevent the form's implicit submit from sending the message a second time
       e.preventDefault();
-      sendMessage();
+      void sendMessage();
     }
   };
 
@@ -197,7 +200,7 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps) {
                 <p className="text-sm text-zinc-300">Hi! Ask about Fuaad&rsquo;s projects and experience, or find the right way to get in touch.</p>
               )}
               {messages
-                .filter((msg) => msg.from === "user" || msg.text)
+                .filter((msg) => msg.from === "user" || msg.text !== "")
                 .map((msg) => (
                   <ChatMessage
                     key={msg.id}
@@ -213,7 +216,7 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps) {
             {messages.length > 0 && (
               <div className="flex flex-wrap items-center gap-3 border-t border-white/10 px-4 py-2 text-sm">
                 {status === "loading" && <button type="button" onClick={stopMessage} className="min-h-10">Stop response</button>}
-                {status === "idle" && lastMessage?.failed && <button type="button" onClick={() => retryMessage()} className="min-h-10">Retry response</button>}
+                {status === "idle" && lastMessage?.failed === true && <button type="button" onClick={() => retryMessage()} className="min-h-10">Retry response</button>}
                 <button type="button" onClick={() => { clearMessages(); inputRef.current?.focus(); }} className="min-h-10">New chat</button>
                 <a href="/contact" className="min-h-10 inline-flex items-center text-[var(--color-accent)]">Contact Fuaad</a>
               </div>
@@ -245,7 +248,7 @@ export function ChatBox({ initialOpen = false }: ChatBoxProps) {
               className="border-t border-white/10 p-3"
               onSubmit={(e) => {
                 e.preventDefault();
-                sendMessage();
+                void sendMessage();
               }}
             >
               <div className="flex items-end gap-2">

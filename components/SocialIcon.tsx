@@ -18,7 +18,7 @@ interface SocialIconProps {
   label: string;
 }
 
-export default function SocialIcon({ type, href, label }: SocialIconProps) {
+export default function SocialIcon({ type, href, label }: SocialIconProps): React.JSX.Element {
   return (
     <a
       href={href}

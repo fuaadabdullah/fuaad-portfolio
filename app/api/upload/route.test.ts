@@ -56,7 +56,7 @@ describe("Upload API route", () => {
       new Request("http://localhost/api/upload", {
         method: "POST",
         body: formData,
-      }) as any
+      })
     );
     const data = await response.json();
 
@@ -79,7 +79,7 @@ describe("Upload API route", () => {
         method: "POST",
         headers: authorizedHeaders(),
         body: formData,
-      }) as any
+      })
     );
     const data = await response.json();
 
@@ -94,12 +94,12 @@ describe("Upload API route", () => {
     const { GET, DELETE } = await import("./route");
 
     const listResponse = await GET(
-      new Request("http://localhost/api/upload", { method: "GET" }) as any
+      new Request("http://localhost/api/upload", { method: "GET" })
     );
     const deleteResponse = await DELETE(
       new Request("http://localhost/api/upload?url=https://blob.example/file.png", {
         method: "DELETE",
-      }) as any
+      })
     );
 
     expect(listResponse.status).toBe(401);
@@ -115,7 +115,7 @@ describe("Upload API route", () => {
       new Request("http://localhost/api/upload", {
         method: "GET",
         headers: authorizedHeaders(),
-      }) as any
+      })
     );
     const listData = await listResponse.json();
 
@@ -123,7 +123,7 @@ describe("Upload API route", () => {
       new Request("http://localhost/api/upload?url=https://blob.example/file.png", {
         method: "DELETE",
         headers: authorizedHeaders(),
-      }) as any
+      })
     );
 
     expect(listResponse.status).toBe(200);

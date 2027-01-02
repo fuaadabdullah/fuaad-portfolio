@@ -9,6 +9,7 @@ import projects from "@/data/projects";
 import ContactForm from "@/components/ContactForm";
 import FaqList from "@/components/FaqList";
 import { bookingCta, bookingLink, testimonials } from "@/data/contact";
+import { present } from "@/lib/present";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ServicesPage() {
+export default function ServicesPage(): React.JSX.Element {
   const elbeyProject = projects.find(
     (project) => project.slug === "elbey-projects",
   );
@@ -100,7 +101,7 @@ export default function ServicesPage() {
         ) : null}
       </section>
 
-      {testimonial ? (
+      {testimonial !== undefined ? (
         <section
           className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6"
           aria-labelledby="testimonial-heading"
@@ -149,7 +150,7 @@ export default function ServicesPage() {
               <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-white/65">
                 {service.bestFor}
               </p>
-              {service.turnaround ? (
+              {present(service.turnaround) ? (
                 <p className="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80">
                   {service.turnaround}
                 </p>

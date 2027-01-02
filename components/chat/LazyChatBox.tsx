@@ -5,11 +5,11 @@ import { Bot } from "lucide-react";
 
 type ChatBoxComponent = typeof import("./ChatBox")["ChatBox"];
 
-export default function LazyChatBox() {
+export default function LazyChatBox(): React.JSX.Element {
   const [ChatBoxComponent, setChatBoxComponent] = useState<ChatBoxComponent | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  async function loadChat() {
+  async function loadChat(): Promise<void> {
     if (ChatBoxComponent || isLoading) return;
 
     setIsLoading(true);

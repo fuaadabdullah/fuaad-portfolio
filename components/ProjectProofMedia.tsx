@@ -19,7 +19,7 @@ function renderTile(
   showCaption?: boolean,
   sizes?: string,
   priority?: boolean,
-) {
+): React.JSX.Element {
   return (
     <figure
       key={`${item.src}-${index}`}
@@ -35,12 +35,13 @@ function renderTile(
         width={item.width}
         height={item.height}
         sizes={sizes}
-        priority={priority}
-        loading={priority ? "eager" : undefined}
+        priority={priority === true}
+        loading={priority === true ? "eager" : undefined}
+        fetchPriority={priority === true ? "high" : undefined}
         unoptimized={item.type === "gif" ? true : undefined}
         className="aspect-video h-auto w-full object-contain"
       />
-      {showCaption && (
+      {showCaption === true && (
         <figcaption className="p-2 text-xs text-white/70">
           {item.alt}
         </figcaption>
@@ -53,7 +54,7 @@ export default function ProjectProofMedia({
   media,
   mode = "card",
   className,
-}: ProjectProofMediaProps) {
+}: ProjectProofMediaProps): React.JSX.Element {
   const readyItems = (media ?? []).filter((item) => item.status === "ready");
   const hasPending = (media ?? []).some((item) => item.status === "pending");
 
@@ -102,7 +103,7 @@ export default function ProjectProofMedia({
               index === 0
                 ? "(min-width: 1152px) 1104px, calc(100vw - 3rem)"
                 : "(min-width: 1152px) 540px, (min-width: 768px) 50vw, calc(100vw - 3rem)",
-              false,
+              index === 0,
             ),
           )}
         </div>

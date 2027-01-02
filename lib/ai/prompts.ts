@@ -42,7 +42,7 @@ Never address the user as Fuaad. Never reference private conversations.
 Knowledge: Reference only Fuaad's actual projects and work as presented on this site.`;
 
 // Utility function for fetch with timeout
-export async function fetchWithTimeout(url: string, options: RequestInit, timeout: number) {
+export async function fetchWithTimeout(url: string, options: RequestInit, timeout: number): Promise<Response> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
 

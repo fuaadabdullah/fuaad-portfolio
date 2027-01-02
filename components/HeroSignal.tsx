@@ -1,5 +1,5 @@
 /** A decorative market trace connects the portfolio's finance and software themes. */
-export default function HeroSignal() {
+export default function HeroSignal(): React.JSX.Element {
   return (
     <svg
       className="hero-signal"

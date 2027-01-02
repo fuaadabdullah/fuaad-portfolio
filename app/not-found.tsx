@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function NotFound() {
+export default function NotFound(): React.JSX.Element {
   return (
     <section
       role="alert"

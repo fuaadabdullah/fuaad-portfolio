@@ -1,12 +1,13 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { ContactFormSchema, sanitizeText } from '@/lib/validation';
 import { isRequestAuthorized } from '@/lib/auth';
 import { unauthorizedAdminResponse } from '@/lib/admin-response';
+import { getClientIP } from '@/lib/ai/ip-detection';
+import { checkContactRateLimit } from '@/lib/ai/rate-limit';
+import { isAllowedOrigin } from '@/lib/request-origin';
+import { presentEnv } from '@/lib/present';
 import { z } from 'zod';
-
-// Rate limiting state (in-memory fallback when Vercel KV is unavailable)
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 
 const ContactSubmissionsQuerySchema = z.object({
   sortBy: z.enum(['createdAt', 'email', 'name']).default('createdAt'),
@@ -16,67 +17,19 @@ const ContactSubmissionsQuerySchema = z.object({
 });
 
 /**
- * Extract client IP from request headers
- * Handles multiple proxy scenarios (Vercel, Cloudflare, etc.)
- */
-function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  const cfConnectingIp = request.headers.get('cf-connecting-ip');
-  const realIp = request.headers.get('x-real-ip');
-  
-  return (forwarded?.split(',')[0] || cfConnectingIp || realIp || 'unknown').trim();
-}
-
-/**
- * Check rate limit: max 5 submissions per 24 hours per IP
- * Uses in-memory state with 24-hour TTL per IP
- * TODO: Consider adding @vercel/kv for persistent rate limiting across deployments
- */
-async function isRateLimited(ip: string): Promise<boolean> {
-  const now = Date.now();
-  // Evict expired entries so the map cannot grow unbounded
-  if (rateLimitMap.size > 1000) {
-    for (const [key, value] of rateLimitMap) {
-      if (now >= value.resetTime) rateLimitMap.delete(key);
-    }
-  }
-  const limit = rateLimitMap.get(ip);
-  
-  // If no record or TTL expired, allow and create new limit
-  if (!limit || now >= limit.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + 24 * 60 * 60 * 1000 });
-    return false;
-  }
-  
-  // Increment count and check if over limit
-  limit.count++;
-  return limit.count > 5;
-}
-
-/**
  * POST /api/contact
  * 
  * Accepts contact form submission with SQL injection protections:
  * 1. Input validation (Zod schema enforces type and length constraints)
  * 2. HTML sanitization (removes script tags and event handlers)
  * 3. Parameterized queries via Prisma (SQL injection prevention)
- * 4. Rate limiting (prevents abuse)
+ * 4. Same-origin check (browsers send Origin on POST)
+ * 5. Rate limiting (prevents abuse; Redis when REDIS_URL is set, otherwise in memory)
  */
-export async function POST(request: NextRequest) {
+export async function POST(request: Request): Promise<NextResponse> {
   try {
-    // Origin check: browsers send Origin on POST; reject cross-site form posts.
-    // Missing Origin (non-browser clients) is allowed — honeypot + rate limit still apply.
-    const origin = request.headers.get('origin');
-    if (origin !== null && origin !== '') {
-      try {
-        const originHost = new URL(origin).host;
-        const hostHeader = request.headers.get('host');
-        if (hostHeader !== null && hostHeader !== '' && originHost !== hostHeader) {
-          return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-        }
-      } catch {
-        return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-      }
+    if (!isAllowedOrigin(request)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     // Parse JSON body; malformed JSON is a client error, not a server failure
@@ -101,10 +54,11 @@ export async function POST(request: NextRequest) {
 
     // Rate-limit only valid submissions, so malformed attempts from a shared
     // NAT cannot burn a whole office/campus IP's quota.
-    const clientIp = getClientIp(request);
-    if (await isRateLimited(clientIp)) {
+    const clientIp = getClientIP(request);
+    const rateLimit = await checkContactRateLimit(clientIp);
+    if (!rateLimit.allowed) {
       return NextResponse.json(
-        { error: 'Too many submissions. Please try again later, or email ayahos.dev@gmail.com directly.' },
+        { error: rateLimit.error ?? 'Too many submissions. Please try again later, or email ayahos.dev@gmail.com directly.' },
         { status: 429 }
       );
     }
@@ -120,6 +74,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: 'Validation failed', details: { message: 'Message is required' } },
         { status: 400 }
+      );
+    }
+
+    if (!presentEnv(process.env.DATABASE_URL)) {
+      console.error('Contact submission error: DATABASE_URL is not set');
+      return NextResponse.json(
+        { error: 'Failed to submit contact form. Please try again.' },
+        { status: 503 }
       );
     }
 
@@ -166,11 +128,10 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     // Handle validation errors
     if (error instanceof z.ZodError) {
-      const zodError = error as z.ZodError;
-      const fieldErrors = zodError.issues.reduce<Record<string, string>>(
-        (acc: Record<string, string>, err: any) => {
-          const path = err.path.join('.');
-          acc[path] = err.message;
+      const fieldErrors = error.issues.reduce<Record<string, string>>(
+        (acc, issue) => {
+          const path = issue.path.join('.');
+          acc[path] = issue.message;
           return acc;
         },
         {}
@@ -210,7 +171,7 @@ export async function POST(request: NextRequest) {
  * - limit: number 1-100 (default: 100)
  * - email: validated exact email filter
  */
-export async function GET(request: NextRequest) {
+export async function GET(request: Request): Promise<NextResponse<unknown>> {
   try {
     // Verify admin authentication
     const authHeader = request.headers.get('authorization');
@@ -228,7 +189,7 @@ export async function GET(request: NextRequest) {
     });
 
     const submissions = await prisma.contactSubmission.findMany({
-      where: parsedQuery.email ? { email: parsedQuery.email } : undefined,
+      where: parsedQuery.email !== undefined ? { email: parsedQuery.email } : undefined,
       orderBy: { [parsedQuery.sortBy]: parsedQuery.sortOrder },
       take: parsedQuery.limit,
     });

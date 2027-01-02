@@ -6,7 +6,7 @@
  * Dec 31, 2026, so the embed never rendered and the card sat in a
  * loading state. This renders the same card with a direct profile link.
  */
-export default function LinkedInBadge() {
+export default function LinkedInBadge(): React.JSX.Element {
   return (
     <div className="linkedin-card-container">
       <div className="linkedin-card" role="region" aria-label="LinkedIn profile">

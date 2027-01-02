@@ -14,7 +14,7 @@ export default function Card({
   className,
   children,
   variant = "default",
-}: CardProps) {
+}: CardProps): React.JSX.Element {
   return (
     <article
       className={clsx(

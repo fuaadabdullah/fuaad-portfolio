@@ -19,7 +19,7 @@ describe("public media assets", () => {
     for (const project of projects) {
       expect(project.proofMedia?.some((item) => item.status === "pending")).toBeFalsy();
 
-      if (project.image?.src) {
+      if (project.image?.src !== undefined && project.image.src !== "") {
         expectPublicAsset(project.image.src);
       }
 

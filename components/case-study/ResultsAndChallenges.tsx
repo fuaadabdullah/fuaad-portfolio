@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import ProjectResultChips from "@/components/ProjectResultChips";
 import type { Project } from "@/data/projects";
 
@@ -8,7 +7,7 @@ import type { Project } from "@/data/projects";
  * metrics (each chip carries its source label); the narrative fields
  * stay qualitative where no verified figure exists.
  */
-export default function ResultsAndChallenges({ project }: { project: Project }): JSX.Element {
+export default function ResultsAndChallenges({ project }: { project: Project }): React.JSX.Element {
   return (
     <>
       <section className="mb-12" aria-labelledby={`${project.slug}-results-heading`}>

@@ -1,4 +1,4 @@
-export default function GoblinRoutingSequence() {
+export default function GoblinRoutingSequence(): React.JSX.Element {
   const lifelineStroke = "rgba(255,255,255,0.14)";
   const headerFill = "rgba(255,255,255,0.04)";
   const headerStroke = "rgba(255,255,255,0.16)";
@@ -54,7 +54,7 @@ export default function GoblinRoutingSequence() {
           <g key={label}>
             <rect x={cx - (boxW ?? 120) / 2} y={20} width={boxW ?? 120} height={46} rx={8} fill={headerFill} stroke={headerStroke} />
             <text x={cx} y={39} textAnchor="middle" fontSize="12" fontWeight="600" fill={titleFill}>{label}</text>
-            {sub && <text x={cx} y={55} textAnchor="middle" fontSize="10" fill={subFill}>{sub}</text>}
+            {sub !== undefined && sub !== "" && <text x={cx} y={55} textAnchor="middle" fontSize="10" fill={subFill}>{sub}</text>}
             <line x1={cx} y1={66} x2={cx} y2={742} stroke={lifelineStroke} strokeWidth="1" />
           </g>
         ))}

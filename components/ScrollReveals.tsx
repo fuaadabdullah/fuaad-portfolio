@@ -7,7 +7,7 @@ const TARGET_SELECTOR =
   ".section-space, .project-entry, .case-study > section, .document-page > section";
 
 /** Progressive enhancement: server-rendered content remains visible without JavaScript. */
-export default function ScrollReveals() {
+export default function ScrollReveals(): null {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function ScrollReveals() {
     let observer: IntersectionObserver | undefined;
     let frame = 0;
 
-    function reset() {
+    function reset(): void {
       observer?.disconnect();
       observer = undefined;
       tracked.forEach((element) =>
@@ -27,7 +27,7 @@ export default function ScrollReveals() {
 
     // Streaming moves content into place after hydration, so rescan on mutation
     // instead of querying once on mount and missing whatever arrives later.
-    function scan() {
+    function scan(): void {
       if (!observer) return;
       document
         .querySelectorAll<HTMLElement>(TARGET_SELECTOR)
@@ -40,12 +40,12 @@ export default function ScrollReveals() {
         });
     }
 
-    function schedule() {
+    function schedule(): void {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(scan);
     }
 
-    function observe() {
+    function observe(): void {
       reset();
       if (preference.matches || !("IntersectionObserver" in window)) return;
       observer = new IntersectionObserver(

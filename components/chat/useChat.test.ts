@@ -44,7 +44,7 @@ describe('useChat Hook', () => {
     const { result } = renderHook(() => useChat());
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -64,7 +64,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     // Wait for messages to be added
@@ -78,7 +78,7 @@ describe('useChat Hook', () => {
     // Try to send another message while loading
     act(() => {
       result.current.setInput('another test');
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1); // Only one call
@@ -98,7 +98,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     // Wait for status to become loading
@@ -149,7 +149,7 @@ describe('useChat Hook', () => {
     const { result } = renderHook(() => useChat());
 
     act(() => {
-      result.current.sendMessage('Tell me about RIZZK');
+      void result.current.sendMessage('Tell me about RIZZK');
     });
 
     act(() => {
@@ -182,7 +182,7 @@ describe('useChat Hook', () => {
     const { result } = renderHook(() => useChat());
 
     act(() => {
-      result.current.sendMessage('What is ShopMindAI?');
+      void result.current.sendMessage('What is ShopMindAI?');
     });
 
     await waitFor(() => {
@@ -190,7 +190,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage('Where is it deployed?');
+      void result.current.sendMessage('Where is it deployed?');
     });
 
     await waitFor(() => {
@@ -216,7 +216,7 @@ describe('useChat Hook', () => {
     const { result } = renderHook(() => useChat());
 
     act(() => {
-      result.current.sendMessage('Hello');
+      void result.current.sendMessage('Hello');
     });
 
     await waitFor(() => {
@@ -243,7 +243,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     // Wait for status to become loading
@@ -272,7 +272,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     // Wait for status to become loading
@@ -315,7 +315,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     // Wait for first exchange to finish
@@ -331,7 +331,7 @@ describe('useChat Hook', () => {
     });
 
     act(() => {
-      result.current.sendMessage();
+      void result.current.sendMessage();
     });
 
     // Wait for second message to be sent

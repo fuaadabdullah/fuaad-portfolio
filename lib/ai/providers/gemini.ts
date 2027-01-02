@@ -3,9 +3,10 @@ import { callProviderWithCircuitBreaker } from '../circuit-breaker';
 import { AI_CONFIG } from '../config';
 import { SYSTEM_PROMPT } from '../prompts';
 import { getMockResponse } from '../fallback';
+import { presentEnv } from '@/lib/present';
 
 export async function callGeminiAPI(prompt: string): Promise<string> {
-  if (!process.env.GEMINI_API_KEY) {
+  if (!presentEnv(process.env.GEMINI_API_KEY)) {
     console.warn('Gemini API key not configured');
     return getMockResponse(prompt);
   }
@@ -39,10 +40,10 @@ export async function callGeminiAPI(prompt: string): Promise<string> {
         throw new Error(`Gemini API error: ${response.status}`);
       }
 
-      const data = await response.json();
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      const data: unknown = await response.json();
+      const reply = readGeminiReply(data);
 
-      if (!reply) {
+      if (reply === null) {
         throw new Error('No valid response from Gemini');
       }
 
@@ -51,4 +52,21 @@ export async function callGeminiAPI(prompt: string): Promise<string> {
     },
     getMockResponse(prompt) // Fallback if circuit breaker is open
   );
+}
+
+function readGeminiReply(data: unknown): string | null {
+  if (typeof data !== "object" || data === null || !("candidates" in data)) return null;
+  const candidates = data.candidates;
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+  const first: unknown = candidates[0];
+  if (typeof first !== "object" || first === null || !("content" in first)) return null;
+  const content = first.content;
+  if (typeof content !== "object" || content === null || !("parts" in content)) return null;
+  const parts = content.parts;
+  if (!Array.isArray(parts) || parts.length === 0) return null;
+  const part: unknown = parts[0];
+  if (typeof part !== "object" || part === null || !("text" in part) || typeof part.text !== "string") {
+    return null;
+  }
+  return part.text !== "" ? part.text : null;
 }

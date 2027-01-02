@@ -5,7 +5,7 @@ import Navbar from "./Navbar";
  * ResponsiveTopbar composes `Navbar` for page-level application topbar with
  * responsive behavior already handled by the inner component.
  */
-export function ResponsiveTopbar() {
+export function ResponsiveTopbar(): React.JSX.Element {
   return <Navbar />;
 }
 

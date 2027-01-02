@@ -13,8 +13,9 @@ Base URLs:
 
 - Public integration endpoints:
   - `POST /api/chat` (public chat box: answers only from site data)
-  - `POST /api/mock-ai` (portfolio assistant, local knowledge only)
   - `POST /api/contact`
+- Local-only development endpoint:
+  - `POST /api/mock-ai` (returns 404 in production)
 - Operational/admin endpoints:
   - `POST /api/ai` (provider-backed assistant; admin token required)
   - `GET /api/ai` (monitoring)
@@ -64,9 +65,9 @@ Possible errors:
 Notes:
 - Never calls paid providers, and never calls a model in production. The Ollama URL and token stay server-side.
 
-### POST /api/mock-ai
+### POST /api/mock-ai (local only)
 
-Generate a portfolio-assistant reply from curated local knowledge only.
+Development helper that returns a curated local reply. Production and Vercel production return `404`. Do not integrate against this path.
 
 Request body:
 
@@ -80,23 +81,13 @@ Success response (`200`):
 
 ```json
 {
-  "reply": "The portfolio highlights product engineering and fintech-adjacent work.",
-  "cached": false
-}
-```
-
-Cached response example (`200`):
-
-```json
-{
-  "reply": "The portfolio highlights product engineering and fintech-adjacent work.",
-  "cached": true,
-  "stale": true
+  "reply": "The portfolio highlights product engineering and fintech-adjacent work."
 }
 ```
 
 Possible errors:
 - `400` with `{ "error": "Prompt is required" }`
+- `404` in production
 
 Notes:
 - This endpoint does not call paid/provider-backed AI services.
@@ -161,6 +152,7 @@ Validation rules:
 - `name`: required, max 100 chars, letters/spaces/hyphen/apostrophe only
 - `email`: required, valid email, max 255 chars
 - `message`: required, max 5000 chars
+- `Origin` header must match the site
 
 Success response (`201`):
 
@@ -173,7 +165,9 @@ Success response (`201`):
 
 Possible errors:
 - `400` validation error with field-level details
-- `429` too many submissions per IP
+- `403` missing or foreign `Origin`
+- `429` too many submissions per IP (5 per 24 hours)
+- `503` database is not configured
 - `500` submission persistence failure
 
 ### GET /api/contact (Admin)
@@ -208,6 +202,7 @@ curl -sS -X POST "http://localhost:3000/api/ai" \
 ```bash
 curl -sS -X POST "http://localhost:3000/api/contact" \
   -H "Content-Type: application/json" \
+  -H "Origin: http://localhost:3000" \
   -d '{"name":"Jane Doe","email":"jane@example.com","message":"Hello"}'
 ```
 

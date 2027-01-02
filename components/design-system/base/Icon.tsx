@@ -20,8 +20,8 @@ const sizeClasses: Record<IconSize, string> = {
 };
 
 export const Icon: React.FC<IconProps> = ({ name, size = "md", className }) => {
-  const IconComponent = LucideIcons[name] as React.ComponentType<{ className?: string }>;
-  if (!IconComponent) {
+  const IconComponent = LucideIcons[name] as React.ComponentType<{ className?: string }> | undefined;
+  if (IconComponent === undefined) {
     console.warn(`Icon "${name}" not found in Lucide icons`);
     return null;
   }

@@ -7,7 +7,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   validation?: RegisterOptions;
 }
 
-export function Input({ name, label, validation, ...rest }: InputProps) {
+export function Input({ name, label, validation, ...rest }: InputProps): React.JSX.Element {
   const { register, formState: { errors } } = useFormContext();
   return (
     <div className="mb-4">

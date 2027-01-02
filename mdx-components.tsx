@@ -30,7 +30,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </p>
     ),
     a: ({ href, children }) => {
-      const isExternal = href?.startsWith("http");
+      const isExternal = href?.startsWith("http") === true;
       if (isExternal) {
         return (
           <a
@@ -45,7 +45,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         );
       }
       return (
-        <Link href={href || "#"} className="text-[color:var(--color-accent)] underline decoration-[var(--color-accent)]/50 hover:decoration-current transition-colors">
+        <Link href={href !== undefined && href !== "" ? href : "#"} className="text-[color:var(--color-accent)] underline decoration-[var(--color-accent)]/50 hover:decoration-current transition-colors">
           {children}
         </Link>
       );
@@ -71,7 +71,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </blockquote>
     ),
     code: ({ children, className }) => {
-      const isInline = !className;
+      const isInline = className === undefined || className === "";
       if (isInline) {
         return (
           <code className="bg-white/10 text-[color:var(--color-accent)] px-1.5 py-0.5 rounded text-sm font-mono">
@@ -96,8 +96,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     img: ({ src, alt }) => (
       <span className="block my-6">
         <Image
-          src={src || ""}
-          alt={alt || ""}
+          src={typeof src === "string" && src !== "" ? src : ""}
+          alt={typeof alt === "string" && alt !== "" ? alt : ""}
           width={800}
           height={400}
           className="rounded-lg border border-white/10"

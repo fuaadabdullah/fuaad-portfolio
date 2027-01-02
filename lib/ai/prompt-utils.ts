@@ -56,7 +56,7 @@ export async function enrichPrompt(userPrompt: string): Promise<string> {
     action = `Direct to project: ${matchedProject.slug}. Link to GitHub repo if available.`;
   } else if (matchedBlog) {
     action = `Direct to blog: ${matchedBlog.slug}. Keep it brief.`;
-  } else if (matchedFaq) {
+  } else if (matchedFaq !== undefined) {
     action = 'Provide FAQ answer and suggest next steps. Keep under 3 sentences.';
   } else if (lower.includes('contact') || lower.includes('hire') || lower.includes('work')) {
     action = 'Direct to contact information. Push to email or LinkedIn for serious inquiries.';
@@ -70,11 +70,11 @@ export async function enrichPrompt(userPrompt: string): Promise<string> {
   const contextParts = [
     `Site: ${siteFacts.trim().replace(/\n+/g, ' ')}`,
     `Intent: ${intent}`,
-    matchedFaq ? `FAQ: ${matchedFaq}` : '',
-    matchedBlog ? `Blog: ${matchedBlog.title} - ${matchedBlog.summary}` : '',
-    matchedProject ? `Project: ${matchedProject.title} - ${matchedProject.summary}` : '',
+    matchedFaq !== undefined ? `FAQ: ${matchedFaq}` : '',
+    matchedBlog !== undefined ? `Blog: ${matchedBlog.title} - ${matchedBlog.summary}` : '',
+    matchedProject !== undefined ? `Project: ${matchedProject.title} - ${matchedProject.summary}` : '',
     `Action: ${action}`
-  ].filter(Boolean);
+  ].filter((part) => part !== '');
 
   return `Context: ${contextParts.join(' | ')}
 User question: ${userPrompt}

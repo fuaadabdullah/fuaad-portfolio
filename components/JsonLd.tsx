@@ -1,4 +1,4 @@
-export default function JsonLd({ data }: { data: any }){
+export default function JsonLd({ data }: { data: unknown }): React.JSX.Element {
   const json = JSON.stringify(data)
     .replace(/</g, "\\u003c")
     .replace(/>/g, "\\u003e")

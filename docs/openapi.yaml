@@ -7,7 +7,7 @@ info:
     Public and admin API contracts for integrations.
 
     Notes:
-    - Public chat uses `/api/chat`: curated portfolio knowledge plus streamed TinyLlama replies.
+    - Public chat uses `/api/chat`: curated portfolio knowledge, then a fixed abstention. TinyLlama is a preview-only experiment.
     - Provider-backed assistant responses require Bearer auth and may be cached.
     - Contact submission retrieval is admin-only and requires a Bearer token.
   license:
@@ -35,8 +35,9 @@ paths:
       operationId: createChatReply
       summary: Public portfolio chat reply (streamed)
       description: |
-        Returns curated knowledge for documented topics, otherwise a TinyLlama reply streamed as plain text.
-        Requires a same-origin `Origin` header. Never calls paid providers.
+        Returns curated knowledge for documented topics, otherwise a fixed abstention.
+        Preview deployments may stream TinyLlama when CHAT_TINYLLAMA_EXPERIMENT=true.
+        Production never calls a model. Requires a same-origin `Origin` header. Never calls paid providers.
       parameters:
         - in: header
           name: Origin
@@ -68,7 +69,7 @@ paths:
               description: Where the reply came from
               schema:
                 type: string
-                enum: [curated, cache, tinyllama, fallback]
+                enum: [curated, abstain, cache, tinyllama, fallback]
           content:
             text/plain:
               schema:
@@ -209,7 +210,14 @@ paths:
         - {}
       operationId: createContactSubmission
       summary: Submit contact form
-      description: Public endpoint for submitting contact messages.
+      description: Public endpoint for submitting contact messages. Requires a same-origin `Origin` header.
+      parameters:
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+            example: https://heyimfuaad.is-a.dev
       requestBody:
         required: true
         content:
@@ -242,6 +250,14 @@ paths:
                 error: Validation failed
                 details:
                   email: Invalid email format
+        '403':
+          description: Missing or cross-site Origin header
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Forbidden
         '429':
           description: Too many submissions from this client IP
           content:
@@ -252,6 +268,14 @@ paths:
                 error: Too many submissions. Please try again later.
         '500':
           description: Internal server error while saving submission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Failed to submit contact form. Please try again.
+        '503':
+          description: Database is not configured
           content:
             application/json:
               schema:

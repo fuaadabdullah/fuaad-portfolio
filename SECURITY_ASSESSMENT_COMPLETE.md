@@ -10,7 +10,7 @@ The previous contact API exposure has been remediated, and the newer admin-only 
 | Surface | Current behavior |
 |---|---|
 | `GET /api/contact` | Requires `Authorization: Bearer <ADMIN_TOKEN>`. Missing or invalid tokens return `401`. |
-| `POST /api/ai` and `GET /api/ai` | Admin-only. Public portfolio chat calls `/api/mock-ai` instead. |
+| `POST /api/ai` and `GET /api/ai` | Admin-only. Public portfolio chat calls `/api/chat` instead. |
 | `/api/upload` | Blob upload, list, and delete operations are admin-only. |
 | Email filtering | Contact retrieval allows exact email filtering only after admin authentication. |
 | Proof media | Referenced project and case-study assets are validated by tests. |

@@ -17,10 +17,12 @@ export const personJsonLd = {
   ]
 };
 
-export const servicesJsonLd = (services: Array<any>) => ({
+export const servicesJsonLd = (
+  services: Array<{ title: string; slug: string }>,
+): Record<string, unknown> => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "itemListElement": services.map((s: any, i: number) => ({
+  "itemListElement": services.map((s, i) => ({
     "@type": "Service",
     "position": i + 1,
     "name": s.title,

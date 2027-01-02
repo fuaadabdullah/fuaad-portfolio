@@ -28,7 +28,7 @@ export default function Button({
   size = "md",
   children,
   ...props
-}: ButtonProps) {
+}: ButtonProps): React.JSX.Element {
   return (
     <button className={clsx(base, variants[variant], sizes[size], className)} {...props}>
       {children}

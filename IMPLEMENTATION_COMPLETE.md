@@ -1,5 +1,7 @@
 # Security Implementation Summary
 
+> Historical note (April 14, 2026). Current rate limits and cache use `REDIS_URL` with the `redis` client, not Vercel KV. See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [docs/SECURITY_CONFIG.md](docs/SECURITY_CONFIG.md).
+
 **Date:** April 14, 2026  
 **Project:** fuaad-portfolio  
 **Status:** ✅ Complete

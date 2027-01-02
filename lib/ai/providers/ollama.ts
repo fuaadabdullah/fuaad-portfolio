@@ -6,14 +6,14 @@ import { getMockResponse } from '../fallback';
 import { getOllamaHeaders } from '../tinyllama';
 
 export async function callOllama(prompt: string): Promise<string> {
-  if (!AI_CONFIG.OLLAMA.URL) {
+  if (AI_CONFIG.OLLAMA.URL === undefined || AI_CONFIG.OLLAMA.URL === '') {
     throw new Error('OLLAMA_BASE_URL is not set');
   }
 
   return callProviderWithCircuitBreaker(
     'ollama',
     async () => {
-      console.log('Calling TinyLlama on the Oracle Ollama host...');
+      console.debug('Calling TinyLlama on the Oracle Ollama host...');
       const response = await fetchWithTimeout(AI_CONFIG.OLLAMA.URL, {
         method: 'POST',
         headers: getOllamaHeaders(),
@@ -35,10 +35,26 @@ export async function callOllama(prompt: string): Promise<string> {
         throw new Error(`Ollama error: ${response.status}`);
       }
 
-      const data = await response.json();
-      const result = data.message?.content || data.response || 'I received your message.';
+      const data: unknown = await response.json();
+      const messageContent =
+        typeof data === 'object' && data !== null && 'message' in data
+          && typeof data.message === 'object' && data.message !== null
+          && 'content' in data.message && typeof data.message.content === 'string'
+          ? data.message.content
+          : '';
+      const responseText =
+        typeof data === 'object' && data !== null && 'response' in data
+          && typeof data.response === 'string'
+          ? data.response
+          : '';
+      const result =
+        messageContent !== ''
+          ? messageContent
+          : responseText !== ''
+            ? responseText
+            : 'I received your message.';
 
-      console.log('Ollama succeeded');
+      console.debug('Ollama succeeded');
       return result;
     },
     getMockResponse(prompt) // Fallback if circuit breaker is open

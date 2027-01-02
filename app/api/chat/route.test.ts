@@ -7,7 +7,7 @@ const OLLAMA_API_KEY = "server-only-ollama-key";
 const fetchMock = vi.fn();
 let requestCount = 0;
 
-function ollamaStream(chunks: string[]) {
+function ollamaStream(chunks: string[]): Response {
   const encoder = new TextEncoder();
   return new Response(
     new ReadableStream({
@@ -20,7 +20,7 @@ function ollamaStream(chunks: string[]) {
   );
 }
 
-function tokenLines(tokens: string[]) {
+function tokenLines(tokens: string[]): string[] {
   return [
     ...tokens.map((content) => JSON.stringify({ message: { role: "assistant", content }, done: false }) + "\n"),
     JSON.stringify({ message: { role: "assistant", content: "" }, done: true }) + "\n",
@@ -30,14 +30,14 @@ function tokenLines(tokens: string[]) {
 function makeRequest(
   body: unknown,
   { origin = "http://localhost", ip, headers }: { origin?: string | null; ip?: string; headers?: Record<string, string> } = {}
-) {
+): Request {
   requestCount += 1;
   return new Request("http://localhost/api/chat", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "x-forwarded-for": ip ?? `198.51.100.${requestCount}`,
-      ...(origin ? { Origin: origin } : {}),
+      ...(origin !== null && origin !== undefined && origin !== "" ? { Origin: origin } : {}),
       ...headers,
     },
     body: typeof body === "string" ? body : JSON.stringify(body),
@@ -46,7 +46,7 @@ function makeRequest(
 
 async function loadRoute() {
   const { POST } = await import("./route");
-  return (request: Request) => POST(request as any);
+  return (request: Request) => POST(request);
 }
 
 describe("POST /api/chat", () => {
@@ -57,8 +57,10 @@ describe("POST /api/chat", () => {
 
   beforeEach(() => {
     vi.resetModules();
+    vi.stubEnv("REDIS_URL", "");
     vi.stubEnv("OLLAMA_BASE_URL", "");
     vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("CHAT_TINYLLAMA_EXPERIMENT", "");
     vi.stubEnv("OLLAMA_API_KEY", OLLAMA_API_KEY);
     vi.stubGlobal("fetch", fetchMock);
     fetchMock.mockReset();
@@ -194,6 +196,17 @@ describe("POST /api/chat", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("does not call TinyLlama on preview unless the experiment flag is on", async () => {
+    vi.stubEnv("OLLAMA_BASE_URL", OLLAMA_BASE_URL);
+    const post = await loadRoute();
+
+    const response = await post(makeRequest({ messages: [{ role: "user", content: "What makes his approach different?" }] }));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("X-Chat-Source")).toBe("abstain");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   // The model composes from the raw fact list and mixes projects up: in production it
   // answered this exact question with Elbey Projects' mobile-mechanic copy.
   it("answers documented questions from curated copy in production, not the model", async () => {
@@ -209,24 +222,27 @@ describe("POST /api/chat", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("still uses the model in production for questions the site doesn't document", async () => {
+  it("abstains in production for questions the site doesn't document", async () => {
     vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("OLLAMA_BASE_URL", OLLAMA_BASE_URL);
-    fetchMock.mockResolvedValueOnce(ollamaStream(tokenLines(["A real generated answer."])));
+    vi.stubEnv("CHAT_TINYLLAMA_EXPERIMENT", "true");
     const post = await loadRoute();
     const response = await post(makeRequest({ messages: [{ role: "user", content: "What makes his approach different?" }] }));
-    expect(response.headers.get("X-Chat-Source")).toBe("tinyllama");
-    expect(await response.text()).toBe("A real generated answer.");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("X-Chat-Source")).toBe("abstain");
+    expect(await response.text()).toBe(abstainReply);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   // Uses an undocumented question on purpose: a documented one is served from
   // curated copy and never reaches the missing-model check.
-  it("reports missing production configuration without pretending to generate an answer", async () => {
+  it("abstains in production when the model is unconfigured", async () => {
     vi.stubEnv("VERCEL_ENV", "production");
     const post = await loadRoute();
     const response = await post(makeRequest({ messages: [{ role: "user", content: "What makes his approach different?" }] }));
-    expect(response.status).toBe(503);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("X-Chat-Source")).toBe("abstain");
+    expect(await response.text()).toBe(abstainReply);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -242,6 +258,7 @@ describe("POST /api/chat", () => {
   describe("configured model", () => {
     beforeEach(() => {
       vi.stubEnv("OLLAMA_BASE_URL", OLLAMA_BASE_URL);
+      vi.stubEnv("CHAT_TINYLLAMA_EXPERIMENT", "true");
     });
 
     it("streams TinyLlama tokens using server-side credentials and a grounded prompt", async () => {
@@ -300,8 +317,9 @@ describe("POST /api/chat", () => {
 
       const response = await post(makeRequest({ messages: [{ role: "user", content: "What makes his approach different?" }] }));
 
-      expect(response.status).toBe(503);
-      expect((await response.json()).error).toContain("unavailable");
+      expect(response.status).toBe(200);
+      expect(response.headers.get("X-Chat-Source")).toBe("abstain");
+      expect(await response.text()).toBe(abstainReply);
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
@@ -311,8 +329,9 @@ describe("POST /api/chat", () => {
   
       const response = await post(makeRequest({ messages: [{ role: "user", content: "What makes his approach different?" }] }));
   
-      expect(response.status).toBe(503);
-      expect((await response.json()).error).toContain("unavailable");
+      expect(response.status).toBe(200);
+      expect(response.headers.get("X-Chat-Source")).toBe("fallback");
+      expect(await response.text()).toBe(abstainReply);
     });
   
     it("falls back when Ollama reports an error instead of tokens", async () => {
@@ -321,7 +340,9 @@ describe("POST /api/chat", () => {
   
       const response = await post(makeRequest({ messages: [{ role: "user", content: "What makes his approach different?" }] }));
   
-      expect(response.status).toBe(503);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("X-Chat-Source")).toBe("fallback");
+      expect(await response.text()).toBe(abstainReply);
     });
   
     it("serves repeated standalone questions from cache without calling the model", async () => {

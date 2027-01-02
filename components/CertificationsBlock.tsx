@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import { actuarialStudy, certifications, ptinNote } from "@/data/credentials";
 
 /**
@@ -11,7 +10,7 @@ export default function CertificationsBlock({
   showActuarial = true,
 }: {
   showActuarial?: boolean;
-}): JSX.Element {
+}): React.JSX.Element {
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <div>

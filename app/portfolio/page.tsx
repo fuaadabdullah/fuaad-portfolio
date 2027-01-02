@@ -5,6 +5,7 @@ import ProjectCard from "@/components/ProjectCard";
 import ProjectPreview from "@/components/ProjectPreview";
 import ProjectResultChips from "@/components/ProjectResultChips";
 import projects from "@/data/projects";
+import { present } from "@/lib/present";
 
 export const metadata = {
   alternates: { canonical: "/portfolio" },
@@ -20,12 +21,12 @@ export const metadata = {
   },
 };
 
-export default function PortfolioPage() {
+export default function PortfolioPage(): React.JSX.Element {
   const flagship = projects.find((p) => p.slug === "ayah-assistant");
   const selected = projects.filter(
-    (p) => p.featured && p.slug !== "ayah-assistant",
+    (p) => p.featured === true && p.slug !== "ayah-assistant",
   );
-  const experiments = projects.filter((p) => !p.featured);
+  const experiments = projects.filter((p) => p.featured !== true);
   return (
     <div className="page-shell">
       <PageHeader label="Selected engineering work" title="Ideas, shipped.">
@@ -65,7 +66,7 @@ export default function PortfolioPage() {
                   Read full case study{" "}
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
-                {flagship.links?.live && (
+                {present(flagship.links?.live) && (
                   <a
                     href={flagship.links.live}
                     target="_blank"
@@ -77,7 +78,7 @@ export default function PortfolioPage() {
                   </a>
                 )}
               </div>
-              {flagship.links?.source && (
+              {present(flagship.links?.source) && (
                 <a
                   href={flagship.links.source}
                   target="_blank"

@@ -8,7 +8,7 @@ export default function Error({
 }: {
   error: Error & { digest?: string };
   reset: () => void;
-}) {
+}): React.JSX.Element {
   console.error("Page error:", error);
   return (
     <section

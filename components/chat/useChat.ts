@@ -8,7 +8,7 @@ interface ChatMessage {
   failed?: boolean;
 }
 
-interface UseChatReturn {
+export interface UseChatReturn {
   messages: ChatMessage[];
   input: string;
   status: 'idle' | 'loading';
@@ -33,16 +33,16 @@ export function useChat(): UseChatReturn {
 
   useEffect(() => () => inFlight.current?.abort(), []);
 
-  const generateId = () => `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  const generateId = (): string => `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 
   const sendMessage = useCallback(async (text?: string, retry = false) => {
     const userText = (text ?? input).trim().slice(0, MAX_INPUT_CHARS);
-    if (!userText || inFlight.current) return;
+    if (userText === "" || inFlight.current !== null) return;
 
     const priorMessages = retry ? messages.slice(0, -2) : messages;
     const history = priorMessages
-      .filter((msg, index) => msg.text && !msg.failed &&
-        (msg.from !== 'user' || (priorMessages[index + 1]?.from === 'bot' && !priorMessages[index + 1]?.failed)))
+      .filter((msg, index) => msg.text !== '' && msg.failed !== true &&
+        (msg.from !== 'user' || (priorMessages[index + 1]?.from === 'bot' && priorMessages[index + 1]?.failed !== true)))
       .slice(-HISTORY_LIMIT)
       .map(msg => ({
         role: msg.from === 'user' ? 'user' : 'assistant',
@@ -63,7 +63,7 @@ export function useChat(): UseChatReturn {
       timestamp: new Date()
     };
 
-    const updateBot = (reply: string, failed = false) => {
+    const updateBot = (reply: string, failed = false): void => {
       if (inFlight.current !== controller) return;
       setMessages(prev => prev.map(msg =>
         msg.id === botPlaceholder.id ? { ...msg, text: reply, failed } : msg
@@ -153,7 +153,7 @@ export function useChat(): UseChatReturn {
   }, [stopMessage]);
 
   const retryMessage = useCallback(async () => {
-    if (messages.at(-1)?.failed && messages.at(-2)?.from === 'user') {
+    if (messages.at(-1)?.failed === true && messages.at(-2)?.from === 'user') {
       await sendMessage(messages.at(-2)!.text, true);
     }
   }, [messages, sendMessage]);

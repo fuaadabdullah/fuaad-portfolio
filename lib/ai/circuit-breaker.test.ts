@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-async function loadBreaker() {
+async function loadBreaker(): Promise<typeof import("./circuit-breaker")> {
   vi.resetModules();
   return import("./circuit-breaker");
 }

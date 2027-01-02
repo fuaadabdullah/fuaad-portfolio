@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getClientIP } from '../../../lib/ai/ip-detection';
 import { checkRateLimit, getRateLimitConfig } from '../../../lib/ai/rate-limit';
 import { getCachedResponse, setCachedResponse, refreshCacheInBackground, getCacheConfig } from '../../../lib/ai/cache';
@@ -9,15 +9,18 @@ import { getFallbackResponse } from '../../../lib/ai/responses';
 import { isRequestAuthorized } from '@/lib/auth';
 import { unauthorizedAdminResponse } from '@/lib/admin-response';
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request): Promise<NextResponse<unknown>> {
   if (!isRequestAuthorized(request.headers.get('authorization'))) {
     return unauthorizedAdminResponse();
   }
 
-  const body = await request.json().catch(() => null);
-  const prompt: unknown = body?.prompt;
+  const body: unknown = await request.json().catch(() => null);
+  const prompt: unknown =
+    typeof body === "object" && body !== null && "prompt" in body
+      ? body.prompt
+      : undefined;
 
-  if (typeof prompt !== 'string' || !prompt.trim()) {
+  if (typeof prompt !== 'string' || prompt.trim() === '') {
     return NextResponse.json(
       { error: 'Prompt is required' },
       { status: 400 }
@@ -26,7 +29,7 @@ export async function POST(request: NextRequest) {
 
   // Enhanced per-user rate limiting
   const ip = getClientIP(request);
-  const rateLimitResult = checkRateLimit(ip);
+  const rateLimitResult = await checkRateLimit(ip);
 
   if (!rateLimitResult.allowed) {
     return NextResponse.json(
@@ -40,19 +43,19 @@ export async function POST(request: NextRequest) {
   const { data: cachedData, isStale } = await getCachedResponse(cacheKey);
 
   // If we have cached data (stale or fresh), serve it immediately
-  if (cachedData) {
-    console.log(`✅ Serving ${isStale ? 'stale' : 'fresh'} cached response`);
+  if (cachedData !== null) {
+    console.debug(`Serving ${isStale ? 'stale' : 'fresh'} cached response`);
 
     // If data is stale, trigger background refresh
     if (isStale) {
-      console.log('🔄 Triggering background cache refresh');
+      console.debug('Triggering background cache refresh');
       // Fire and forget - don't wait for completion
       refreshCacheInBackground(cacheKey, prompt, async (p) => {
         const optimizedPrompt = optimizePrompt(p);
         const enrichedPrompt = await enrichPrompt(optimizedPrompt);
         return tryProvidersWithCircuitBreaker(enrichedPrompt);
       }).catch(error => {
-        console.log('Background cache refresh failed:', error);
+        console.error('Background cache refresh failed:', error);
       });
     }
 
@@ -64,7 +67,7 @@ export async function POST(request: NextRequest) {
   }
 
   // No cached data available, generate fresh response
-  console.log('📝 Generating fresh AI response');
+  console.debug('Generating fresh AI response');
 
   try {
     // Optimize and enrich prompt with context
@@ -86,7 +89,7 @@ export async function POST(request: NextRequest) {
 }
 
 // Circuit breaker status endpoint for monitoring
-export async function GET(request: NextRequest) {
+export async function GET(request: Request): Promise<NextResponse<unknown>> {
   if (!isRequestAuthorized(request.headers.get('authorization'))) {
     return unauthorizedAdminResponse();
   }

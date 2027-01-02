@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { axe, toHaveNoViolations } from "jest-axe";
 import type { ReactNode } from "react";
-import ProjectPage from "./page";
+import ProjectPage, { generateMetadata } from "./page";
 
 expect.extend(toHaveNoViolations);
 
@@ -202,6 +202,15 @@ describe("Project detail route", () => {
       screen.getByRole("link", { name: /Live demo offline — see the screenshots/i })
     ).toHaveAttribute("href", "#demo-walkthrough");
     expect(container.innerHTML).not.toContain("azurewebsites.net");
+  });
+
+  it("points social previews at the generated project cards", async () => {
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ slug: "rizzk-calculator" }),
+    });
+
+    expect(metadata.openGraph?.images).toEqual(["/portfolio/rizzk-calculator/opengraph-image"]);
+    expect(metadata.twitter?.images).toEqual(["/portfolio/rizzk-calculator/twitter-image"]);
   });
 
   it.each(["ayah-assistant", "rizzk-calculator", "actuarial-loss-simulator", "shopmind-ai"])(

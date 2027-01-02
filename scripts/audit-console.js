@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
     const failedRequests = [];
     page.on('console', msg => consoleMsgs.push({type: msg.type(), text: msg.text()}));
     page.on('pageerror', err => pageErrors.push(String(err)));
-    page.on('requestfailed', req => failedRequests.push({url: req.url(), error: req.failure()?.errorText || 'unknown'}));
+    page.on('requestfailed', req => failedRequests.push({url: req.url(), error: req.failure()?.errorText ?? 'unknown'}));
     try {
       const res = await page.goto(base+path, { waitUntil: 'networkidle', timeout: 30000 });
       console.log(`--- ${path} - status: ${res.status()}`);
@@ -24,4 +24,7 @@ const { chromium } = require('playwright');
     await page.close();
   }
   await browser.close();
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

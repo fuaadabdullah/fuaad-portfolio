@@ -27,7 +27,7 @@ const audiences = [
   { id: "schools", label: "Schools", detail: "Current studies, technical work, and academic interests" },
 ] as const;
 
-export default function ProfilePage() {
+export default function ProfilePage(): React.JSX.Element {
   return (
     <div className="page-shell space-y-20">
       <section className="grid items-center gap-9 lg:grid-cols-[minmax(0,1fr)_300px]" aria-labelledby="professional-name">

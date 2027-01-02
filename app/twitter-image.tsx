@@ -7,7 +7,7 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default function Image() {
+export default function Image(): ImageResponse {
   return new ImageResponse(
     (
       <div

@@ -19,6 +19,7 @@ Copy `.env.local.example` to `.env.local`.
 | `ADMIN_TOKEN` | Yes for admin/API operations | Bearer token for `/api/ai`, `/api/upload`, and contact retrieval |
 | `DATABASE_URL` | Yes | Supabase pooled Postgres URL for runtime queries |
 | `DIRECT_URL` | Yes | Supabase direct Postgres URL for Prisma migrations |
+| `REDIS_URL` | Optional | Redis URL for chat cache and shared rate limits; unset uses in-memory stores |
 
 ## Install
 
@@ -100,6 +101,7 @@ curl -sS -X POST "http://localhost:3000/api/ai" \
 ```bash
 curl -sS -X POST "http://localhost:3000/api/contact" \
 	-H "Content-Type: application/json" \
+	-H "Origin: http://localhost:3000" \
 	-d '{"name":"Jane Doe","email":"jane@example.com","message":"Hello"}'
 ```
 
@@ -109,7 +111,7 @@ curl -sS -X POST "http://localhost:3000/api/contact" \
 pnpm run generate:resume
 ```
 
-(If unavailable in scripts, run `node scripts/generate-resume-pdf.js`.)
+(If unavailable in scripts, run `node scripts/generate-resume-pdf.ts`.)
 
 ## Deploy
 

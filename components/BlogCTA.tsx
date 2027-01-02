@@ -5,7 +5,7 @@ interface BlogCTAProps {
   variant?: "services" | "portfolio" | "contact";
 }
 
-export function BlogCTA({ variant = "services" }: BlogCTAProps) {
+export function BlogCTA({ variant = "services" }: BlogCTAProps): React.JSX.Element {
   const configs = {
     services: {
       title: "Want help building tools like this?",

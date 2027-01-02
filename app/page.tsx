@@ -11,19 +11,20 @@ import ProjectCard from "@/components/ProjectCard";
 import HeroSignal from "@/components/HeroSignal";
 import AvailabilityBanner from "@/components/AvailabilityBanner";
 import CertificationsBlock from "@/components/CertificationsBlock";
+import { present } from "@/lib/present";
 
 export const metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "https://heyimfuaad.is-a.dev/" },
+  openGraph: { url: "https://heyimfuaad.is-a.dev/", images: ["/opengraph-image"] },
 };
 
-export default function HomePage() {
+export default function HomePage(): React.JSX.Element {
   const flagship = projects.find(
     (project) => project.slug === "ayah-assistant",
   );
   const selected = projects
     .filter(
-      (project) => project.featured && project.slug !== "ayah-assistant",
+      (project) => project.featured === true && project.slug !== "ayah-assistant",
     )
     .slice(0, 2);
   const testimonial = testimonials[0];
@@ -161,7 +162,7 @@ export default function HomePage() {
           </div>
           <div>
             <p className="font-medium">{nowActivity.building}</p>
-            {nowActivity.detail && (
+            {present(nowActivity.detail) && (
               <p className="mt-1 text-[var(--color-muted)]">
                 {nowActivity.detail}
               </p>
@@ -256,7 +257,7 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-        {testimonial && (
+        {testimonial !== undefined && (
           <figure className="border-l border-[var(--color-border)] pl-6">
             <blockquote className="font-display text-xl leading-relaxed">
               “{testimonial.quote}”

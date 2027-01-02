@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
@@ -14,11 +13,11 @@ export const metadata: Metadata = {
   description:
     "Interactive position-sizing and risk/reward calculator for day traders: account risk, entry, stop loss, share count, and 1:1 / 2:1 targets. Not financial advice.",
   alternates: { canonical: "/tools/rizzk" },
-  openGraph: { url: "/tools/rizzk" },
+  openGraph: { url: "/tools/rizzk", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
 
-export default function RizzkDemoPage(): JSX.Element {
+export default function RizzkDemoPage(): React.JSX.Element {
   return (
     <section className="page-shell">
       <PageHeader label="Live demo" title="RIZZK Calculator">

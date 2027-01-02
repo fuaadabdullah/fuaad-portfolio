@@ -86,58 +86,50 @@ Use webpack-bundle-analyzer to find bloat:
 npm install --save-dev webpack-bundle-analyzer
 ```
 
-Add to next.config.js:
+Add to `next.config.ts` if you still build with webpack. This App Router site uses Turbopack in development, so treat the analyzer as a production-build tool rather than a default:
 
-```js
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
+```ts
+import bundleAnalyzer from '@next/bundle-analyzer';
+
+const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 });
 
-module.exports = withBundleAnalyzer({
-  // your config
+export default withBundleAnalyzer({
+  // your Next.js config
 });
 ```
 
-Then run: `ANALYZE=true npm run build`
+Then run: `ANALYZE=true pnpm build`
 
 ## Caching Strategies
 
-### Static Generation (SSG)
+### Static rendering and revalidation
 
-For content that doesn't change often:
+In the App Router, Server Components fetch on the server. Cache or revalidate at the route or fetch call:
 
 ```tsx
-export async function getStaticProps() {
-  const data = await fetch('https://api.example.com/data');
-  const posts = await data.json();
+export const revalidate = 60;
 
-  return {
-    props: { posts },
-    revalidate: 60, // Re-generate every 60 seconds
-  };
+export default async function PostsPage() {
+  const response = await fetch('https://api.example.com/posts');
+  const posts = await response.json();
+  return <PostList posts={posts} />;
 }
 ```
 
-### Server-Side Rendering (SSR)
+### Dynamic rendering
 
-For personalized content:
+For personalized content, read cookies or headers in a Server Component and skip the static cache:
 
 ```tsx
-export async function getServerSideProps(context) {
-  const session = await getSession(context);
-  
-  if (!session) {
-    return {
-      redirect: {
-        destination: '/login',
-        permanent: false,
-      },
-    };
-  }
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
-  return {
-    props: { session },
-  };
+export default async function DashboardPage() {
+  const session = (await cookies()).get('session');
+  if (!session) redirect('/login');
+  return <Dashboard />;
 }
 ```
 
@@ -169,38 +161,31 @@ Don't fetch data sequentially:
 
 ```tsx
 // Before: Sequential (slow)
-export async function getServerSideProps() {
-  const user = await fetch('/api/user');
-  const posts = await fetch('/api/posts');
-  const comments = await fetch('/api/comments');
-  
-  return { props: { user, posts, comments } };
-}
+const user = await fetch('/api/user');
+const posts = await fetch('/api/posts');
+const comments = await fetch('/api/comments');
 
 // After: Parallel (fast)
-export async function getServerSideProps() {
-  const [user, posts, comments] = await Promise.all([
-    fetch('/api/user'),
-    fetch('/api/posts'),
-    fetch('/api/comments'),
-  ]);
-  
-  return { props: { user, posts, comments } };
-}
+const [user, posts, comments] = await Promise.all([
+  fetch('/api/user'),
+  fetch('/api/posts'),
+  fetch('/api/comments'),
+]);
 ```
 
-### API Route Optimization
+### Route Handler Optimization
 
-Use caching in API routes:
+Use caching in App Router route handlers:
 
 ```tsx
-// pages/api/data.ts
-export default async function handler(req, res) {
-  // Set cache headers
-  res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59');
-  
+// app/api/data/route.ts
+export async function GET() {
   const data = await expensiveDataFetch();
-  res.status(200).json(data);
+  return Response.json(data, {
+    headers: {
+      'Cache-Control': 'public, s-maxage=10, stale-while-revalidate=59',
+    },
+  });
 }
 ```
 
@@ -210,35 +195,21 @@ export default async function handler(req, res) {
 
 Extract critical CSS for above-the-fold content:
 
-```tsx
-// Use Tailwind's purge to remove unused styles
-// next.config.js
-module.exports = {
-  purge: ['./components/**/*.{js,ts,jsx,tsx}', './pages/**/*.{js,ts,jsx,tsx}'],
-};
+```css
+/* Tailwind v4 scans source files automatically.
+   Keep unused class names out of the markup you ship. */
+@import "tailwindcss";
 ```
 
 ### Font Optimization
 
-Preload critical fonts:
+Load fonts with `next/font` so Next.js can self-host and subset them:
 
 ```tsx
-// pages/_document.tsx
-import { Html, Head, Main, NextScript } from 'next/document';
+// app/layout.tsx
+import { Manrope } from 'next/font/google';
 
-export default function Document() {
-  return (
-    <Html>
-      <Head>
-        <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      </Head>
-      <body>
-        <Main />
-        <NextScript />
-      </body>
-    </Html>
-  );
-}
+const headingFont = Manrope({ subsets: ['latin'], display: 'swap' });
 ```
 
 ## Monitoring Performance
@@ -261,7 +232,7 @@ Set up automated performance monitoring:
 Track actual user performance:
 
 ```tsx
-// pages/_app.tsx
+// A client component
 useEffect(() => {
   if ('PerformanceObserver' in window) {
     const observer = new PerformanceObserver((list) => {

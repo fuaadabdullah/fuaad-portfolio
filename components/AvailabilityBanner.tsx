@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { availability } from "@/data/credentials";
@@ -8,7 +7,7 @@ import { availability } from "@/data/credentials";
  * Plain section with a heading and list — no animation, no dismiss
  * control, nothing that needs JavaScript to read.
  */
-export default function AvailabilityBanner(): JSX.Element {
+export default function AvailabilityBanner(): React.JSX.Element {
   return (
     <section
       className="surface mt-12 p-6 md:p-8"

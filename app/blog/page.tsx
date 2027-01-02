@@ -20,7 +20,7 @@ const categoryColors = {
   tutorial: "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-border)]",
 };
 
-function BlogPostCard({ post }: { post: BlogPostMetadata }) {
+function BlogPostCard({ post }: { post: BlogPostMetadata }): React.JSX.Element {
   return (
   <article className="border-t border-[var(--color-border)] py-8 transition-colors">
       <div className="flex items-center gap-3 mb-3">
@@ -58,7 +58,7 @@ function BlogPostCard({ post }: { post: BlogPostMetadata }) {
   );
 }
 
-export default function BlogPage() {
+export default function BlogPage(): React.JSX.Element {
   const posts = getAllPosts();
 
   return (

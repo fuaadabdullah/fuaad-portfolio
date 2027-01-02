@@ -1,14 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCachedResponse, setCachedResponse } from '@/lib/ai/cache';
 import { getClientIP } from '@/lib/ai/ip-detection';
 import { abstainReply, getCuratedReply } from '@/lib/ai/knowledge';
 import { checkRateLimit } from '@/lib/ai/rate-limit';
 import { MAX_REPLY_CHARS, streamTinyLlama } from '@/lib/ai/tinyllama';
+import { isAllowedOrigin } from '@/lib/request-origin';
 
 // Public portfolio chat. Contract: anything it says about Fuaad comes from site data.
-// Documented topics get curated answers; the server-configured Ollama model handles
-// only what the site doesn't document, and never a topic curated copy already covers.
+// Documented topics get curated answers. Production always abstains when the site
+// does not document a topic. TinyLlama can answer undocumented preview questions
+// only when CHAT_TINYLLAMA_EXPERIMENT=true and OLLAMA_BASE_URL is set.
 // Deliberately never calls paid providers (Gemini/Hugging Face stay behind /api/ai).
 export const maxDuration = 60;
 
@@ -32,14 +34,27 @@ const ChatRequestSchema = z
     message: 'The last message must come from the user',
   });
 
-function jsonError(error: string, status: number, headers?: HeadersInit) {
+function jsonError(error: string, status: number, headers?: HeadersInit): NextResponse<{ error: string; }> {
   return NextResponse.json({ error }, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+}
+
+function isProductionChat(): boolean {
+  if (process.env.VERCEL_ENV === 'production') return true;
+  // Local `next start` is production-like. Vercel preview keeps NODE_ENV=production
+  // but sets VERCEL_ENV=preview, which is the only deployed experiment surface.
+  return process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview';
+}
+
+function tinyLlamaEnabled(): boolean {
+  if (isProductionChat()) return false;
+  if (process.env.CHAT_TINYLLAMA_EXPERIMENT !== 'true') return false;
+  return Boolean(process.env.OLLAMA_BASE_URL?.trim());
 }
 
 function textResponse(
   body: string | ReadableStream<Uint8Array>,
   source: 'curated' | 'abstain' | 'cache' | 'tinyllama' | 'fallback'
-) {
+): Response {
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
@@ -51,40 +66,13 @@ function textResponse(
   });
 }
 
-// Stops other sites from using this endpoint as a free LLM API from visitors' browsers.
-function isAllowedOrigin(request: NextRequest): boolean {
-  const origin = request.headers.get('origin');
-  if (!origin) return false;
-
-  try {
-    const originHost = new URL(origin).host;
-    // Next builds request.url from its bind address ("localhost"), not the host the browser used,
-    // so a same-origin visit to 127.0.0.1 was rejected. Browsers can't forge the Host header.
-    const allowedHosts = [new URL(request.url).host];
-    const hostHeader = request.headers.get('host');
-    if (hostHeader) {
-      allowedHosts.push(hostHeader);
-    }
-    if (process.env.NEXT_PUBLIC_SITE_URL) {
-      // A malformed env value must not 403 every chat request
-      try {
-        allowedHosts.push(new URL(process.env.NEXT_PUBLIC_SITE_URL).host);
-      } catch {
-        // ignore malformed NEXT_PUBLIC_SITE_URL
-      }
-    }
-    return allowedHosts.includes(originHost);
-  } catch {
-    return false;
-  }
-}
-
-export async function POST(request: NextRequest) {
+export async function POST(request: Request): Promise<Response> {
   if (!isAllowedOrigin(request)) {
     return jsonError('Forbidden', 403);
   }
 
-  if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+  const contentType = request.headers.get('content-type');
+  if (contentType === null || !contentType.toLowerCase().startsWith('application/json')) {
     return jsonError('Content-Type must be application/json', 415);
   }
 
@@ -93,7 +81,7 @@ export async function POST(request: NextRequest) {
     return jsonError('Request too large', 413);
   }
 
-  const rateLimit = checkRateLimit(getClientIP(request));
+  const rateLimit = await checkRateLimit(getClientIP(request));
   if (!rateLimit.allowed) {
     return jsonError(rateLimit.error ?? 'Rate limit exceeded. Please try again later.', 429, { 'Retry-After': '60' });
   }
@@ -126,14 +114,11 @@ export async function POST(request: NextRequest) {
   // AyahOS in production it returned Elbey Projects' mobile-mechanic pitch. The
   // model never sees a question the site already answers.
   const curated = getCuratedReply(question);
-  if (curated) {
+  if (curated !== null) {
     return textResponse(curated, 'curated');
   }
 
-  if (!process.env.OLLAMA_BASE_URL?.trim()) {
-    if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production') {
-      return jsonError('Chat is temporarily unavailable. Please contact Fuaad directly.', 503);
-    }
+  if (!tinyLlamaEnabled()) {
     return textResponse(abstainReply, 'abstain');
   }
 
@@ -142,23 +127,24 @@ export async function POST(request: NextRequest) {
     ? `chat:v2:${process.env.OLLAMA_BASE_URL}:${process.env.OLLAMA_MODEL ?? 'tinyllama:1.1b'}:${question}`
     : null;
 
-  if (cacheKey) {
+  if (cacheKey !== null) {
     const { data } = await getCachedResponse(cacheKey);
-    if (data) return textResponse(data, 'cache');
+    if (data !== null) return textResponse(data, 'cache');
   }
 
   const stream = await streamTinyLlama(messages, {
     signal: request.signal,
-    onComplete: cacheKey
+    onComplete: cacheKey !== null
       ? (reply) => {
-          if (reply.trim()) setCachedResponse(cacheKey, reply).catch(() => {});
+          if (reply.trim() !== '') setCachedResponse(cacheKey, reply).catch(() => {});
         }
       : undefined,
   });
 
-  if (stream) {
+  if (stream !== null) {
     return textResponse(stream, 'tinyllama');
   }
 
-  return jsonError('Chat is temporarily unavailable. Please try again or contact Fuaad directly.', 503);
+  // A down model must not fail the public widget. Visitors still get a usable reply.
+  return textResponse(abstainReply, 'fallback');
 }

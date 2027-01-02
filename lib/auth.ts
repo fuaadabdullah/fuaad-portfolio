@@ -14,7 +14,7 @@ export function verifyAdminToken(token: string): boolean {
   const adminToken = process.env.ADMIN_TOKEN;
   
   // If no admin token configured, deny access
-  if (!adminToken) {
+  if (adminToken === undefined || adminToken === '') {
     console.warn('ADMIN_TOKEN not configured. Admin endpoints are blocked.');
     return false;
   }
@@ -42,7 +42,7 @@ export function verifyAdminToken(token: string): boolean {
  * @returns The token string, or null if invalid
  */
 export function extractBearerToken(authHeader: string | null): string | null {
-  if (!authHeader) return null;
+  if (authHeader === null || authHeader === '') return null;
   
   const parts = authHeader.split(' ');
   if (parts.length !== 2 || parts[0].toLowerCase() !== 'bearer') {
@@ -60,7 +60,7 @@ export function extractBearerToken(authHeader: string | null): string | null {
  */
 export function isRequestAuthorized(authHeader: string | null): boolean {
   const token = extractBearerToken(authHeader);
-  if (!token) return false;
+  if (token === null || token === '') return false;
   
   return verifyAdminToken(token);
 }

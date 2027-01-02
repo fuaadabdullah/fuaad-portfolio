@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type JSX } from "react";
+import { useMemo, useState } from "react";
 import {
   calculatePercentageMoves,
   calculateRiskReward,
@@ -40,7 +40,7 @@ function Metric({
   label: string;
   value: string;
   caption?: string;
-}): JSX.Element {
+}): React.JSX.Element {
   return (
     <div className="surface p-4">
       <p className="text-xs uppercase tracking-[0.15em] text-[var(--color-muted)]">{label}</p>
@@ -52,7 +52,7 @@ function Metric({
   );
 }
 
-export default function RizzkCalculator(): JSX.Element {
+export default function RizzkCalculator(): React.JSX.Element {
   const [positionType, setPositionType] = useState<PositionType>("Long");
   const [riskMode, setRiskMode] = useState<RiskMode>("% of Account");
   const [accountSize, setAccountSize] = useState("10000");
@@ -93,8 +93,7 @@ export default function RizzkCalculator(): JSX.Element {
           parsed.stopLoss,
           result.profit11,
           positionType
-        )
-      : null;
+        ) : null;
   const rr =
     result !== null
       ? calculateRiskRewardRatio(
@@ -102,8 +101,7 @@ export default function RizzkCalculator(): JSX.Element {
           parsed.stopLoss,
           result.profit11,
           positionType
-        )
-      : null;
+        ) : null;
 
   const bars =
     result !== null

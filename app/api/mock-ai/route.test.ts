@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { abstainReply } from "@/lib/ai/knowledge";
 
-async function postPrompt(prompt: string) {
+async function postPrompt(prompt: string): Promise<{ response: Response; data: unknown }> {
   const { POST } = await import("../mock-ai/route");
 
   const request = new Request("http://localhost/api/mock-ai", {

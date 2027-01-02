@@ -1,6 +1,6 @@
 import { AtScaleSection } from "@/data/projects";
 
-export default function AtScalePlan({ atScale }: { atScale: AtScaleSection }) {
+export default function AtScalePlan({ atScale }: { atScale: AtScaleSection }): React.JSX.Element {
   return (
     <div data-testid="at-scale-plan">
       <p className="mb-6 leading-relaxed text-white/80">{atScale.intro}</p>

@@ -46,4 +46,11 @@ module.exports = [
       react: { version: 'detect' },
     },
   },
+  {
+    // One-off CLI tools print progress on purpose.
+    files: ['scripts/**', 'test-*.js', 'test-*.ts', 'simple-test.js'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
 ];

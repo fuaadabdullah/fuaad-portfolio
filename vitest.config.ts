@@ -8,6 +8,8 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./test/setup.ts'],
+    // First import of an API route can exceed 5s when the full suite runs in parallel.
+    testTimeout: 15000,
     exclude: [
       'node_modules/**',
       'dist/**',

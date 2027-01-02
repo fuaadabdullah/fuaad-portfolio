@@ -3,6 +3,7 @@ import CredlyBadge from "@/components/CredlyBadge";
 import Container from "@/components/layout/Container";
 import { cvData } from "@/data/cv";
 import { nowActivity } from "@/data/now";
+import { present, presentList } from "@/lib/present";
 
 export const metadata = {
   alternates: { canonical: "/cv" },
@@ -24,7 +25,7 @@ function SectionCard({
 }: {
   title: string;
   children: React.ReactNode;
-}) {
+}): React.JSX.Element {
   return (
     <section className="space-y-4 document-row">
       <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
@@ -33,7 +34,7 @@ function SectionCard({
   );
 }
 
-function KeyValue({ label, value }: { label: string; value: string }) {
+function KeyValue({ label, value }: { label: string; value: string }): React.JSX.Element {
   return (
     <div className="border-l border-[var(--color-border)] py-2 pl-4">
       <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
@@ -44,7 +45,7 @@ function KeyValue({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function CvPage() {
+export default function CvPage(): React.JSX.Element {
   return (
     <section aria-labelledby="cv-heading">
       <Container className="document-page py-16">
@@ -114,7 +115,7 @@ export default function CvPage() {
               Building now
             </p>
             <p className="mt-1 font-medium">{nowActivity.building}</p>
-            {nowActivity.detail && (
+            {present(nowActivity.detail) && (
               <p className="mt-0.5 text-[var(--color-accent)]">
                 {nowActivity.detail}
               </p>
@@ -146,7 +147,7 @@ export default function CvPage() {
               </h3>
               <p className="text-sm text-zinc-300">{cvData.education.years}</p>
             </div>
-            {cvData.education.gpa ? (
+            {present(cvData.education.gpa) ? (
               <p className="text-sm text-zinc-300">
                 <span className="text-zinc-100">GPA:</span>{" "}
                 {cvData.education.gpa}
@@ -223,13 +224,13 @@ export default function CvPage() {
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  {project.problem ? (
+                  {present(project.problem) ? (
                     <KeyValue
                       label="Problem / research question"
                       value={project.problem}
                     />
                   ) : null}
-                  {project.audienceAndStakes ? (
+                  {present(project.audienceAndStakes) ? (
                     <KeyValue
                       label="Why this problem matters"
                       value={project.audienceAndStakes}
@@ -238,13 +239,13 @@ export default function CvPage() {
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  {project.approach ? (
+                  {present(project.approach) ? (
                     <KeyValue
                       label="Approach / decision process"
                       value={project.approach}
                     />
                   ) : null}
-                  {project.tradeoffs ? (
+                  {present(project.tradeoffs) ? (
                     <KeyValue
                       label="Tradeoffs / alternatives"
                       value={project.tradeoffs}
@@ -252,7 +253,7 @@ export default function CvPage() {
                   ) : null}
                 </div>
 
-                {project.learnings && project.learnings.length > 0 ? (
+                {presentList(project.learnings) ? (
                   <div>
                     <h4 className="text-sm font-medium text-zinc-100">
                       What changed my thinking
@@ -265,7 +266,7 @@ export default function CvPage() {
                   </div>
                 ) : null}
 
-                {project.impact ? (
+                {present(project.impact) ? (
                   <p className="text-sm leading-relaxed text-zinc-300">
                     <span className="text-zinc-100">Outcome:</span>{" "}
                     {project.impact}
@@ -273,7 +274,7 @@ export default function CvPage() {
                 ) : null}
 
                 <div className="flex flex-wrap gap-3 text-xs">
-                  {project.links?.live ? (
+                  {present(project.links?.live) ? (
                     <a
                       href={project.links.live}
                       target="_blank"
@@ -284,7 +285,7 @@ export default function CvPage() {
                       Live
                     </a>
                   ) : null}
-                  {project.links?.source ? (
+                  {present(project.links?.source) ? (
                     <a
                       href={project.links.source}
                       target="_blank"

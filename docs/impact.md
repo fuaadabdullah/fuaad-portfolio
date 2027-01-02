@@ -28,10 +28,9 @@ Every number shown publicly must be either linkable to evidence or explicitly qu
 
 | Metric | Value | Basis | Evidence |
 |---|---|---|---|
-| Lighthouse performance, homepage mobile | 89/100 | Lighthouse 13 audit, Aug 25 2026 | `/proofs/lighthouse-home-mobile-2026-08-25.json` |
-| Lighthouse perf/a11y/BP/SEO, RIZZK case study mobile | 94 / 96 / 100 / 100 | same audit run | `/proofs/lighthouse-rizzk-mobile-2026-08-25.json` |
-| Lighthouse perf/a11y/BP/SEO, homepage desktop | 50 / 96 / 100 / 100 | Lighthouse 13 audit, Aug 25 2026 | `/proofs/lighthouse-home-desktop-2026-08-25.json` |
-| Homepage LCP / CLS / TBT | 2.0s / 0 / 300ms | same audit run | same JSON |
+| Lighthouse performance / a11y / BP / SEO, homepage mobile | 76 / 100 / 96 / 69 | Lighthouse audit, Dec 31 2026, local production build. SEO is 69 because that local run recorded the page as not crawlable (`noindex` outside Vercel production). | `/proofs/lighthouse-home-mobile-2026-12-31.json` |
+| Lighthouse performance / a11y / BP / SEO, Ayah Assistant case study mobile | 81 / 100 / 96 / 69 | same audit date, local production build | `/proofs/lighthouse-ayah-assistant-mobile-2026-12-31.json` |
+| Homepage LCP / CLS / TBT | 1.0s / 0 / 1,190 ms | same Dec 31 audit | same JSON |
 | RIZZK fewer size mistakes (~90%) & faster decisions (~50%) | self-reported | my own sessions + early traders, informal, post-launch | none — labeled self-reported everywhere it appears |
 | GradeM8 grading-time reduction (60–70%) | teacher-reported | informal feedback | none — labeled informal |
 | GradeM8 test count (285+) | repo-verifiable | linked GitHub repo | repo link on project |

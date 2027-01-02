@@ -1,4 +1,4 @@
-import { put, del, list, head } from '@vercel/blob';
+import { put, del, list, head, type HeadBlobResult, type ListBlobResultBlob } from '@vercel/blob';
 
 /**
  * Upload a file to Vercel Blob storage
@@ -7,7 +7,7 @@ export async function uploadFile(file: File, options?: {
   filename?: string;
   access?: 'public';
   addRandomSuffix?: boolean;
-}) {
+}): Promise<{ url: string; pathname: string; size: number; type: string; }> {
   const {
     filename,
     access = 'public',
@@ -15,7 +15,9 @@ export async function uploadFile(file: File, options?: {
   } = options || {};
 
   // Generate filename if not provided
-  const finalFilename = filename || generateFilename(file.name, addRandomSuffix);
+  const finalFilename = filename !== undefined && filename !== ''
+    ? filename
+    : generateFilename(file.name, addRandomSuffix);
 
   const blob = await put(finalFilename, file, { access });
 
@@ -30,7 +32,7 @@ export async function uploadFile(file: File, options?: {
 /**
  * Delete a file from Vercel Blob storage
  */
-export async function deleteFile(url: string) {
+export async function deleteFile(url: string): Promise<void> {
   await del(url);
 }
 
@@ -40,7 +42,7 @@ export async function deleteFile(url: string) {
 export async function listFiles(options?: {
   limit?: number;
   prefix?: string;
-}) {
+}): Promise<ListBlobResultBlob[]> {
   const { blobs } = await list(options);
   return blobs;
 }
@@ -48,7 +50,7 @@ export async function listFiles(options?: {
 /**
  * Get file metadata
  */
-export async function getFileInfo(url: string) {
+export async function getFileInfo(url: string): Promise<HeadBlobResult> {
   const info = await head(url);
   return info;
 }
@@ -77,7 +79,7 @@ function generateFilename(originalName: string, addRandomSuffix: boolean = true)
 export function validateFile(file: File, options?: {
   allowedTypes?: string[];
   maxSize?: number; // in bytes
-}) {
+}): boolean {
   const {
     allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'],
     maxSize = 5 * 1024 * 1024 // 5MB default

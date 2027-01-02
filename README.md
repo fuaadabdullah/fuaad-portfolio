@@ -15,7 +15,7 @@ A résumé alone can't show how projects were built or what they actually achiev
 
 - Next.js App Router site with project case studies (`data/projects.ts` as the single content source), services, blog (MDX), and résumé page with downloadable PDF
 - Audience routing: one `/profile` page with customers / employers / schools sections
-- Lightweight public portfolio assistant (`/api/mock-ai`) plus authenticated admin API (`/api/ai`) with published OpenAPI docs
+- Public portfolio chat (`/api/chat`) that answers from site data, plus an authenticated admin API (`/api/ai`) with published OpenAPI docs
 - Contact endpoint with security tests; Playwright E2E route smoke checks
 - Deployed on Vercel at heyimfuaad.is-a.dev
 
@@ -26,8 +26,8 @@ Stack: Next.js, React, TypeScript, Tailwind CSS, MDX, Prisma, Vercel.
 
 ## What I measured
 
-- Lighthouse (homepage, mobile, local production build, Dec 31, 2026): accessibility 100/100, LCP 1.0s, CLS 0, TBT 300ms. The dated audit JSON is published with the project results on the live site.
-- E2E scope: route smoke checks for `/`, `/portfolio`, `/resume`, `/contact`, `/cv`; contact happy-path with mocked `/api/contact`; résumé/CV PDF link and response validation.
+- Lighthouse (homepage, mobile, local production build, Dec 31, 2026): accessibility 100/100, performance 76/100, LCP 1.0s, CLS 0, TBT 1,190 ms. The dated audit JSON is published with the project results on the live site.
+- E2E scope: route smoke checks for the public pages, case studies, and blog posts; contact happy-path with mocked `/api/contact`; résumé/CV PDF link and response validation.
 
 ## Limits
 
@@ -57,6 +57,8 @@ corepack pnpm exec playwright install chromium
 corepack pnpm e2e
 ```
 
+Stop `pnpm dev` first. Next.js will not start a second dev server in this directory. Local e2e defaults to port `3200` (`PLAYWRIGHT_PORT` overrides it) so it does not reuse whatever is already bound to `3000`.
+
 Optional debug commands:
 
 ```bash
@@ -70,7 +72,7 @@ corepack pnpm e2e:report
 - `/` home
 - `/portfolio` project index
 - `/resume` resume page
-- `/api/mock-ai` public portfolio assistant
+- `/api/chat` public portfolio assistant
 - `/api/ai` authenticated provider-backed assistant/admin endpoint
 - `/api/contact` contact endpoint
 

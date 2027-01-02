@@ -1,6 +1,6 @@
 # Security Audit Status
 
-**Last updated:** August 25, 2026
+**Last updated:** January 2, 2027
 **Scope:** Portfolio API routes, proof media, and deployment-facing documentation
 
 This file is the current security audit summary. Operational setup and endpoint details live in [docs/SECURITY_CONFIG.md](docs/SECURITY_CONFIG.md) and [docs/API.md](docs/API.md).
@@ -14,13 +14,13 @@ This file is the current security audit summary. Operational setup and endpoint 
 | `/api/chat` public TinyLlama chat | Hardened | Same-origin check, per-IP rate limit, strict Zod body schema (no client system prompts), concurrency cap, timeouts, circuit breaker, curated-first answers, and link allowlisting in the UI. Covered by `app/api/chat/route.test.ts`. |
 | `/api/upload` Blob operations | Fixed | `POST`, `GET`, and `DELETE` require the admin Bearer token before Blob operations run. |
 | Proof media | Fixed | Project proof media is covered by asset existence tests and cannot include `pending` entries. |
-| Error and loading states | Fixed | Custom `loading`, `error`, and `not-found` app states are covered by tests. |
+| Error and not-found states | Fixed | Custom `error` and `not-found` app states are covered by `app/error-states.test.tsx`. There is no root `loading.tsx`, so no-JS visitors still receive the real page. |
 
 ## Remaining Risk
 
-Contact form submission rate limiting is still application-local unless backed by the deployed platform configuration. Keep it in the security checklist and verify production behavior during release checks.
+Contact and chat rate limits use Redis when `REDIS_URL` is set, and fall back to in-memory counters on each instance when Redis is unset or down. Confirm `REDIS_URL` in the deployed environment if shared limits are required.
 
-The `/api/chat` rate limit is also per instance. The public chat no longer calls a model in production, so it can't invent details about Fuaad or follow prompt-injection instructions. The TinyLlama experiment still can when enabled outside production.
+The public chat no longer calls a model in production, so it can't invent details about Fuaad or follow prompt-injection instructions. The TinyLlama experiment still can when enabled outside production.
 
 ## Verification Commands
 

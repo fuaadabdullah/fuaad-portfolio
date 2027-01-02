@@ -9,7 +9,7 @@ export const abstainReply =
 const greetingReply =
   "I can walk you through Fuaad's projects, tech stack, services, or background. Start with a project like AyahOS, RIZZK, ShopMindAI, Elbey Projects, GradeM8, or the portfolio site.";
 
-function normalizePrompt(prompt: string) {
+function normalizePrompt(prompt: string): string {
   return prompt.toLowerCase().trim();
 }
 
@@ -22,7 +22,7 @@ const faqMatchers = faq.map((entry) => ({
   })),
 }));
 
-export function findFaqEntry(prompt: string) {
+export function findFaqEntry(prompt: string): string | undefined {
   const normalizedPrompt = normalizePrompt(prompt);
   let bestMatch: { triggerLength: number; answer: string } | null = null;
 
@@ -61,7 +61,7 @@ const techAliases: [RegExp, string][] = [
   [/\bpostgres\b/g, "postgresql"],
 ];
 
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Names that are also everyday words ("how would he react?") only count alongside tech wording
 const ambiguousTech = new Set(["react", "azure", "framer"]);
@@ -89,11 +89,11 @@ const techIndex = (() => {
     .map(([key, entry]) => ({ key, pattern: new RegExp(`(^|[^\\w.-])${escapeRegExp(key)}(?![\\w-])`), ...entry }));
 })();
 
-const joinNames = (names: string[]) =>
+const joinNames = (names: string[]): string =>
   names.length <= 2 ? names.join(" and ") : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 
 /** Which projects use the technologies a question names, stated only from project data. */
-function getTechReply(normalizedPrompt: string) {
+function getTechReply(normalizedPrompt: string): string | null {
   let text = normalizedPrompt;
   for (const [pattern, replacement] of techAliases) text = text.replace(pattern, replacement);
 
@@ -115,16 +115,16 @@ function getTechReply(normalizedPrompt: string) {
 }
 
 /** Curated answer for greetings and known topics, or null when nothing matches. */
-export function getCuratedReply(prompt: string) {
+export function getCuratedReply(prompt: string): string | null {
   const normalizedPrompt = normalizePrompt(prompt);
 
   const faqAnswer = findFaqEntry(normalizedPrompt);
-  if (faqAnswer) {
+  if (faqAnswer !== undefined) {
     return faqAnswer;
   }
 
   const techReply = getTechReply(normalizedPrompt);
-  if (techReply) {
+  if (techReply !== null) {
     return techReply;
   }
 
@@ -146,6 +146,6 @@ export function getCuratedReply(prompt: string) {
   return null;
 }
 
-export function getKnowledgeReply(prompt: string) {
+export function getKnowledgeReply(prompt: string): string {
   return getCuratedReply(prompt) ?? abstainReply;
 }

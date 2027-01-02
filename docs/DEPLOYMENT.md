@@ -46,7 +46,7 @@ git push origin main
 pnpm add -g vercel
 
 # Deploy from your project directory
-cd /Users/fuaadabdullah/Downloads/fuaad-portfolio-starter
+cd fuaad-portfolio
 vercel
 
 # Follow the prompts:
@@ -104,77 +104,15 @@ Value: cname.vercel-dns.com
 1. Click **"Save"**
 1. Redeploy to apply changes (go to **Deployments** → click **"•••"** → **"Redeploy"**)
 
-### 3.4 Set Up Vercel KV (Redis Caching)
+### 3.4 Set Up Redis (optional cache and rate limits)
 
-The portfolio includes AI chat functionality with Redis caching for improved performance and cost efficiency.
+The app talks to Redis through `REDIS_URL` using the `redis` client. Vercel KV REST variables are unused. `./setup-redis.sh` checks that `REDIS_URL` is present in Vercel.
 
-#### Option A: Automatic Setup (Recommended)
+1. Provision a Redis instance reachable from Vercel.
+2. Set `REDIS_URL` for Production and Preview.
+3. Redeploy.
 
-Run the included setup script:
-
-```bash
-# Make sure you're in the project directory
-cd fuaad-portfolio
-
-# Run the KV setup helper
-./setup-vercel-kv.sh
-```
-
-This script will:
-
-- ✅ Verify Vercel CLI installation and authentication
-- 📦 Create the KV database (`portfolio-ai-cache`)
-- 🔍 Check environment variables
-- 🧪 Test KV connectivity
-
-#### Option B: Manual Setup
-
-1. **Create KV Database:**
-
-   ```bash
-   # Install Vercel CLI if not already installed
-   pnpm add -g vercel
-
-   # Login to Vercel
-   vercel login
-
-   # Create KV database
-   vercel kv create portfolio-ai-cache
-   ```
-
-2. **Verify KV Integration:**
-
-   - KV environment variables are automatically set by Vercel:
-     - `KV_REST_API_URL`
-     - `KV_REST_API_TOKEN`
-     - `KV_URL`
-
-3. **Test KV Connection:**
-
-   ```bash
-   # The setup script includes a test, or run manually:
-   node -e "
-   import { kv } from '@vercel/kv';
-   async function test() {
-     try {
-       await kv.set('test:key', 'Hello KV!', { ex: 60 });
-       const value = await kv.get('test:key');
-       console.log('KV test:', value);
-       await kv.del('test:key');
-     } catch (error) {
-       console.log('KV error:', error.message);
-     }
-   }
-   test();
-   "
-   ```
-
-#### KV Configuration Details
-
-- **Database ID**: `portfolio-ai-cache`
-- **TTL**: 1 hour for cached AI responses
-- **Usage**: Automatically caches AI chat responses to reduce API costs
-- **Free Tier**: 30,000 commands/month included
+If `REDIS_URL` is unset or Redis is down, chat cache and rate limits fall back to in-memory stores on each instance.
 
 ## Step 4: Configure Supabase Database
 

@@ -54,7 +54,7 @@ export function canExecute(provider: string): boolean {
     case 'OPEN':
       if (now >= breaker.nextAttemptTime) {
         breaker.state = 'HALF_OPEN';
-        console.log(`🔄 Circuit breaker for ${provider} entering HALF_OPEN state`);
+        console.debug(`Circuit breaker for ${provider} entering HALF_OPEN state`);
         return true;
       }
       return false;
@@ -69,7 +69,7 @@ export function recordSuccess(provider: string): void {
   const breaker = circuitBreakers[provider];
   breaker.failures = 0;
   breaker.state = 'CLOSED';
-  console.log(`✅ Circuit breaker for ${provider} reset to CLOSED state`);
+  console.debug(`Circuit breaker for ${provider} reset to CLOSED state`);
 }
 
 export function recordFailure(provider: string): void {
@@ -84,7 +84,7 @@ export function recordFailure(provider: string): void {
   if (breaker.state === 'HALF_OPEN' || breaker.failures >= CIRCUIT_BREAKER_CONFIG.failureThreshold) {
     breaker.state = 'OPEN';
     breaker.nextAttemptTime = now + CIRCUIT_BREAKER_CONFIG.recoveryTimeout;
-    console.log(`🚫 Circuit breaker for ${provider} opened due to ${breaker.failures} failures`);
+    console.warn(`Circuit breaker for ${provider} opened due to ${breaker.failures} failures`);
   }
 }
 
@@ -98,7 +98,7 @@ export async function callProviderWithCircuitBreaker(
   fallbackResponse: string
 ): Promise<string> {
   if (!canExecute(provider)) {
-    console.log(`🚫 Circuit breaker for ${provider} is OPEN, using fallback`);
+    console.warn(`Circuit breaker for ${provider} is OPEN, using fallback`);
     return fallbackResponse;
   }
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-async function loadCache() {
+async function loadCache(): Promise<typeof import("./cache")> {
   vi.resetModules();
   return import("./cache");
 }

@@ -3,9 +3,10 @@ import { callProviderWithCircuitBreaker } from '../circuit-breaker';
 import { AI_CONFIG } from '../config';
 import { SYSTEM_PROMPT } from '../prompts';
 import { getMockResponse } from '../fallback';
+import { presentEnv } from '@/lib/present';
 
 export async function callHuggingFaceAPI(prompt: string): Promise<string> {
-  if (!process.env.HUGGINGFACE_API_KEY) {
+  if (!presentEnv(process.env.HUGGINGFACE_API_KEY)) {
     console.warn('Hugging Face API key not configured');
     return getMockResponse(prompt);
   }
@@ -36,17 +37,10 @@ export async function callHuggingFaceAPI(prompt: string): Promise<string> {
         throw new Error(`Hugging Face API error: ${response.status}`);
       }
 
-      const data = await response.json();
+      const data: unknown = await response.json();
+      let reply = readHuggingFaceReply(data);
 
-      // Handle different response formats
-      let reply = '';
-      if (Array.isArray(data) && data.length > 0) {
-        reply = data[0].generated_text || '';
-      } else if (data.generated_text) {
-        reply = data.generated_text;
-      }
-
-      if (!reply) {
+      if (reply === "") {
         throw new Error('No valid response from Hugging Face');
       }
 
@@ -66,4 +60,16 @@ export async function callHuggingFaceAPI(prompt: string): Promise<string> {
     },
     getMockResponse(prompt) // Fallback if circuit breaker is open
   );
+}
+
+function readGeneratedText(value: unknown): string {
+  if (typeof value !== "object" || value === null || !("generated_text" in value)) return "";
+  return typeof value.generated_text === "string" ? value.generated_text : "";
+}
+
+function readHuggingFaceReply(data: unknown): string {
+  if (Array.isArray(data) && data.length > 0) {
+    return readGeneratedText(data[0]);
+  }
+  return readGeneratedText(data);
 }

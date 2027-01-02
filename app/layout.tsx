@@ -10,8 +10,8 @@ import JsonLd from '@/components/JsonLd';
 import { personJsonLd } from '@/lib/seo';
 
 const siteUrl = "https://heyimfuaad.is-a.dev";
-const siteTitle = "Fuaad Abdullah | Software Developer & Georgia State Undergraduate";
-const siteDescription = "Software projects, AI tools, client services, and current undergraduate studies. Explore the professional portfolio of Fuaad Abdullah.";
+const siteTitle = "Fuaad Abdullah | Economics × Engineering";
+const siteDescription = "Software for markets, automation, and AI. Economics undergraduate at Georgia State, building fintech and AI products in Atlanta.";
 const headingFont = Manrope({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const bodyFont = Source_Sans_3({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <html lang="en" dir="ltr">
       <body className={`${headingFont.variable} ${bodyFont.variable} antialiased`}>

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Fuaad Edition | Fuaad Abdullah",
   description: "A personal introduction to Fuaad Abdullah: software, quantitative thinking, projects, and the places that shaped his perspective.",
   alternates: { canonical: "/fuaad" },
-  openGraph: { url: "/fuaad" },
+  openGraph: { url: "/fuaad", images: ["/opengraph-image"] },
 };
 
 const work = [
@@ -21,9 +21,9 @@ const paths = [
   { label: "SCHOOLS", title: "Curiosity meets rigor.", copy: "Georgia State University undergraduate exploring statistics, economics, and software through study and building.", href: "/cv", action: "Academic profile" },
 ];
 
-export default function FuaadEditionPage() {
+export default function FuaadEditionPage(): React.JSX.Element {
   return (
-    <main className="min-h-screen bg-[#0d0e12] text-[#f5eff2]">
+    <div className="min-h-screen bg-[#0d0e12] text-[#f5eff2]">
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#493b4c] pb-7">
           <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d9b9d9]">Fuaad / An introduction</div>
@@ -61,6 +61,6 @@ export default function FuaadEditionPage() {
         </section>
         <section className="flex flex-wrap items-end justify-between gap-7 rounded-2xl border border-[#715678] bg-[#211a27] p-8 md:p-12"><div><p className="text-xs uppercase tracking-[.25em] text-[#d9b9d9]">04 / Contact</p><h2 className="mt-4 font-serif text-4xl md:text-5xl">Let's build something useful.</h2><p className="mt-4 text-sm text-[#c8bbcd]">Projects, recruiting, or academic conversations.</p></div><a href="mailto:ayahos.dev@gmail.com" className="rounded-lg bg-[#e8d5e8] px-6 py-3 text-sm font-semibold text-[#1a1420]">Email me ↗</a></section>
       </div>
-    </main>
+    </div>
   );
 }

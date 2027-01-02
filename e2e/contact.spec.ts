@@ -14,12 +14,12 @@ test("contact form submits and shows success state", async ({ page }) => {
 
   await page.goto("/contact");
 
-  await page.getByLabel("Name").fill("Playwright Tester");
-  await page.getByLabel("Email").fill("playwright@example.com");
-  await page.getByLabel("Message").fill("Please share next steps for a discovery call.");
+  await page.getByRole("textbox", { name: /^Name/ }).fill("Playwright Tester");
+  await page.getByRole("textbox", { name: /^Email/ }).fill("playwright@example.com");
+  await page.getByRole("textbox", { name: /^Message/ }).fill("Please share next steps for a discovery call.");
 
-  await expect(page.getByLabel("Name")).toHaveValue("Playwright Tester");
-  await expect(page.getByLabel("Email")).toHaveValue("playwright@example.com");
+  await expect(page.getByRole("textbox", { name: /^Name/ })).toHaveValue("Playwright Tester");
+  await expect(page.getByRole("textbox", { name: /^Email/ })).toHaveValue("playwright@example.com");
 
   const contactResponsePromise = page.waitForResponse((response) => {
     return response.url().includes("/api/contact") && response.request().method() === "POST";

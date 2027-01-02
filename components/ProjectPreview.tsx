@@ -17,7 +17,7 @@ export default function ProjectPreview({
    * twice.
    */
   decorative?: boolean;
-}) {
+}): React.JSX.Element {
   const screenshot =
     project.image ??
     project.proofMedia?.find(
@@ -44,6 +44,8 @@ export default function ProjectPreview({
       height={screenshot.height}
       sizes={sizes}
       priority={priority}
+      loading={priority ? "eager" : undefined}
+      fetchPriority={priority ? "high" : undefined}
     />
   );
 }

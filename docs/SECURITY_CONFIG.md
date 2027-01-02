@@ -51,15 +51,16 @@ curl -H "Authorization: Bearer $ADMIN_TOKEN" \
 
 ## Rate Limiting
 
-Contact submission rate limiting is currently application-local in memory.
+Contact and chat rate limits use Redis when `REDIS_URL` is set.
 
-**Limits:** 
-- 5 submissions per IP address per 24 hours
-- The counter resets when the runtime restarts
+**Limits:**
+- Contact: 5 submissions per IP address per 24 hours
+- Chat: 10 requests per IP address per minute
+- If Redis is unset or unreachable, each instance keeps an in-memory counter
 
-**Hardening backlog:**
-- Move contact rate limiting to a persistent shared store before treating it as abuse-resistant across deployments or multiple regions
-- Keep local fallback behavior for development and provider outages
+**Requirements:**
+- Set `REDIS_URL` in the deployed environment for shared limits across instances
+- Keep the in-memory fallback for local development and Redis outages
 
 ## Endpoint Reference
 
@@ -117,6 +118,8 @@ Submit a new contact form.
 }
 ```
 
+**Origin:** browsers must send a matching `Origin` header; missing or foreign origins get `403`
+
 **Rate Limit:** 5 per 24 hours per IP
 
 **Returns (201):**
@@ -136,7 +139,7 @@ The public chat UI uses `/api/chat`, which does not call paid upstream providers
 
 Controls:
 - Same-origin only: requests without a matching `Origin` header get `403`
-- 10 requests per minute per client IP (in memory, per instance)
+- 10 requests per minute per client IP (Redis when `REDIS_URL` is set, otherwise in memory per instance)
 - Zod-validated body: at most 5 messages, `user`/`assistant` roles only, length caps, 16 KB body limit
 - Replies come only from site data; questions it doesn't answer get a fixed abstention
 - No model runs in production: the TinyLlama experiment flag is ignored when `VERCEL_ENV=production`
@@ -199,6 +202,6 @@ Blob upload, list, and delete operations are admin-only.
 - Token-based, not request-based limiting
 - Check client IP isn't being shared (corporate proxy, VPN)
 
-**KV Connection Issues**
-- Contact rate limiting does not currently depend on KV
-- If persistent rate limiting is added later, document the required environment variables and fallback behavior here
+**Redis Connection Issues**
+- Set `REDIS_URL` for shared cache and rate limits
+- If Redis is down, the app falls back to in-memory stores on each instance

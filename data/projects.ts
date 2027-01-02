@@ -819,7 +819,7 @@ Educational model with illustrative parameters \u2014 not actuarial advice. Ther
       "Production-ready portfolio built with accessibility, performance, and SEO in mind.",
     description: `A modern, performant portfolio website showcasing projects, services, and professional experience. Built with Next.js 16 using the App Router for optimal performance and SEO. The site features a fully integrated blog system, dynamic service listings, and a downloadable PDF resume.
 
-Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2026, local production build) scored accessibility 100/100 with LCP 1.0s and CLS 0 — dated audit artifacts are published alongside the project results. Deployed on Vercel with automatic CI/CD integration for seamless updates.`,
+Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2026, local production build) scored accessibility 100/100 with LCP 1.0s and CLS 0 — dated audit artifacts are published alongside the project results. Deployed on Vercel.`,
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX", "Vercel"],
     links: {
       live: "https://heyimfuaad.is-a.dev",
@@ -836,7 +836,7 @@ Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2
         label: "LCP · homepage, mobile",
         value: "1.0s",
         sourceLabel: "same audit · CLS 0",
-        timeframe: "TBT 300ms",
+        timeframe: "TBT 1,190 ms",
         proof: { href: "/proofs/lighthouse-home-mobile-2026-12-31.json", label: "audit JSON" },
       },
       {
@@ -904,7 +904,7 @@ Designed with a mobile-first approach; latest Lighthouse mobile audit (Dec 31, 2
     tradeoffs:
       "Prioritized accessibility, performance, and SEO over flashy animations or complex interactions. Chose a content-focused design that loads instantly rather than feature-rich experiences that might compromise speed or usability.",
     impact:
-      "Latest audit (Lighthouse 13.9, Dec 31 2026, mobile emulation against a local production build): homepage accessibility 100/100, LCP 1.0s, CLS 0, performance 76/100 in a CPU-constrained sandbox that inflates total blocking time versus live Vercel (the Aug 2026 live audit scored performance 89/100); audit JSONs are published in /proofs/. I track inquiries that arrive through the contact form but can't cleanly attribute them to search visibility, so I don't claim the site \"generates\" opportunities.",
+      "Latest audit (Lighthouse, Dec 31 2026, mobile emulation against a local production build): homepage accessibility 100/100, LCP 1.0s, CLS 0, performance 76/100, TBT 1,190 ms. The dated audit JSON is published in /proofs/. I track inquiries that arrive through the contact form but can't cleanly attribute them to search visibility, so I don't claim the site \"generates\" opportunities.",
   },
 ];
 

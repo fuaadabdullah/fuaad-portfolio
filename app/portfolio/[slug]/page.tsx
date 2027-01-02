@@ -13,13 +13,14 @@ import AtScalePlan from "@/components/case-study/AtScalePlan";
 import GoblinCaseStudy from "@/components/case-study/GoblinCaseStudy";
 import ResultsAndChallenges from "@/components/case-study/ResultsAndChallenges";
 import DemoVideo from "@/components/DemoVideo";
+import { present, presentList } from "@/lib/present";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
 // Generate static params for all projects
-export async function generateStaticParams() {
+export async function generateStaticParams(): Promise<{ slug: string; }[]> {
   return projects.map((project) => ({
     slug: project.slug,
   }));
@@ -44,18 +45,18 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       url: `/portfolio/${slug}`,
       title: `${project.title} — Fuaad Abdullah`,
       description: project.tagline,
-      images: project.image ? [project.image.src] : ["/og-default.png"],
+      images: [`/portfolio/${slug}/opengraph-image`],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} — Fuaad Abdullah`,
       description: project.tagline,
-      images: project.image ? [project.image.src] : ["/og-default.png"],
+      images: [`/portfolio/${slug}/twitter-image`],
     },
   };
 }
 
-export default async function ProjectPage({ params }: ProjectPageProps) {
+export default async function ProjectPage({ params }: ProjectPageProps): Promise<React.JSX.Element> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
 
@@ -100,14 +101,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <p className="text-xl text-white/80 mb-6">{project.tagline}</p>
 
         {/* Meta info */}
-        {(project.timeline || project.role) && (
+        {(present(project.timeline) || present(project.role)) && (
           <div className="flex flex-wrap gap-6 text-sm text-white/60 mb-6">
-            {project.timeline && (
+            {present(project.timeline) && (
               <div>
                 <span className="font-medium text-white/80">Timeline:</span> {project.timeline}
               </div>
             )}
-            {project.role && (
+            {present(project.role) && (
               <div>
                 <span className="font-medium text-white/80">Role:</span> {project.role}
               </div>
@@ -117,7 +118,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {/* Project links */}
         <div className="flex flex-wrap gap-3">
-          {project.links?.live && (
+          {present(project.links?.live) && (
             <a
               href={project.links.live}
               {...(project.links.live.startsWith("/")
@@ -152,7 +153,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.demoOfflineNote}
             </a>
           )}
-          {project.links?.source && (
+          {present(project.links?.source) && (
             <a
               href={project.links.source}
               target="_blank"
@@ -179,35 +180,35 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </nav>
       <div className="project-preview mb-12"><ProjectPreview project={project} priority sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)" /></div>
 
-      {(project.problem || project.audienceAndStakes || project.approach || project.tradeoffs || project.impact || (project.learnings && project.learnings.length > 0)) && (
+      {(present(project.problem) || present(project.audienceAndStakes) || present(project.approach) || present(project.tradeoffs) || present(project.impact) || presentList(project.learnings)) && (
         <section className="mb-12" id="problem">
           <h2 className="text-2xl font-semibold mb-6 text-[var(--color-accent)]">Problem framing & decision process</h2>
           <div className="space-y-8">
-            {project.problem && (
+            {present(project.problem) && (
               <div>
                 <h3 className="text-lg font-medium mb-2 text-white">Problem / Research Question</h3>
                 <p className="text-white/80 leading-relaxed">{project.problem}</p>
               </div>
             )}
-            {project.audienceAndStakes && (
+            {present(project.audienceAndStakes) && (
               <div>
                 <h3 className="text-lg font-medium mb-2 text-white">Why This Problem Matters</h3>
                 <p className="text-white/80 leading-relaxed">{project.audienceAndStakes}</p>
               </div>
             )}
-            {project.approach && (
+            {present(project.approach) && (
               <div>
                 <h3 className="text-lg font-medium mb-2 text-white">Approach / Decision Process</h3>
                 <p className="text-white/80 leading-relaxed">{project.approach}</p>
               </div>
             )}
-            {project.tradeoffs && (
+            {present(project.tradeoffs) && (
               <div>
                 <h3 className="text-lg font-medium mb-2 text-white">Tradeoffs / Alternatives</h3>
                 <p className="text-white/80 leading-relaxed">{project.tradeoffs}</p>
               </div>
             )}
-            {project.learnings && project.learnings.length > 0 && (
+            {presentList(project.learnings) && (
               <div>
                 <h3 className="text-lg font-medium mb-2 text-white">What Changed My Thinking</h3>
                 <ul className="space-y-3">
@@ -301,7 +302,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      {project.architectureDiagram && (
+      {present(project.architectureDiagram) && (
         <section className="mb-12">
           <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">System architecture</h2>
           <p className="mb-6 leading-relaxed text-white/80">{project.architectureDiagram}</p>
@@ -309,7 +310,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      {project.routingSequence && (
+      {present(project.routingSequence) && (
         <section className="mb-12">
           <h2 className="text-2xl font-semibold mb-4 text-[var(--color-accent)]">Provider routing sequence</h2>
           <p className="mb-6 leading-relaxed text-white/80">{project.routingSequence}</p>

@@ -6,7 +6,7 @@ const callHuggingFaceAPI = vi.fn();
 
 vi.mock("./providers/index", () => ({ callOllama, callGeminiAPI, callHuggingFaceAPI }));
 
-async function loadProviders() {
+async function loadProviders(): Promise<typeof import("./providers")> {
   vi.resetModules();
   return import("./providers");
 }

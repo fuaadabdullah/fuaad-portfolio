@@ -12,6 +12,20 @@ const routes = [
   "/blog/building-rizzk",
   "/portfolio/rizzk-calculator",
   "/portfolio/ayah-assistant",
+  "/portfolio/elbey-projects",
+  "/portfolio/gradem8",
+  "/portfolio/shopmind-ai",
+  "/portfolio/actuarial-loss-simulator",
+  "/portfolio/personal-portfolio-site",
+  "/blog/portfolio-v1-release",
+  "/blog/ayah-assistant-release",
+  "/blog/80-20-rule-student-projects",
+  "/blog/performance-tips",
+  "/lore",
+  "/bookkeeping",
+  "/profile",
+  "/tools/rizzk",
+  "/fuaad",
 ];
 
 for (const width of [375, 768, 1440]) {
@@ -20,6 +34,7 @@ for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
       await page.goto(route);
+      await expect(page, route).toHaveTitle(/Fuaad Abdullah/);
       await expect(page.getByRole("heading", { level: 1 }), route).toBeVisible();
       expect(
         await page.evaluate(
@@ -84,7 +99,7 @@ test("contact errors preserve the message and allow retry", async ({
     .fill("I'd like to discuss an engineering role with our team.");
   await page.getByRole("button", { name: /send message/i }).click();
   await expect(
-    page.getByText("Please try again.", { exact: true }),
+    page.getByRole("alert").filter({ hasText: "Please try again." }),
   ).toBeVisible();
   await expect(page.getByLabel(/^Message/)).toHaveValue(
     "I'd like to discuss an engineering role with our team.",

@@ -3,6 +3,7 @@
 import { siteFacts } from '@/data/portfolio_knowledge';
 import { projectContent } from '@/data/site_content';
 import { canExecute, recordFailure, recordSuccess } from './circuit-breaker';
+import { present, presentEnv } from '@/lib/present';
 import { AI_CONFIG } from './config';
 import { notCoveredReply as NOT_COVERED_REPLY } from './knowledge';
 
@@ -51,7 +52,7 @@ let activeGenerations = 0;
 
 export function getOllamaHeaders(): Record<string, string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (AI_CONFIG.OLLAMA.API_KEY) {
+  if (presentEnv(AI_CONFIG.OLLAMA.API_KEY)) {
     headers.Authorization = `Bearer ${AI_CONFIG.OLLAMA.API_KEY}`;
   }
   return headers;
@@ -79,11 +80,24 @@ async function* readTokens(body: ReadableStream<Uint8Array>): AsyncGenerator<str
   let buffer = '';
 
   const parseLine = (line: string): { token?: string; done: boolean } => {
-    const chunk = JSON.parse(line);
-    if (chunk.error) throw new Error(`Ollama error: ${chunk.error}`);
-    // Mark replies cut off by the num_predict limit
-    const token = chunk.done_reason === 'length' ? `${chunk.message?.content ?? ''}…` : chunk.message?.content;
-    return { token, done: Boolean(chunk.done) };
+    const chunk: unknown = JSON.parse(line);
+    if (typeof chunk !== "object" || chunk === null) {
+      throw new Error("Ollama returned a malformed stream line");
+    }
+    if ("error" in chunk && typeof chunk.error === "string" && chunk.error !== "") {
+      throw new Error(`Ollama error: ${chunk.error}`);
+    }
+    const content =
+      "message" in chunk &&
+      typeof chunk.message === "object" &&
+      chunk.message !== null &&
+      "content" in chunk.message &&
+      typeof chunk.message.content === "string"
+        ? chunk.message.content
+        : undefined;
+    const truncated = "done_reason" in chunk && chunk.done_reason === "length";
+    const token = truncated ? `${content ?? ""}…` : content;
+    return { token, done: "done" in chunk && chunk.done === true };
   };
 
   try {
@@ -99,7 +113,7 @@ async function* readTokens(body: ReadableStream<Uint8Array>): AsyncGenerator<str
         if (!line) continue;
 
         const { token, done: finished } = parseLine(line);
-        if (token) yield token;
+        if (present(token)) yield token;
         if (finished) return;
       }
     }
@@ -107,7 +121,7 @@ async function* readTokens(body: ReadableStream<Uint8Array>): AsyncGenerator<str
     const tail = (buffer + decoder.decode()).trim();
     if (tail) {
       const { token, done } = parseLine(tail);
-      if (token) yield token;
+      if (present(token)) yield token;
       if (done) return;
     }
     throw new Error('Ollama stream ended before completion');
@@ -128,7 +142,7 @@ export async function streamTinyLlama(
   { signal, onComplete }: StreamOptions = {}
 ): Promise<ReadableStream<Uint8Array> | null> {
   if (
-    signal?.aborted ||
+    signal?.aborted === true ||
     !isConfigured() ||
     activeGenerations >= MAX_CONCURRENT_GENERATIONS ||
     !canExecute(PROVIDER)
@@ -139,7 +153,7 @@ export async function streamTinyLlama(
   activeGenerations++;
   const upstream = new AbortController();
   let clientGone = false;
-  const onClientAbort = () => {
+  const onClientAbort = (): void => {
     clientGone = true;
     upstream.abort();
   };
@@ -147,7 +161,7 @@ export async function streamTinyLlama(
   const totalTimer = setTimeout(() => upstream.abort(), TOTAL_TIMEOUT_MS);
 
   let released = false;
-  const release = () => {
+  const release = (): void => {
     if (released) return;
     released = true;
     activeGenerations--;
@@ -155,7 +169,7 @@ export async function streamTinyLlama(
     signal?.removeEventListener('abort', onClientAbort);
   };
 
-  const fail = (error: unknown) => {
+  const fail = (error: unknown): void => {
     if (!clientGone) {
       recordFailure(PROVIDER);
       console.warn('TinyLlama generation failed:', error instanceof Error ? error.message : String(error));
@@ -194,7 +208,7 @@ export async function streamTinyLlama(
 
     tokens = readTokens(response.body);
     const first = await tokens.next();
-    if (first.done) throw new Error('Ollama returned an empty reply');
+    if (first.done === true) throw new Error('Ollama returned an empty reply');
     firstToken = first.value;
   } catch (error) {
     fail(error);
@@ -213,7 +227,7 @@ export async function streamTinyLlama(
         const next = pending !== null ? { done: false as const, value: pending } : await tokens.next();
         pending = null;
 
-        if (next.done || reply.length >= MAX_REPLY_CHARS) {
+        if (next.done === true || reply.length >= MAX_REPLY_CHARS) {
           await tokens.return(undefined);
           recordSuccess(PROVIDER);
           release();

@@ -3,7 +3,7 @@
 # Ollama listens on localhost only; Caddy terminates HTTPS and forwards nothing but
 # POST /api/chat requests carrying the shared bearer token.
 #
-# Usage (on the VM):  sudo DOMAIN=ollama.heyimfuaad.me bash setup.sh
+# Usage (on the VM):  sudo DOMAIN=157-151-241-88.sslip.io bash setup.sh
 # Also works as OCI cloud-init user data: set DOMAIN (and optionally OLLAMA_API_KEY) below.
 # Safe to re-run. Without OLLAMA_API_KEY, a token is generated once and kept in /etc/caddy/ollama.env.
 set -euo pipefail
@@ -18,7 +18,7 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 if [[ -z $DOMAIN ]]; then
-  echo "Set DOMAIN to the hostname whose DNS A record points at this VM, e.g. DOMAIN=ollama.heyimfuaad.me" >&2
+  echo "Set DOMAIN to the hostname that resolves to this VM, e.g. DOMAIN=157-151-241-88.sslip.io" >&2
   exit 1
 fi
 

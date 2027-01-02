@@ -11,7 +11,9 @@ export const AI_CONFIG = {
     // Bearer token checked by the Caddy proxy on the Oracle host
     API_KEY: process.env.OLLAMA_API_KEY,
     TIMEOUT: 8000,
-    MODEL: process.env.OLLAMA_MODEL || 'tinyllama:1.1b'
+    MODEL: process.env.OLLAMA_MODEL !== undefined && process.env.OLLAMA_MODEL !== ''
+      ? process.env.OLLAMA_MODEL
+      : 'tinyllama:1.1b'
   },
   GEMINI: {
     URL: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',

@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import ExternalLink from "./ExternalLink";
 import Logo from "./Logo";
 
-export default function Footer() {
+export default function Footer(): React.JSX.Element {
   return (
     <footer
       className="border-t border-[var(--color-border)]"

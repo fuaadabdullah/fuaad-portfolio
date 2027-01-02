@@ -6,13 +6,13 @@ import { aboutPhotos } from "../../data/aboutPhotos";
 
 export const metadata = {
   alternates: { canonical: "/about" },
-  openGraph: { url: "/about" },
+  openGraph: { url: "/about", images: ["/opengraph-image"] },
   title: "About - Fuaad Abdullah",
   description:
     "Economics student working toward actuarial science, trader, and builder connecting disciplined decision-making with real-world software systems and problem-solving.",
 };
 
-export default function AboutPage() {
+export default function AboutPage(): React.JSX.Element {
   return (
     <div className="page-shell space-y-12">
       {/* Intro (photos deferred) */}

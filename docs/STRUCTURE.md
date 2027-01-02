@@ -71,8 +71,8 @@ fuaad-portfolio/
 │   └── images/                  # Images and assets
 │
 ├── scripts/                     # Build & Automation Scripts
-│   ├── capture-rizzk-screenshot.js  # Screenshot automation
-│   ├── generate-resume-pdf.js       # Resume PDF generation
+│   ├── capture-rizzk-screenshot.ts  # Screenshot automation
+│   ├── generate-resume-pdf.ts       # Resume PDF generation
 │   └── process-headshot.js          # Image processing
 │
 ├── config/                      # Configuration Files
@@ -159,9 +159,9 @@ Files served directly from the root:
 
 Node.js scripts for build-time tasks:
 
-- **`generate-resume-pdf.js`**: Convert markdown resume to PDF
+- **`generate-resume-pdf.ts`**: Convert markdown resume to PDF
 - **`process-headshot.js`**: Optimize profile images
-- **`capture-rizzk-screenshot.js`**: Generate project screenshots
+- **`capture-rizzk-screenshot.ts`**: Generate project screenshots
 
 ### `/config` - Configuration
 

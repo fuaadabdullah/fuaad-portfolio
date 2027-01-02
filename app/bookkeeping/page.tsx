@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
@@ -22,11 +21,11 @@ export const metadata: Metadata = {
   description:
     "QuickBooks Online setup, cleanup, and monthly bookkeeping support for small businesses, starting from $300. Free consultation.",
   alternates: { canonical: "/bookkeeping" },
-  openGraph: { url: "/bookkeeping" },
+  openGraph: { url: "/bookkeeping", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
 
-export default function BookkeepingPage(): JSX.Element {
+export default function BookkeepingPage(): React.JSX.Element {
   return (
     <section className="page-shell">
       <PageHeader label="Bookkeeping & QuickBooks" title="Books you can trust">

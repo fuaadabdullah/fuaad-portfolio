@@ -5,7 +5,7 @@ type ContainerProps = {
   className?: string;
 };
 
-export default function Container({ children, className = "" }: ContainerProps) {
+export default function Container({ children, className = "" }: ContainerProps): React.JSX.Element {
   const classes = ["site-container", className]
     .filter(Boolean)
     .join(" ");

@@ -13,7 +13,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   validation?: RegisterOptions;
 }
 
-export function Select({ name, label, options, validation, ...rest }: SelectProps) {
+export function Select({ name, label, options, validation, ...rest }: SelectProps): React.JSX.Element {
   const { register, formState: { errors } } = useFormContext();
   return (
     <div className="mb-4">

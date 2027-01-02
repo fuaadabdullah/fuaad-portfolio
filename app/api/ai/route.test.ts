@@ -7,7 +7,7 @@ vi.mock("@/lib/ai/ip-detection", () => ({
 }));
 
 vi.mock("@/lib/ai/rate-limit", () => ({
-  checkRateLimit: () => ({ allowed: true }),
+  checkRateLimit: async () => ({ allowed: true }),
   getRateLimitConfig: () => ({ maxRequestsPerMinute: 10 }),
 }));
 
@@ -41,7 +41,7 @@ describe("AI API route", () => {
     process.env.ADMIN_TOKEN = adminToken;
   });
 
-  function makeRequest(headers?: HeadersInit) {
+  function makeRequest(headers?: HeadersInit): Request {
     return new Request("http://localhost/api/ai", {
       method: "POST",
       headers: {
@@ -55,7 +55,7 @@ describe("AI API route", () => {
   it("rejects unauthenticated provider-backed assistant requests", async () => {
     const { POST } = await import("./route");
 
-    const response = await POST(makeRequest() as any);
+    const response = await POST(makeRequest());
     const data = await response.json();
 
     expect(response.status).toBe(401);
@@ -67,7 +67,7 @@ describe("AI API route", () => {
     const { POST } = await import("./route");
 
     const response = await POST(
-      makeRequest({ authorization: `Bearer ${adminToken}` }) as any
+      makeRequest({ authorization: `Bearer ${adminToken}` })
     );
     const data = await response.json();
 
@@ -80,7 +80,7 @@ describe("AI API route", () => {
     const { GET } = await import("./route");
 
     const response = await GET(
-      new Request("http://localhost/api/ai", { method: "GET" }) as any
+      new Request("http://localhost/api/ai", { method: "GET" })
     );
 
     expect(response.status).toBe(401);

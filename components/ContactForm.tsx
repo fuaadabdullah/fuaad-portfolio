@@ -2,13 +2,13 @@
 
 import { FormEvent, useRef, useState } from "react";
 
-export default function ContactForm() {
+export default function ContactForm(): React.JSX.Element {
   const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
 
     if (isSubmitting) return;
@@ -47,13 +47,14 @@ export default function ContactForm() {
         }
 
         const fieldMessage = errorData?.details
-          ? Object.values(errorData.details).join(" ")
-          : null;
+          ? Object.values(errorData.details).join(" ") : null;
 
         throw new Error(
-          fieldMessage ||
-            errorData?.error ||
-            `Form submission failed with status ${response.status}`
+          fieldMessage !== null && fieldMessage !== ""
+            ? fieldMessage
+            : typeof errorData?.error === "string" && errorData.error !== ""
+              ? errorData.error
+              : `Form submission failed with status ${response.status}`
         );
       }
 
@@ -139,7 +140,7 @@ export default function ContactForm() {
       </div>
 
       <div className="space-y-3" aria-live="polite">
-        {submitSuccess ? (
+        {submitSuccess !== null && submitSuccess !== "" ? (
           <p
             role="status"
             className="rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
@@ -148,7 +149,7 @@ export default function ContactForm() {
           </p>
         ) : null}
 
-        {submitError ? (
+        {submitError !== null && submitError !== "" ? (
           <p
             role="alert"
             className="rounded-lg border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"

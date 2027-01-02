@@ -7,10 +7,10 @@ import { PrismaClient } from '@prisma/client';
  * Reference: https://www.prisma.io/docs/reference/api-reference/prisma-client-constructor#max-connections-pool-size
  */
 
-const globalForPrisma = global as unknown as { prisma: PrismaClient };
+const globalForPrisma = global as unknown as { prisma?: PrismaClient };
 
 export const prisma =
-  globalForPrisma.prisma ||
+  globalForPrisma.prisma ??
   new PrismaClient({
     log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
   });

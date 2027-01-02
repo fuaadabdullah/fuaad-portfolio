@@ -11,6 +11,7 @@ import {
 import { cvData } from "@/data/cv";
 import Container from "@/components/layout/Container";
 import { nowActivity, type NowActivity } from "@/data/now";
+import { present, presentList } from "@/lib/present";
 
 export const metadata = {
   alternates: { canonical: "/resume" },
@@ -32,11 +33,11 @@ function CardShell({
 }: {
   children: React.ReactNode;
   className?: string;
-}) {
+}): React.JSX.Element {
   return <div className={`document-row ${className}`.trim()}>{children}</div>;
 }
 
-function MultilineText({ text }: { text: string }) {
+function MultilineText({ text }: { text: string }): React.JSX.Element {
   const lines = text.split("\n");
   return (
     <>
@@ -50,13 +51,13 @@ function MultilineText({ text }: { text: string }) {
   );
 }
 
-function MiniCard({ card }: { card: ResumeCard }) {
+function MiniCard({ card }: { card: ResumeCard }): React.JSX.Element {
   return (
     <CardShell className="space-y-1">
       <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400">
         {card.eyebrow}
       </p>
-      {card.title ? <p className="text-zinc-100">{card.title}</p> : null}
+      {present(card.title) ? <p className="text-zinc-100">{card.title}</p> : null}
       <p className="text-zinc-300">
         <MultilineText text={card.body} />
       </p>
@@ -64,7 +65,7 @@ function MiniCard({ card }: { card: ResumeCard }) {
   );
 }
 
-function AcademicDetails({ details }: { details?: AcademicDetail }) {
+function AcademicDetails({ details }: { details?: AcademicDetail }): React.JSX.Element | null {
   if (!details) {
     return null;
   }
@@ -77,31 +78,31 @@ function AcademicDetails({ details }: { details?: AcademicDetail }) {
         </h3>
         <p className="text-sm text-zinc-300">{details.years}</p>
       </div>
-      {details.gpa ? (
+      {present(details.gpa) ? (
         <p className="text-sm text-zinc-300">
           <span className="text-zinc-100">GPA:</span> {details.gpa}
         </p>
       ) : null}
-      {details.coursework?.length ? (
+      {presentList(details.coursework) ? (
         <p className="text-sm text-zinc-300">
           <span className="text-zinc-100">Coursework:</span>{" "}
           {details.coursework.join(" · ")}
         </p>
       ) : null}
-      {details.honors?.length ? (
+      {presentList(details.honors) ? (
         <p className="text-sm text-zinc-300">
           <span className="text-zinc-100">Honors:</span>{" "}
           {details.honors.join(" · ")}
         </p>
       ) : null}
-      {details.notes ? (
+      {present(details.notes) ? (
         <p className="text-sm text-zinc-400">{details.notes}</p>
       ) : null}
     </div>
   );
 }
 
-function RecruiterSignal({ label, value }: { label: string; value: string }) {
+function RecruiterSignal({ label, value }: { label: string; value: string }): React.JSX.Element {
   return (
     <div className="border-l border-[var(--color-border)] py-2 pl-4">
       <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
@@ -112,7 +113,7 @@ function RecruiterSignal({ label, value }: { label: string; value: string }) {
   );
 }
 
-function ExperienceCard({ exp }: { exp: ResumeExperience }) {
+function ExperienceCard({ exp }: { exp: ResumeExperience }): React.JSX.Element {
   return (
     <div className="space-y-3 document-row">
       <div className="flex items-start justify-between gap-3">
@@ -133,7 +134,7 @@ function ExperienceCard({ exp }: { exp: ResumeExperience }) {
   );
 }
 
-function ProjectCard({ project }: { project: ResumeProject }) {
+function ProjectCard({ project }: { project: ResumeProject }): React.JSX.Element {
   return (
     <div className="space-y-4 document-row">
       <div className="space-y-2">
@@ -144,7 +145,7 @@ function ProjectCard({ project }: { project: ResumeProject }) {
             </h3>
             <p className="text-sm text-zinc-300">{project.tagline}</p>
           </div>
-          {project.links?.live ? (
+          {present(project.links?.live) ? (
             <a
               href={project.links.live}
               target="_blank"
@@ -169,7 +170,7 @@ function ProjectCard({ project }: { project: ResumeProject }) {
         </div>
       </div>
 
-      {project.metrics?.length ? (
+      {presentList(project.metrics) ? (
         <div className="grid gap-2 sm:grid-cols-3">
           {project.metrics.map((metric) => (
             <div
@@ -185,7 +186,7 @@ function ProjectCard({ project }: { project: ResumeProject }) {
         </div>
       ) : null}
 
-      {project.bullets?.length ? (
+      {presentList(project.bullets) ? (
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-zinc-300">
           {project.bullets.map((bullet) => (
             <li key={bullet}>{bullet}</li>
@@ -193,7 +194,7 @@ function ProjectCard({ project }: { project: ResumeProject }) {
         </ul>
       ) : null}
 
-      {project.links?.source ? (
+      {present(project.links?.source) ? (
         <div className="flex gap-2 pt-1 text-xs">
           <a
             href={project.links.source}
@@ -216,7 +217,7 @@ function ResumeHero({
 }: {
   header: (typeof resumeData)["header"];
   activity: NowActivity;
-}) {
+}): React.JSX.Element {
   return (
     <section className="space-y-6">
       <div className="space-y-4">
@@ -301,7 +302,7 @@ function ResumeHero({
           Building now
         </p>
         <p className="text-base font-medium">{activity.building}</p>
-        {activity.detail && (
+        {present(activity.detail) && (
           <p className="text-sm text-[var(--color-muted)]">{activity.detail}</p>
         )}
         <p className="text-xs text-[var(--color-muted)]">
@@ -316,7 +317,7 @@ function ResumeSummary({
   summary,
 }: {
   summary: (typeof resumeData)["summary"];
-}) {
+}): React.JSX.Element {
   return (
     <section className="grid items-start gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div className="space-y-4 document-row">
@@ -366,7 +367,7 @@ function ResumeCardGrid({
 }: {
   title: string;
   cards: ResumeCard[];
-}) {
+}): React.JSX.Element {
   return (
     <section className="space-y-4">
       <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
@@ -387,7 +388,7 @@ function EducationSection({
   title: string;
   details?: AcademicDetail;
   cards: ResumeCard[];
-}) {
+}): React.JSX.Element {
   return (
     <section className="space-y-4">
       <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
@@ -409,7 +410,7 @@ function ResumeExperienceSection({
 }: {
   title: string;
   entries: ResumeExperience[];
-}) {
+}): React.JSX.Element {
   return (
     <section className="space-y-4">
       <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
@@ -428,7 +429,7 @@ function ProjectsSection({
 }: {
   title: string;
   items: ResumeProject[];
-}) {
+}): React.JSX.Element {
   return (
     <section className="space-y-4">
       <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
@@ -445,7 +446,7 @@ function ResumeContact({
   contact,
 }: {
   contact: (typeof resumeData)["contact"];
-}) {
+}): React.JSX.Element {
   return (
     <section className="grid items-start gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="space-y-3">
@@ -471,7 +472,7 @@ function ResumeContact({
   );
 }
 
-export default async function ResumePage() {
+export default async function ResumePage(): Promise<React.JSX.Element> {
   const { header, summary, academic, experience, projects, skills, contact } =
     resumeData;
   return (

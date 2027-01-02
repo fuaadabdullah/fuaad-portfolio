@@ -9,7 +9,7 @@ import Script from "next/script";
  * data-* attributes must match the share badge issued by Credly so the
  * script can hydrate the iframe in place.
  */
-export default function CredlyBadge() {
+export default function CredlyBadge(): React.JSX.Element {
   return (
     <>
       <div

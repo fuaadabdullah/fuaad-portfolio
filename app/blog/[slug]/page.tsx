@@ -7,6 +7,7 @@ import { useMDXComponents as getMDXComponents } from "@/mdx-components";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import { BlogCTA } from "@/components/BlogCTA";
+import type { Metadata } from "next";
 
 const categoryColors = {
   essay: "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-border)]",
@@ -14,12 +15,12 @@ const categoryColors = {
   tutorial: "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-border)]",
 };
 
-export async function generateStaticParams() {
+export async function generateStaticParams(): Promise<{ slug: string; }[]> {
   const slugs = getAllSlugs();
   return slugs.map(slug => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -40,12 +41,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       publishedTime: post.date,
       authors: ["Fuaad Abdullah"],
-      images: ["/og-default.png"],
+      images: ["/opengraph-image"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: ["/twitter-image"],
     },
   };
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }): Promise<React.JSX.Element> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 

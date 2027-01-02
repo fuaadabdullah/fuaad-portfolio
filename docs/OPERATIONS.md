@@ -51,9 +51,9 @@
 **Performance Check**
 - [ ] Run [PageSpeed Insights](https://pagespeed.web.dev/) on homepage (`https://heyimfuaad.is-a.dev`)
 - [ ] Verify Core Web Vitals meet thresholds:
-  - **LCP** (Largest Contentful Paint): < 2.5s ✅
-  - **FID** (First Input Delay): < 100ms ✅
-  - **CLS** (Cumulative Layout Shift): < 0.1 ✅
+  - **LCP** (Largest Contentful Paint): < 2.5s
+  - **INP** (Interaction to Next Paint): < 200ms
+  - **CLS** (Cumulative Layout Shift): < 0.1
 
 ### Monthly
 
@@ -81,11 +81,10 @@
 - [ ] Verify responsive design (mobile, tablet, desktop)
 
 **Post-Deployment Validation**
-- [ ] Run [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audit (all scores > 90)
-  - Performance: ≥ 90
-  - Accessibility: 100
-  - Best Practices: ≥ 90
-  - SEO: 100
+- [ ] Run [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) against the production URL
+  - Compare with the dated local audit in `/proofs/` (homepage mobile, Dec 31 2026: performance 76, accessibility 100, best practices 96, SEO 69 because that local run was `noindex`)
+  - Accessibility should stay at 100
+  - Production SEO should be 100 when the page is indexable
 
 **Accessibility Check**
 - [ ] Test keyboard navigation (Tab, Shift+Tab, Enter, Space)
@@ -216,13 +215,13 @@ npx npm-check-updates
 | Metric | Good | Needs Improvement | Poor |
 |--------|------|-------------------|------|
 | **LCP** | ≤ 2.5s | 2.5s - 4.0s | > 4.0s |
-| **FID** | ≤ 100ms | 100ms - 300ms | > 300ms |
+| **INP** | ≤ 200ms | 200ms - 500ms | > 500ms |
 | **CLS** | ≤ 0.1 | 0.1 - 0.25 | > 0.25 |
 
-**Current Status**: ✅ All green (as of last check)
-- LCP: ~2.0s
-- FID: < 50ms
+**Current Status** (homepage mobile lab audit, Dec 31 2026):
+- LCP: 1.0s
 - CLS: 0.0
+- TBT: 1,190 ms (the lab stand-in for interaction cost; see the published JSON)
 
 ---
 

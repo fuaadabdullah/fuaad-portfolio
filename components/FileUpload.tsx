@@ -14,7 +14,7 @@ export function FileUpload({
   accept = "image/*,.pdf",
   maxSize = 5,
   className = ""
-}: FileUploadProps) {
+}: FileUploadProps): React.JSX.Element {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadedFile, setUploadedFile] = useState<{
@@ -23,7 +23,7 @@ export function FileUpload({
     size: number;
   } | null>(null);
 
-  const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>): Promise<void> => {
     const file = event.target.files?.[0];
     if (!file) return;
 
@@ -49,7 +49,7 @@ export function FileUpload({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Upload failed');
+        throw new Error(typeof result.error === 'string' && result.error !== '' ? result.error : 'Upload failed');
       }
 
       setUploadedFile(result);
@@ -77,7 +77,7 @@ export function FileUpload({
         )}
       </div>
 
-      {error && (
+      {error !== null && error !== '' && (
         <div className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">
           {error}
         </div>

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default function ContactPage(): React.JSX.Element {
   const testimonial = testimonials[0];
 
   return (
@@ -63,7 +63,7 @@ export default function ContactPage() {
             </a>
           </div>
 
-          {testimonial ? (
+          {testimonial !== undefined ? (
             <figure className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
               <blockquote className="text-lg font-medium text-white">
                 "{testimonial.quote}"

@@ -5,14 +5,14 @@
 ### Page Titles & Descriptions
 All titles and descriptions are natural, human-written, and keyword-rich:
 
-- **Home**: "Finance student at GSU building RIZZK, a risk calculator for day traders..."
-- **Portfolio**: "A few things I've shipped: RIZZK Calculator for day traders, web apps..."
-- **Services**: "Student-friendly consulting packages: UX/UI polish, RIZZK Calculator deployment..."
-- **Resume**: "Finance student at Georgia State University. Built RIZZK Calculator, a risk tool I use in my own trading workflow..."
+- **Home**: "Fuaad Abdullah | Economics × Engineering" — "Software for markets, automation, and AI. Economics undergraduate at Georgia State..."
+- **Portfolio**: "Portfolio — Fuaad Abdullah" — "Selected engineering work in markets, automation, and AI..."
+- **Services**: "Services - Fuaad Abdullah" — website, automation, and QuickBooks packages for small businesses
+- **Resume**: "Resume – Fuaad Abdullah" — economics student working toward actuarial science and building trading, automation, and AI tools
 
 ### Open Graph Tags
 - ✅ All pages have OG tags
-- ✅ Image: 1200x630px PNG (`/og-default.png`)
+- ✅ Image: 1200x630px (`/opengraph-image`; case studies use `/portfolio/[slug]/opengraph-image`)
 - ✅ Proper alt text for images
 - ✅ Site URL, locale, and type specified
 
@@ -32,8 +32,8 @@ All titles and descriptions are natural, human-written, and keyword-rich:
 2. Enter your URL: `https://heyimfuaad.is-a.dev`
 3. Click "Preview card"
 4. Verify the card displays correctly with:
-   - Title: "Fuaad Abdullah — Portfolio"
-   - Description: "Economics student building disciplined tools..."
+   - Title: "Fuaad Abdullah | Economics × Engineering"
+   - Description: "Software for markets, automation, and AI..."
    - Image: OG image renders
 
 **Note**: You may need to apply for Twitter/X developer access first. Alternative: Use the meta tag debugger below.
@@ -102,7 +102,7 @@ After you've added verification file:
 
 ### ✅ Technical Checklist
 - [ ] `metadataBase` is set to production URL
-- [ ] OG image path is absolute (`/og-default.png`)
+- [ ] OG image path is set (`/opengraph-image` or `/portfolio/[slug]/opengraph-image`)
 - [ ] Twitter card type is specified
 - [ ] `lang="en"` attribute on `<html>`
 - [ ] Canonical URLs are correct
@@ -116,11 +116,11 @@ When someone shares `https://heyimfuaad.is-a.dev`:
 ┌────────────────────────────────────┐
 │  [OG Image - Dark background]      │
 │  Fuaad Abdullah                    │
-│  Building disciplined tools...     │
+│  Economics × Engineering           │
 ├────────────────────────────────────┤
-│ Fuaad Abdullah — Portfolio         │
-│ Economics student building           │
-│ disciplined tools for traders...   │
+│ Fuaad Abdullah | Economics × Engineering │
+│ Software for markets, automation,    │
+│ and AI...                            │
 │                                    │
 │ heyimfuaad.is-a.dev                      │
 └────────────────────────────────────┘
@@ -131,9 +131,9 @@ When someone shares `https://heyimfuaad.is-a.dev`:
 ┌────────────────────────────────────┐
 │  [OG Image - 1200x630]             │
 ├────────────────────────────────────┤
-│ Fuaad Abdullah — Portfolio         │
-│ Economics student building           │
-│ disciplined tools for traders...   │
+│ Fuaad Abdullah | Economics × Engineering │
+│ Software for markets, automation,    │
+│ and AI...                            │
 │                                    │
 │ HEYIMFUAAD.IS-A.DEV                      │
 └────────────────────────────────────┘
@@ -150,8 +150,8 @@ When someone shares `https://heyimfuaad.is-a.dev`:
 ## 📝 Common Issues
 
 ### Issue: Image not showing
-- **Solution**: Check image path is absolute `/og-default.png`
-- **Solution**: Verify image exists in `public/` folder
+- **Solution**: Check the page OG image (`/opengraph-image` or `/portfolio/[slug]/opengraph-image`)
+- **Solution**: Verify the generated image route returns a PNG
 - **Solution**: Clear cache using Meta debugger
 
 ### Issue: Old metadata showing

@@ -5,7 +5,7 @@ export default function ProductionObservability({
   observability,
 }: {
   observability: ObservabilitySection;
-}) {
+}): React.JSX.Element {
   return (
     <div>
       <p className="mb-6 leading-relaxed text-white/80">{observability.intro}</p>

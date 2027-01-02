@@ -22,9 +22,9 @@ export default function ExternalLink({
   accessibleName,
   className,
   ...rest
-}: ExternalLinkProps) {
+}: ExternalLinkProps): React.JSX.Element {
   const baseName = accessibleName ?? null;
-  const ariaLabel = baseName ? `${baseName} (opens in a new tab)` : undefined;
+  const ariaLabel = baseName !== null && baseName !== "" ? `${baseName} (opens in a new tab)` : undefined;
   return (
     <a
       href={href}
@@ -35,7 +35,7 @@ export default function ExternalLink({
       {...rest}
     >
       {children}
-      {ariaLabel ? null : (
+      {ariaLabel !== undefined ? null : (
         <span className="sr-only">
           {"\u00a0"}(opens in a new tab)
         </span>

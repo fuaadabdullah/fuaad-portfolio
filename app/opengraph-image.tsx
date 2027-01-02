@@ -18,7 +18,7 @@ const chipStyle = {
   background: "rgba(255,255,255,0.05)",
 } as const;
 
-export default function Image() {
+export default function Image(): ImageResponse {
   return new ImageResponse(
     (
       <div
@@ -112,7 +112,7 @@ export default function Image() {
               color: "rgba(255,255,255,0.62)",
             }}
           >
-            Software Developer • Georgia State Undergraduate
+            Economics × Engineering
           </div>
 
           <div

@@ -3,7 +3,7 @@ import { getMockResponse, MOCK_RESPONSES } from "./fallback";
 import { enrichPrompt, optimizePrompt } from "./prompt-utils";
 
 // Providers receive the enriched prompt, not the raw question
-async function mockReplyFor(question: string) {
+async function mockReplyFor(question: string): Promise<string> {
   return getMockResponse(await enrichPrompt(optimizePrompt(question)));
 }
 

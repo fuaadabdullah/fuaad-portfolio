@@ -23,6 +23,26 @@ export interface BlogPostMetadata {
   tags?: string[];
 }
 
+function asText(value: unknown, fallback: string): string {
+  return typeof value === "string" && value !== "" ? value : fallback;
+}
+
+function asTags(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}
+
+function asDate(value: unknown): string {
+  if (typeof value === "string" && value !== "") return value;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString();
+  return new Date().toISOString();
+}
+
+function asCategory(value: unknown): BlogPostMetadata["category"] {
+  return value === "release-note" || value === "tutorial" || value === "essay" ? value : "essay";
+}
+
 function getFallbackTitle(slug: string): string {
   const words = slug
     .split("-")
@@ -34,7 +54,7 @@ function getFallbackTitle(slug: string): string {
 }
 
 // Ensure blog directory exists
-function ensureBlogDirectory() {
+function ensureBlogDirectory(): void {
   if (!fs.existsSync(postsDirectory)) {
     fs.mkdirSync(postsDirectory, { recursive: true });
   }
@@ -54,12 +74,12 @@ export function getAllPosts(): BlogPostMetadata[] {
 
       return {
         slug,
-        title: data.title || getFallbackTitle(slug),
-        date: data.date || new Date().toISOString(),
-        excerpt: data.excerpt || "",
-        category: data.category || "essay",
-        tags: data.tags || [],
-      } as BlogPostMetadata;
+        title: asText(data.title, getFallbackTitle(slug)),
+        date: asDate(data.date),
+        excerpt: asText(data.excerpt, ""),
+        category: asCategory(data.category),
+        tags: asTags(data.tags),
+      };
     });
 
   // Sort posts by date (newest first)
@@ -82,11 +102,11 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
     return {
       slug,
-      title: data.title || getFallbackTitle(slug),
-      date: data.date || new Date().toISOString(),
-      excerpt: data.excerpt || "",
-      category: data.category || "essay",
-      tags: data.tags || [],
+      title: asText(data.title, getFallbackTitle(slug)),
+      date: asDate(data.date),
+      excerpt: asText(data.excerpt, ""),
+      category: asCategory(data.category),
+      tags: asTags(data.tags),
       content,
     };
   } catch {

@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 export interface FaqItem {
   question: string;
   answer: string;
@@ -8,7 +7,7 @@ export interface FaqItem {
  * FAQ rendered with native <details>/<summary> so every answer is
  * reachable by keyboard and screen reader without JavaScript.
  */
-export default function FaqList({ items }: { items: FaqItem[] }): JSX.Element {
+export default function FaqList({ items }: { items: FaqItem[] }): React.JSX.Element {
   return (
     <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
       {items.map((item) => (

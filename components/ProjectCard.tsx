@@ -5,6 +5,7 @@ import Badge from "./Badge";
 import type { Project } from "@/data/projects";
 import ProjectPreview from "./ProjectPreview";
 import ProjectResultChips from "./ProjectResultChips";
+import { present } from "@/lib/present";
 
 interface ProjectCardProps {
   project: Project;
@@ -14,7 +15,7 @@ interface ProjectCardProps {
 export default function ProjectCard({
   project,
   variant = "default",
-}: ProjectCardProps) {
+}: ProjectCardProps): React.JSX.Element {
   const compact = variant === "compact";
   return (
     <article className={`project-entry${compact ? " project-entry-compact" : ""}`}>
@@ -47,7 +48,7 @@ export default function ProjectCard({
             <Link className="text-link" href={`/portfolio/${project.slug}`}>
               View details <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
-            {project.links?.live && (
+            {present(project.links?.live) && (
               <a
                 className="text-link"
                 href={project.links.live}
@@ -67,7 +68,7 @@ export default function ProjectCard({
                 {project.demoVideo !== undefined ? "Video walkthrough" : "Demo screenshots"}
               </Link>
             )}
-            {project.links?.source && (
+            {present(project.links?.source) && (
               <a
                 className="text-link"
                 href={project.links.source}

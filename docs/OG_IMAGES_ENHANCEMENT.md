@@ -5,26 +5,14 @@ All OG and Twitter images now use advanced `@vercel/og` (ImageResponse API) feat
 
 ## Features Implemented
 
-### ✅ Custom Fonts
-- **Inter Bold (Weight 800-900)** loaded from Google Fonts CDN
-- Provides professional typography matching the site design
-- Font files fetched at edge runtime for optimal performance
-- Stays well under the 500 KB bundle limit (~100-150 KB total)
-
-### ✅ Emojis
-Global images use:
-- 👨🏾‍💻 Developer emoji with name
-- 📊 Chart emoji for data/finance theme
-- 🎓 Graduation cap for student context
-- ⚡ Lightning for Next.js/performance
-- 🐍 Snake for Python
-- ☁️ Cloud for Azure
-- 🌐 Globe for website branding
+### ✅ Typography and branding
+- System UI fonts in the ImageResponse (no remote emoji set)
+- Lime monogram, `heyimfuaad.is-a.dev`, and `Economics × Engineering` on the global cards
+- Per-project cards pull title and tagline from `data/projects.ts`
 
 Portfolio project images use:
-- 📊 Chart emoji for project indicator
-- 🔍 Magnifying glass for "not found" fallback
-- 🌐 Globe for branding footer
+- Inline styles only, because `@vercel/og` drops unsupported Tailwind utilities such as `blur-2xl`
+- A fallback card if the slug is unknown
 
 ### ✅ Tailwind-like Styling
 Advanced CSS features matching Tailwind design patterns:
@@ -65,12 +53,12 @@ All images follow the portfolio's dark theme:
 ```
 app/
 ├── opengraph-image.tsx          # Global OG (1200×630) with emojis, fonts
-├── twitter-image.tsx             # Global Twitter (1200×600) with emojis, fonts
+├── twitter-image.tsx             # Global Twitter (1200×630)
 ├── icon.tsx                      # Favicon (32×32)
 ├── apple-icon.tsx                # Apple touch (180×180)
 └── portfolio/[slug]/
-    ├── opengraph-image.tsx       # Per-project OG with dynamic content
-    └── twitter-image.tsx         # Per-project Twitter with dynamic content
+    ├── opengraph-image.tsx       # Per-project OG (1200×630)
+    └── twitter-image.tsx         # Per-project Twitter (1200×630)
 ```
 
 ## Bundle Size Optimization
@@ -106,10 +94,10 @@ Only supported CSS properties for ImageResponse:
 - Aspect ratio: ~1.91:1 ✅
 
 ### Twitter/X
-- Size: 1200×600 ✅
+- Size: 1200×630 ✅
 - Format: PNG ✅
 - Size limit: <5 MB (actual: ~120 KB) ✅
-- Aspect ratio: 2:1 ✅
+- Aspect ratio: ~1.91:1 ✅
 - Card type: `summary_large_image` ✅
 
 ## Testing Recommendations

@@ -1,4 +1,4 @@
-export default function GoblinArchitectureDiagram() {
+export default function GoblinArchitectureDiagram(): React.JSX.Element {
   const boxFill = "rgba(255,255,255,0.04)";
   const boxStroke = "rgba(255,255,255,0.16)";
   const chipFill = "rgba(52,211,153,0.08)";

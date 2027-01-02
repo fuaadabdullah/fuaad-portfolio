@@ -9,20 +9,21 @@ import GoblinRoutingSequence from "@/components/case-study/GoblinRoutingSequence
 import ProductionObservability from "@/components/case-study/ProductionObservability";
 import AtScalePlan from "@/components/case-study/AtScalePlan";
 import { Project } from "@/data/projects";
+import { present } from "@/lib/present";
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <h2 className="text-2xl font-semibold tracking-tight text-white mb-2">{children}</h2>
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionLabel({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <p className="text-xs uppercase tracking-[0.15em] text-[var(--color-accent)] mb-3">{children}</p>
   );
 }
 
-export default function GoblinCaseStudy({ project }: { project: Project }) {
+export default function GoblinCaseStudy({ project }: { project: Project }): React.JSX.Element {
   return (
     <article className="page-shell case-study">
       {/* Back nav */}
@@ -52,7 +53,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
         <p className="text-xl text-white/70 max-w-2xl mb-8 leading-relaxed">{project.tagline}</p>
 
         <div className="flex flex-wrap gap-4 mb-8">
-          {project.links?.live && (
+          {present(project.links?.live) && (
             <a
               href={project.links.live}
               target="_blank"
@@ -73,7 +74,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
               Live demo
             </a>
           )}
-          {project.links?.source && (
+          {present(project.links?.source) && (
             <a
               href={project.links.source}
               target="_blank"
@@ -96,8 +97,8 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
         </div>
 
         <div className="flex flex-wrap gap-5 mt-6 text-sm text-white/50">
-          {project.timeline && <span><span className="text-white/70">Timeline:</span> {project.timeline}</span>}
-          {project.role && <span><span className="text-white/70">Role:</span> {project.role}</span>}
+          {present(project.timeline) && <span><span className="text-white/70">Timeline:</span> {project.timeline}</span>}
+          {present(project.role) && <span><span className="text-white/70">Role:</span> {project.role}</span>}
         </div>
       </header>
       <nav className="case-toc" aria-label="Case study sections">
@@ -148,19 +149,19 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
           <SectionLabel>Context</SectionLabel>
           <SectionHeading>Problem &amp; approach</SectionHeading>
         </div>
-        {project.problem && (
+        {present(project.problem) && (
           <div>
             <h3 className="text-base font-medium text-white/90 mb-2">Problem</h3>
             <p className="leading-relaxed text-white/70">{project.problem}</p>
           </div>
         )}
-        {project.audienceAndStakes && (
+        {present(project.audienceAndStakes) && (
           <div>
             <h3 className="text-base font-medium text-white/90 mb-2">Audience &amp; stakes</h3>
             <p className="leading-relaxed text-white/70">{project.audienceAndStakes}</p>
           </div>
         )}
-        {project.approach && (
+        {present(project.approach) && (
           <div>
             <h3 className="text-base font-medium text-white/90 mb-2">Approach</h3>
             <p className="leading-relaxed text-white/70">{project.approach}</p>
@@ -169,7 +170,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
       </section>
 
       {/* Architecture */}
-      {project.architectureDiagram && (
+      {present(project.architectureDiagram) && (
         <section className="mb-14">
           <SectionLabel>How it&apos;s built</SectionLabel>
           <SectionHeading>System architecture</SectionHeading>
@@ -179,7 +180,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
       )}
 
       {/* Routing architecture / design */}
-      {project.routingSequence && (
+      {present(project.routingSequence) && (
         <section className="mb-14">
           <SectionLabel>Request lifecycle</SectionLabel>
           <SectionHeading>Provider routing architecture</SectionHeading>
@@ -189,7 +190,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
       )}
 
       {/* Major architectural tradeoff */}
-      {project.tradeoffs && (
+      {present(project.tradeoffs) && (
         <section className="mb-14">
           <SectionLabel>The biggest call</SectionLabel>
           <SectionHeading>Major architectural tradeoff</SectionHeading>
@@ -239,7 +240,7 @@ export default function GoblinCaseStudy({ project }: { project: Project }) {
           </svg>
           Back to Portfolio
         </Link>
-        {project.links?.live && (
+        {present(project.links?.live) && (
           <a
             href={project.links.live}
             target="_blank"

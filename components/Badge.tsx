@@ -1,6 +1,6 @@
 import React from "react";
 
-function clsx(...classes: Array<string | false | null | undefined>) {
+function clsx(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
 }
 
@@ -21,6 +21,6 @@ export default function Badge({
   className?: string;
   variant?: Variant;
   children: React.ReactNode;
-}) {
+}): React.JSX.Element {
   return <span className={clsx(base, variants[variant], className)}>{children}</span>;
 }

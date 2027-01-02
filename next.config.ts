@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Cursor/browser tools sometimes open the IPv6 loopback host. Next blocks
+  // that origin in dev unless it is listed here.
+  allowedDevOrigins: ["localhost", "127.0.0.1", "::1", "[::1]"],
   turbopack: {
     root: __dirname,
   },

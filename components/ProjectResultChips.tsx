@@ -9,7 +9,7 @@ interface ProjectResultChipsProps {
 export default function ProjectResultChips({
   results,
   className,
-}: ProjectResultChipsProps) {
+}: ProjectResultChipsProps): React.JSX.Element {
   return (
     <div
       className={clsx("grid gap-2 sm:grid-cols-3", className)}
@@ -25,7 +25,7 @@ export default function ProjectResultChips({
           <p className="mt-1 text-sm text-white/90">{result.label}</p>
           <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
             {result.sourceLabel}
-            {result.timeframe ? ` · ${result.timeframe}` : ""}
+            {result.timeframe !== undefined && result.timeframe !== "" ? ` · ${result.timeframe}` : ""}
             {result.proof ? (
               <>
                 {" · "}

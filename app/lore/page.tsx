@@ -7,13 +7,13 @@ import { loreChapters, loreFolders, loreQuotes } from "@/data/lore";
 
 export const metadata = {
   alternates: { canonical: "/lore" },
-  openGraph: { url: "/lore" },
+  openGraph: { url: "/lore", images: ["/opengraph-image"] },
   title: "Lore - Fuaad Abdullah",
   description:
     "The story so far: Jeddah to Atlanta, markets to building, economics toward actuarial science. Fuaad Abdullah in chapters.",
 };
 
-export default function LorePage() {
+export default function LorePage(): React.JSX.Element {
   return (
     <div className="page-shell">
       <PageHeader label="The lore" title="Previously, on Fuaad…">
@@ -38,6 +38,9 @@ export default function LorePage() {
               fill
               className="object-cover object-center"
               sizes="(min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
+              priority
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
         ))}

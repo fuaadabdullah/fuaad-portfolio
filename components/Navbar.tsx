@@ -16,7 +16,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-function SocialLinks() {
+function SocialLinks(): React.JSX.Element {
   return (
     <div className="flex items-center gap-5">
       <SocialIcon
@@ -43,7 +43,7 @@ function MobileMenu({
   pathname: string;
   onClose: () => void;
   onNavigate: () => void;
-}) {
+}): React.JSX.Element {
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const previousOverflow = document.documentElement.style.overflow;
@@ -60,7 +60,7 @@ function MobileMenu({
     background.forEach((node) => {
       node.inert = true;
     });
-    function onKeyDown(event: KeyboardEvent) {
+    function onKeyDown(event: KeyboardEvent): void {
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
@@ -69,7 +69,7 @@ function MobileMenu({
       const focusable = panel?.querySelectorAll<HTMLElement>(
         "a[href], button:not([disabled])",
       );
-      if (!focusable?.length) return;
+      if (focusable === undefined || focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -81,8 +81,8 @@ function MobileMenu({
         first.focus();
       }
     }
-    const wide = window.matchMedia("(min-width: 768px)");
-    const onResize = () => {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onResize = (): void => {
       if (wide.matches) onClose();
     };
     wide.addEventListener("change", onResize);
@@ -97,7 +97,7 @@ function MobileMenu({
     };
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-[220] md:hidden">
+    <div className="fixed inset-0 z-[220] lg:hidden">
       <div
         className="absolute inset-0 bg-black/70"
         onClick={onClose}
@@ -147,7 +147,7 @@ function MobileMenu({
   );
 }
 
-export default function Navbar() {
+export default function Navbar(): React.JSX.Element {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -174,7 +174,7 @@ export default function Navbar() {
             <Logo className="h-10 w-10 shrink-0" />
             Hey I&apos;m Fuaad
           </Link>
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-8 lg:flex">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -199,7 +199,7 @@ export default function Navbar() {
             ref={triggerRef}
             type="button"
             onClick={() => setOpen(true)}
-            className="flex h-11 w-11 items-center justify-center md:hidden"
+            className="flex h-11 w-11 items-center justify-center lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls={menuId}

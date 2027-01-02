@@ -1,7 +1,7 @@
 import Card from "./Card";
 
 type Service = { slug: string; title: string; price: string; description: string };
-export default function ServiceCard({ service }: { service: Service }){
+export default function ServiceCard({ service }: { service: Service }): React.JSX.Element {
   return (
     <Card>
       <h2 className="text-lg font-semibold">{service.title}</h2>

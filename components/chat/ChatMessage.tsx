@@ -62,7 +62,7 @@ function parseMarkdownLinks(
     const linkText = normalize(match[1]);
     const linkUrl = getSafeHref(match[2]);
     parts.push(
-      linkUrl ? (
+      linkUrl !== null ? (
         <a
           key={match.index}
           href={linkUrl}
@@ -89,7 +89,7 @@ function parseMarkdownLinks(
   return parts.length > 0 ? parts : normalize(text);
 }
 
-export function ChatMessage({ message }: ChatMessageProps) {
+export function ChatMessage({ message }: ChatMessageProps): React.JSX.Element {
   const isUser = message.from === 'user';
   // Visitors' own wording is left alone; only model output is normalized.
   const text = message.text || '';
