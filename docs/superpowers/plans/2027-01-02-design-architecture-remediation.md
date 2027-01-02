@@ -95,14 +95,14 @@
 - [x] Use the shared template for every project; Ayah-only blocks stay data-gated
 - [x] Shared h1 scale, TOC order Overview → Demo → Problem → Tech stack
 - [x] Unit test the slug page for a non-Ayah project and Ayah
-- [ ] Commit and merge
+- [x] Commit and merge
 
 ### Task 6: Content source of truth
 
-- [ ] CV certifications composed from `credentials.ts`
-- [ ] CV approach sanitizer strips “walkthrough below”
-- [ ] RIZZK resume tech matches projects
-- [ ] Origin story uses Jeddah/Saudi raised everywhere public
+- [x] CV certifications composed from `credentials.ts`
+- [x] CV approach sanitizer strips “walkthrough below”
+- [x] RIZZK resume tech matches projects
+- [x] Origin story uses Jeddah/Saudi raised everywhere public
 - [ ] Commit and merge
 
 ### Task 7: Chrome and a11y

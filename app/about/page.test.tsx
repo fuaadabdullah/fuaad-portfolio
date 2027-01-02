@@ -34,6 +34,12 @@ describe("AboutPage", () => {
     expect(screen.queryByText(/GSU Finance/)).not.toBeInTheDocument();
   });
 
+  it("uses the canonical Saudi-raised, Atlanta-based origin line", () => {
+    render(<AboutPage />);
+    expect(screen.getAllByText(/Saudi raised/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Philadelphia/i)).not.toBeInTheDocument();
+  });
+
   it("uses honest photo captions and the professional portrait", () => {
     render(<AboutPage />);
     expect(

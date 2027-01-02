@@ -1,4 +1,14 @@
+import { certifications, ptinNote } from "@/data/credentials";
 import projects from "@/data/projects";
+
+const linkedInLearningCertifications = [
+  "Excel Quick Tips — LinkedIn Learning (Sep 2025)",
+  "Creating Your Personal Brand — LinkedIn Learning (Oct 2025)",
+] as const;
+
+function formatCertification(certification: (typeof certifications)[number]): string {
+  return `${certification.name} — ${certification.issuer} (${certification.date})`;
+}
 
 export type CvSection = {
   title: string;
@@ -92,13 +102,8 @@ export const cvData = {
   ] as CvSection[],
   projects: selectedProjects,
   certifications: [
-    "Intuit Tax Exam Level 1 — Intuit (Nov 2026)",
-    "QuickBooks Certification Level 1 — Intuit (Nov 2026)",
-    "Intuit Bookkeeping Certification — Intuit (Nov 2026)",
-    "Tax Preparation Training badge — Intuit (Nov 2026)",
-    "Three ProAdvisor CPE certificates — Intuit (Nov 2026)",
-    "PTIN holder (number available on request)",
-    "Excel Quick Tips — LinkedIn Learning (Sep 2025)",
-    "Creating Your Personal Brand — LinkedIn Learning (Oct 2025)",
+    ...certifications.map(formatCertification),
+    ptinNote,
+    ...linkedInLearningCertifications,
   ],
 };
