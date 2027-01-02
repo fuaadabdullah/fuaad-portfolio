@@ -25,7 +25,6 @@ const routes = [
   "/bookkeeping",
   "/profile",
   "/tools/rizzk",
-  "/fuaad",
 ];
 
 for (const width of [375, 768, 1440]) {

@@ -36,6 +36,12 @@ describe("Footer", () => {
     expect(screen.getByRole("navigation", { name: /social links/i })).toBeInTheDocument();
   });
 
+  it("links both the professional profile and the personal about page", () => {
+    render(<Footer />);
+    expect(screen.getByRole("link", { name: "Profile" })).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
+  });
+
   it("announces external social links as opening in a new tab", () => {
     render(<Footer />);
 

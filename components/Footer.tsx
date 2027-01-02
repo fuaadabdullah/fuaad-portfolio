@@ -34,6 +34,7 @@ export default function Footer(): React.JSX.Element {
             <h2 className="eyebrow mb-4">Explore</h2>
             <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
               {[
+                ["/profile", "Profile"],
                 ["/portfolio", "Portfolio"],
                 ["/resume", "Résumé"],
                 ["/about", "About"],

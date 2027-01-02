@@ -54,6 +54,7 @@ describe("HomePage", () => {
     expect(screen.getByRole("link", { name: /start a project/i })).toHaveAttribute("href", bookingLink);
     expect(screen.getByText(/Fuaad built our site in a week, clean and fast\./i)).toBeInTheDocument();
     expect(screen.getByText(/Featured build/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /more about me/i })).toHaveAttribute("href", "/about");
   });
 
   it("shows both availability lanes and the certifications block", async () => {

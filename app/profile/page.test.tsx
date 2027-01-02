@@ -41,6 +41,8 @@ describe("ProfessionalProfile", () => {
     expect(screen.getByRole("link", { name: /Customers/i })).toHaveAttribute("href", "#customers");
     expect(screen.getByRole("link", { name: /Employers/i })).toHaveAttribute("href", "#employers");
     expect(screen.getByRole("link", { name: /Schools/i })).toHaveAttribute("href", "#schools");
+    expect(screen.getByRole("link", { name: /personal story/i })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: /the lore/i })).toHaveAttribute("href", "/lore");
   });
 
   it("shows availability, certifications, and the actuarial study status", () => {

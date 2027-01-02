@@ -44,6 +44,17 @@ export default function ProfilePage(): React.JSX.Element {
             real-world workflows with clear software interfaces, measurable outcomes, and practical engineering.
             I am based in the Atlanta area and currently studying at Georgia State University.
           </p>
+          <p className="text-sm text-[var(--color-muted)]">
+            Read the{" "}
+            <Link href="/about" className="text-link">
+              personal story
+            </Link>
+            {" "}or the longer chapters on{" "}
+            <Link href="/lore" className="text-link">
+              the lore
+            </Link>
+            .
+          </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/portfolio" className="button button-primary">
               Explore engineering projects <ArrowRight size={17} aria-hidden="true" />

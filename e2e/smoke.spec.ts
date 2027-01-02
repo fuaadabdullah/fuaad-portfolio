@@ -25,8 +25,15 @@ const routesToCheck = [
   "/bookkeeping",
   "/profile",
   "/tools/rizzk",
-  "/fuaad",
 ];
+
+test("legacy /fuaad edition redirects to the professional profile", async ({
+  page,
+}) => {
+  await page.goto("/fuaad");
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page.getByRole("heading", { level: 1, name: /Fuaad Abdullah/i })).toBeVisible();
+});
 
 test.describe("Core route smoke", () => {
   for (const route of routesToCheck) {

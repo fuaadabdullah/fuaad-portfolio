@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         destination: "https://heyimfuaad.is-a.dev/:path*",
         permanent: true,
       },
+      // Unlinked /fuaad edition duplicated /profile with a second visual system.
+      {
+        source: "/fuaad",
+        destination: "/profile",
+        permanent: true,
+      },
       // Goblin -> Ayah rename (Dec 2026): keep old case-study/blog URLs working
       {
         source: "/portfolio/goblin-assistant",

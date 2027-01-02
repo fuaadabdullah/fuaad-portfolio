@@ -55,6 +55,7 @@ describe("Lore page", () => {
     expect(metadata.openGraph.url).toBe("/lore");
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://heyimfuaad.is-a.dev/lore");
+    expect(urls).not.toContain("https://heyimfuaad.is-a.dev/fuaad");
   });
 
   it("captions gallery photos honestly and prioritizes only the first image", () => {

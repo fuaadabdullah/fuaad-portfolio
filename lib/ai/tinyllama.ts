@@ -70,7 +70,7 @@ export const SYSTEM_PROMPT = [
   `Projects: ${PROJECT_FACTS}`,
   'Reply in at most 3 sentences and refer to Fuaad in the third person.',
   `If the facts do not answer the question, or it is unrelated to Fuaad's work, reply exactly: "${NOT_COVERED_REPLY}"`,
-  'Never invent details, companies, prices, or URLs. Only link to /portfolio, /about, /services, /resume, /blog, or /contact.',
+  'Never invent details, companies, prices, or URLs. Only link to /profile, /about, /lore, /portfolio, /services, /resume, /blog, or /contact.',
 ].join('\n');
 
 // Parses Ollama's NDJSON stream into content tokens.
