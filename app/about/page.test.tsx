@@ -34,6 +34,15 @@ describe("AboutPage", () => {
     expect(screen.queryByText(/GSU Finance/)).not.toBeInTheDocument();
   });
 
+  it("uses honest photo captions and the professional portrait", () => {
+    render(<AboutPage />);
+    expect(
+      screen.getByRole("img", { name: /Professional portrait of Fuaad Abdullah/i }),
+    ).toHaveAttribute("src", "/fuaad-professional-portrait.jpg");
+    expect(screen.queryByRole("img", { name: /Portrait photo of Fuaad Abdullah/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /Photo of Fuaad Abdullah/i })).not.toBeInTheDocument();
+  });
+
   it("has no accessibility violations", async () => {
     const { container } = render(<AboutPage />);
     const results = await axe(container, {

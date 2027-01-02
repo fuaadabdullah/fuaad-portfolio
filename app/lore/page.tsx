@@ -38,9 +38,7 @@ export default function LorePage(): React.JSX.Element {
               fill
               className="object-cover object-center"
               sizes="(min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
-              priority
-              loading="eager"
-              fetchPriority="high"
+              priority={index === 0}
             />
           </div>
         ))}

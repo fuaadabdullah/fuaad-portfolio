@@ -53,4 +53,20 @@ describe("public media assets", () => {
       }
     }
   });
+
+  it("describes about photos honestly and does not publish the childhood group photo", () => {
+    expect(aboutPhotos.map((photo) => photo.src)).not.toContain("/lore-11.jpg");
+    expect(
+      aboutPhotos.some((photo) => photo.src === "/fuaad-professional-portrait.jpg"),
+    ).toBe(true);
+
+    for (const photo of aboutPhotos) {
+      if (photo.src === "/fuaad-professional-portrait.jpg") {
+        expect(photo.alt).toMatch(/portrait of Fuaad Abdullah/i);
+        continue;
+      }
+      expect(photo.alt).not.toMatch(/Fuaad Abdullah/i);
+      expect(photo.alt.length).toBeGreaterThan(12);
+    }
+  });
 });

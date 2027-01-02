@@ -15,7 +15,7 @@ export const metadata = {
 export default function AboutPage(): React.JSX.Element {
   return (
     <div className="page-shell space-y-12">
-      {/* Intro (photos deferred) */}
+      {/* Intro */}
       <section className="space-y-4">
         <PageHeader
           label="The person behind the work"
@@ -56,10 +56,10 @@ export default function AboutPage(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {aboutPhotos.map((p, i) => (
+      <section className="grid grid-cols-2 md:grid-cols-3 gap-4" aria-label="Photos">
+        {aboutPhotos.map((p) => (
           <div
-            key={i}
+            key={p.src}
             className="relative h-40 md:h-56 lg:h-64 rounded-lg overflow-hidden bg-[color:var(--color-coal)] ring-1 ring-white/10"
           >
             <Image

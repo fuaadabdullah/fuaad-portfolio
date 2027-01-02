@@ -1,14 +1,14 @@
 export const aboutPhotos = [
   {
+    src: "/fuaad-professional-portrait.jpg",
+    alt: "Professional portrait of Fuaad Abdullah",
+  },
+  {
     src: "/lore-10.jpg",
-    alt: "Portrait photo of Fuaad Abdullah (1 of 3)",
+    alt: "Night crowd at a concert, seen from behind under purple stage light",
   },
   {
     src: "/lore-3.jpg",
-    alt: "Photo of Fuaad Abdullah (2 of 3)",
-  },
-  {
-    src: "/lore-11.jpg",
-    alt: "Photo of Fuaad Abdullah (3 of 3)",
+    alt: "Tabby cat resting on a couch",
   },
 ] as const;

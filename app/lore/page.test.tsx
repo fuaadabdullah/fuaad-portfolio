@@ -23,7 +23,19 @@ vi.mock("next/link", () => ({
 }));
 
 vi.mock("next/image", () => ({
-  default: ({ alt }: { alt: string }) => <span role="img" aria-label={alt} />,
+  default: ({
+    alt,
+    priority,
+  }: {
+    alt: string;
+    priority?: boolean;
+  }) => (
+    <span
+      role="img"
+      aria-label={alt}
+      data-priority={priority === true ? "true" : "false"}
+    />
+  ),
 }));
 
 describe("Lore page", () => {
@@ -43,6 +55,21 @@ describe("Lore page", () => {
     expect(metadata.openGraph.url).toBe("/lore");
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://heyimfuaad.is-a.dev/lore");
+  });
+
+  it("captions gallery photos honestly and prioritizes only the first image", () => {
+    render(<LorePage />);
+    expect(
+      screen.getByRole("img", { name: /Professional portrait of Fuaad Abdullah/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("img", { name: /Photo of Fuaad Abdullah/i }),
+    ).not.toBeInTheDocument();
+    const images = screen.getAllByRole("img");
+    const prioritized = images.filter(
+      (image) => image.getAttribute("data-priority") === "true",
+    );
+    expect(prioritized).toHaveLength(1);
   });
 
   it("has no axe violations", async () => {
