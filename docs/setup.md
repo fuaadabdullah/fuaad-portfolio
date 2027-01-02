@@ -105,13 +105,15 @@ curl -sS -X POST "http://localhost:3000/api/contact" \
 	-d '{"name":"Jane Doe","email":"jane@example.com","message":"Hello"}'
 ```
 
-## Generate resume PDF
+## Generate resume and CV PDFs
+
+Start the site, then print the live pages:
 
 ```bash
-pnpm run generate:resume
+pnpm dev
+node scripts/generate-resume-pdf.ts
+node scripts/generate-cv-pdf.ts
 ```
-
-(If unavailable in scripts, run `node scripts/generate-resume-pdf.ts`.)
 
 ## Deploy
 

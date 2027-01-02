@@ -1,12 +1,22 @@
 import { describe, it, expect, vi } from "vitest";
 import { abstainReply } from "@/lib/ai/knowledge";
 
-async function postPrompt(prompt: string): Promise<{ response: Response; data: unknown }> {
+let requestCount = 0;
+
+async function postPrompt(
+  prompt: string,
+  { origin = "http://localhost" }: { origin?: string | null } = {},
+): Promise<{ response: Response; data: unknown }> {
   const { POST } = await import("../mock-ai/route");
+  requestCount += 1;
 
   const request = new Request("http://localhost/api/mock-ai", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "x-forwarded-for": `203.0.113.${requestCount}`,
+      ...(origin !== null && origin !== "" ? { Origin: origin } : {}),
+    },
     body: JSON.stringify({ prompt }),
   });
 
@@ -111,7 +121,11 @@ describe("Mock AI API Route", () => {
         const response = await POST(
           new Request("http://localhost/api/mock-ai", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Origin: "http://localhost",
+              "x-forwarded-for": "203.0.113.250",
+            },
             body,
           })
         );
@@ -133,6 +147,14 @@ describe("Mock AI API Route", () => {
       expect(data).toHaveProperty("reply");
       expect(typeof data.reply).toBe("string");
       expect(data.reply.length).toBeGreaterThan(0);
+    });
+
+    it("rejects requests without a same-origin Origin header", async () => {
+      const missing = await postPrompt("hello", { origin: null });
+      expect(missing.response.status).toBe(403);
+
+      const foreign = await postPrompt("hello", { origin: "https://evil.example" });
+      expect(foreign.response.status).toBe(403);
     });
   });
 });

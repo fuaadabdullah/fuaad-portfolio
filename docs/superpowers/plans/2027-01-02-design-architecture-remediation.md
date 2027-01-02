@@ -103,7 +103,7 @@
 - [x] CV approach sanitizer strips “walkthrough below”
 - [x] RIZZK resume tech matches projects
 - [x] Origin story uses Jeddah/Saudi raised everywhere public
-- [ ] Commit and merge
+- [x] Commit and merge
 
 ### Task 7: Chrome and a11y
 
@@ -112,18 +112,18 @@
 - [x] Resume/CV keep document layout but use token colors where cheap
 - [x] Deduplicate the worst `.surface` / `.contact-panel` repeats if safe
 - [x] Browser-check chat on mobile home
-- [ ] Commit and merge
+- [x] Commit and merge
 
 ### Task 8: Ops and leftovers
 
-- [ ] Health checks `content/blog` and returns 503 if unreadable; document `/api/health`
-- [ ] Mock-ai origin + rate limit; update tests with Origin header
-- [ ] `lib/blog.ts` stops mkdir on read
-- [ ] Delete leftover `.cjs` generators and `simple-test.js`
-- [ ] Remove unused `framer-motion`
-- [ ] Refresh STRUCTURE.md / setup.md generate instructions
-- [ ] `pnpm typecheck && pnpm lint && pnpm test`
-- [ ] Commit and merge
+- [x] Health checks `content/blog` and returns 503 if unreadable; document `/api/health`
+- [x] Mock-ai origin + rate limit; update tests with Origin header
+- [x] `lib/blog.ts` stops mkdir on read
+- [x] Delete leftover `.cjs` generators and `simple-test.js`
+- [x] Remove unused `framer-motion`
+- [x] Refresh STRUCTURE.md / setup.md generate instructions
+- [x] `pnpm typecheck && pnpm lint && pnpm test`
+- [x] Commit and merge
 
 ## Verification
 

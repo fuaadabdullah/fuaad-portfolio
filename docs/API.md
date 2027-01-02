@@ -17,6 +17,7 @@ Base URLs:
 - Local-only development endpoint:
   - `POST /api/mock-ai` (returns 404 in production)
 - Operational/admin endpoints:
+  - `GET /api/health` (blog directory readability)
   - `POST /api/ai` (provider-backed assistant; admin token required)
   - `GET /api/ai` (monitoring)
   - `GET /api/contact` (admin token required)
@@ -65,9 +66,17 @@ Possible errors:
 Notes:
 - Never calls paid providers, and never calls a model in production. The Ollama URL and token stay server-side.
 
+### GET /api/health
+
+Liveness check for deploy monitors. Returns `200` with `{ "status": "ok" }` when `content/blog` can be read. Returns `503` with `{ "status": "error", "blog": "unreadable" }` if that directory is missing or unreadable.
+
+```bash
+curl -sS "http://localhost:3000/api/health"
+```
+
 ### POST /api/mock-ai (local only)
 
-Development helper that returns a curated local reply. Production and Vercel production return `404`. Do not integrate against this path.
+Development helper that returns a curated local reply. Production and Vercel production return `404`. Same-origin `Origin` is required, and the same per-IP rate limit as chat applies. Do not integrate against this path.
 
 Request body:
 
@@ -87,7 +96,9 @@ Success response (`200`):
 
 Possible errors:
 - `400` with `{ "error": "Prompt is required" }`
+- `403` missing or foreign `Origin`
 - `404` in production
+- `429` more than 10 requests per minute from the client IP
 
 Notes:
 - This endpoint does not call paid/provider-backed AI services.

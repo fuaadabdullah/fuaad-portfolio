@@ -48,7 +48,7 @@ module.exports = [
   },
   {
     // One-off CLI tools print progress on purpose.
-    files: ['scripts/**', 'test-*.js', 'test-*.ts', 'simple-test.js'],
+    files: ['scripts/**', 'test-*.js', 'test-*.ts'],
     rules: {
       'no-console': 'off',
     },

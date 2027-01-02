@@ -25,7 +25,53 @@ tags:
     description: Contact form endpoints
   - name: upload
     description: Admin Blob storage endpoints
+  - name: ops
+    description: Operational health checks
 paths:
+  /api/health:
+    get:
+      tags:
+        - ops
+      operationId: getHealth
+      summary: Check blog content readability
+      description: |
+        Returns ok when `content/blog` can be read. Returns 503 if that directory is missing or unreadable.
+      responses:
+        '200':
+          description: Blog content is readable
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+              example:
+                status: ok
+        '503':
+          description: Blog content cannot be read
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - status
+                  - blog
+                properties:
+                  status:
+                    type: string
+                    enum: [error]
+                  blog:
+                    type: string
+                    enum: [unreadable]
+              example:
+                status: error
+                blog: unreadable
   /api/chat:
     post:
       tags:

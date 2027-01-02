@@ -53,17 +53,16 @@ function getFallbackTitle(slug: string): string {
   return words.join(" ") || "Post";
 }
 
-// Ensure blog directory exists
-function ensureBlogDirectory(): void {
-  if (!fs.existsSync(postsDirectory)) {
-    fs.mkdirSync(postsDirectory, { recursive: true });
+function listBlogFiles(): string[] {
+  try {
+    return fs.readdirSync(postsDirectory);
+  } catch {
+    return [];
   }
 }
 
 export function getAllPosts(): BlogPostMetadata[] {
-  ensureBlogDirectory();
-  
-  const fileNames = fs.readdirSync(postsDirectory);
+  const fileNames = listBlogFiles();
   const allPostsData = fileNames
     .filter(fileName => fileName.endsWith(".mdx"))
     .map(fileName => {
@@ -93,8 +92,6 @@ export function getAllPosts(): BlogPostMetadata[] {
 }
 
 export function getPostBySlug(slug: string): BlogPost | null {
-  ensureBlogDirectory();
-  
   try {
     const fullPath = path.join(postsDirectory, `${slug}.mdx`);
     const fileContents = fs.readFileSync(fullPath, "utf8");
@@ -115,9 +112,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 }
 
 export function getAllSlugs(): string[] {
-  ensureBlogDirectory();
-  
-  const fileNames = fs.readdirSync(postsDirectory);
+  const fileNames = listBlogFiles();
   return fileNames
     .filter(fileName => fileName.endsWith(".mdx"))
     .map(fileName => fileName.replace(/\.mdx$/, ""));

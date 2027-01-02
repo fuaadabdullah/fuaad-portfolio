@@ -1,5 +1,6 @@
+import fs from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { formatDate } from "./blog";
+import { formatDate, getAllPosts } from "./blog";
 
 describe("formatDate", () => {
   afterEach(() => {
@@ -13,3 +14,17 @@ describe("formatDate", () => {
     }
   });
 });
+
+describe("blog reads", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("does not create the blog directory while listing posts", () => {
+    const mkdir = vi.spyOn(fs, "mkdirSync");
+
+    expect(getAllPosts().length).toBeGreaterThan(0);
+    expect(mkdir).not.toHaveBeenCalled();
+  });
+});
+

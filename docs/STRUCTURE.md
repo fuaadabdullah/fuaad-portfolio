@@ -73,7 +73,7 @@ fuaad-portfolio/
 ├── scripts/                     # Build & Automation Scripts
 │   ├── capture-rizzk-screenshot.ts  # Screenshot automation
 │   ├── generate-resume-pdf.ts       # Resume PDF generation
-│   └── process-headshot.js          # Image processing
+│   └── generate-cv-pdf.ts           # CV PDF generation
 │
 ├── config/                      # Configuration Files
 │   ├── .eslintrc.json          # ESLint configuration
@@ -159,8 +159,8 @@ Files served directly from the root:
 
 Node.js scripts for build-time tasks:
 
-- **`generate-resume-pdf.ts`**: Convert markdown resume to PDF
-- **`process-headshot.js`**: Optimize profile images
+- **`generate-resume-pdf.ts`**: Print the live `/resume` page to PDF
+- **`generate-cv-pdf.ts`**: Print the live `/cv` page to PDF
 - **`capture-rizzk-screenshot.ts`**: Generate project screenshots
 
 ### `/config` - Configuration
@@ -313,7 +313,6 @@ NEXT_PUBLIC_SITE_URL=https://yourdomain.com
 - `react` & `react-dom`: UI library
 - `@mdx-js/*`: Markdown/JSX content
 - `tailwindcss`: Styling
-- `framer-motion`: Animations
 - `lucide-react`: Icons
 
 ### Development
